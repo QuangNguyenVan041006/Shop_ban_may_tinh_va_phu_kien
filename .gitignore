@@ -1,0 +1,26 @@
+﻿# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Temporary UI captures
+/desktop-preview.png
+/mobile-preview.png
+
+# Backend local storage and generated artifacts
+.backend-data/
+src/backend/generated/

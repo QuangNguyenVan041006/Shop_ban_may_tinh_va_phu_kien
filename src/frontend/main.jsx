@@ -1,0 +1,17 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { HashRouter } from "react-router-dom";
+import { App } from "./App";
+import { StoreProvider } from "./context/StoreContext";
+import "./style.css";
+import "./styles/base.css";
+import "./styles/storefront.css";
+import "./styles/responsive.css";
+
+createRoot(document.getElementById("root")).render(
+  <HashRouter>
+    <StoreProvider>
+      <App />
+    </StoreProvider>
+  </HashRouter>,
+);

@@ -1,0 +1,2068 @@
+{
+  "logo": "/assets/logo_ttgshop-logo-27122025-1.png",
+  "banners": [
+    {
+      "image": "/assets/uigingsinhPCMTTGSHOP.jpg",
+      "title": "ưu đãi giáng sinh"
+    },
+    {
+      "image": "/assets/TTG_Christmas.jpg",
+      "title": "CTKM GIÁNG SINH"
+    },
+    {
+      "image": "/assets/top-cau-hinh-choi-gta-6-ttg_2.jpg",
+      "title": "Cấu hình chơi GTA"
+    },
+    {
+      "image": "/assets/TTG_khuyen-mai-pc-doanh-nghiep-1.jpg",
+      "title": "Khuyến Mãi Doanh Nghiệp"
+    },
+    {
+      "image": "/assets/banner-voicsky.jpg",
+      "title": "TTG VOICSKY"
+    },
+    {
+      "image": "/assets/PCAILocal_TTG.jpg",
+      "title": "PC AI LOCAL"
+    },
+    {
+      "image": "/assets/PCWorkstationttg.jpg",
+      "title": "PC WORKSTATION"
+    },
+    {
+      "image": "/assets/TTG-lap-dat-pc-tai-nha-banner-chinh.jpg",
+      "title": "Banner"
+    },
+    {
+      "image": "/assets/thu-cu-doi-moi-bnc-ttg.jpg",
+      "title": "Thu cũ đổi mới tại nhà"
+    },
+    {
+      "image": "/assets/TTG-011.jpg",
+      "title": "Đổi trả 10 ngày"
+    },
+    {
+      "image": "/assets/gioi-thieu-ban-mua-hang-ttg.jpg",
+      "title": "PC ĐA CẤP"
+    },
+    {
+      "image": "/assets/ttg-021.jpg",
+      "title": "Banner"
+    },
+    {
+      "image": "/assets/tcdm-ttg.jpg",
+      "title": "Banner"
+    },
+    {
+      "image": "/assets/ttg-ldpctn.jpg",
+      "title": "ldpc"
+    },
+    {
+      "image": "/assets/pc-doanh-nghiep-ttg.jpg",
+      "title": "Banner"
+    }
+  ],
+  "dealTitle": "/assets/ttgshop-collection-title-1.png",
+  "dealBg": "/assets/ttgshop-collection-bg-1.jpg",
+  "menu": [
+    {
+      "title": "PC GAMING",
+      "children": [
+        "PC GAMING GIÁ RẺ",
+        "PC STREAM GAME",
+        "PC GAMING PREMIUM",
+        "PC Core Ultra",
+        "PC GAMING CAO CẤP",
+        "PC ĐẸP"
+      ]
+    },
+    {
+      "title": "CẤU HÌNH PC CHƠI GTA 6",
+      "children": []
+    },
+    {
+      "title": "PC WORKSTATION 2D 3D",
+      "children": [
+        "PC VIDEO EDITING",
+        "PC PHOTO EDITING",
+        "PC 3D DESIGN - Animation",
+        "PC RENDERING",
+        "PC Architecture - CAD",
+        "PC Machine Learning / AI"
+      ]
+    },
+    {
+      "title": "PC AMD GAMING",
+      "children": []
+    },
+    {
+      "title": "PC AI - TRÍ TUỆ NHÂN TẠO",
+      "children": []
+    },
+    {
+      "title": "PC VĂN PHÒNG",
+      "children": ["PC DOANH NGHIỆP WINDOWS BẢN QUYỀN"]
+    },
+    {
+      "title": "PC MINI",
+      "children": []
+    },
+    {
+      "title": "Linh kiện máy tính",
+      "children": [
+        "CPU",
+        "Mainboard - Bo Mạch Chủ",
+        "RAM",
+        "VGA - Card Màn Hình",
+        "GIÁ TREO MÀN HÌNH",
+        "Ổ Cứng (SSD, HDD)",
+        "Tản nhiệt",
+        "Vỏ Case",
+        "Nguồn (PSU)",
+        "COMBO LINH KIỆN PC"
+      ]
+    },
+    {
+      "title": "Màn hình máy tính",
+      "children": [
+        "Màn Hình Theo Nhu Cầu",
+        "Màn Hình Theo Hãng",
+        "Độ Phân Giải Màn Hình",
+        "Tần Số Quét Màn Hình",
+        "Màn Hình Theo Kích Thước"
+      ]
+    },
+    {
+      "title": "Gaming Gear",
+      "children": [
+        "Thiết Bị Stream",
+        "Bàn phím",
+        "Chuột",
+        "Tai nghe Chơi Game",
+        "Tay cầm chơi game",
+        "GHẾ GAMING",
+        "Micro",
+        "Phụ Kiện"
+      ]
+    },
+    {
+      "title": "Full Bộ PC Kèm Màn Hình",
+      "children": []
+    },
+    {
+      "title": "Loa máy tính",
+      "children": []
+    },
+    {
+      "title": "OnSale",
+      "children": []
+    },
+    {
+      "title": "PC GIẢ LẬP ẢO HÓA",
+      "children": []
+    },
+    {
+      "title": "CARD MẠNG KHÔNG DÂY",
+      "children": []
+    },
+    {
+      "title": "LAPTOP",
+      "children": [
+        "LAPTOP THEO HÃNG",
+        "LAPTOP GAMING",
+        "LAPTOP ĐỒ HỌA",
+        "LAPTOP VĂN PHÒNG"
+      ]
+    },
+    {
+      "title": "Phần mềm",
+      "children": []
+    }
+  ],
+  "products": [
+    {
+      "id": "ttg-1072100401",
+      "name": "PC TTG GAMING i5 14600KF - 16GB DDR4 - RTX 5070 12GB OC",
+      "image": "/assets/250_1072100401_pc_aqua_ml_rtx_5070ti_zotac_5.jpg",
+      "price": 43480000,
+      "old": 45990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-14600KF (Up to 5.3Ghz, 14 NHÂN 20 LUỒNG, 24MB CACHE) TRAY",
+        "Mainboard Colorful BATTLE-AX B760M-PLUS WIFI V21 DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100485",
+      "name": "PC TTG GAMING CORE ULTRA 5 250K PLUS - RTX 5060 Ti 8GB",
+      "image": "/assets/250_1072100485_pc_ttg_gaming_core_ultra_5_250k_plus_rtx_5060_ti_8gb1__3_.jpg",
+      "price": 37980000,
+      "old": 39990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 5 250K Plus (Intel LGA1851 - 18 Core - 18 Thread - Base 3.3Ghz - Turbo 5.3Ghz - Cache 30MB) TRAY",
+        "Mainboard Asus PRIME Z890M-PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100357",
+      "name": "PC TTG GAMING CORE ULTRA 7 270K PLUS - RTX 5070 12GB OC",
+      "image": "/assets/250_1072100357_pc_ttg_gaming_core_ultra_7_270k_plus_rtx_5070_12gb___2_.png",
+      "price": 51980000,
+      "old": 55990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 7 270K Plus (24 Nhân 24 Luồng , Up 5.5GHz)",
+        "Mainboard GIGABYTE B860M AORUS ELITE WIFI DDR5",
+        "RAM APACER NOX 16GB DDR5 Bus 5200Mhz – Black",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100168",
+      "name": "PC TTG AMD GAMING RYZEN 5 7500X3D - RTX 5060 8GB OC",
+      "image": "/assets/250_1072100168_pc_ttg_amd_gaming_ryzen_5_7500x3d_rtx_5060_8gb_oc14__1_.jpeg",
+      "price": 31680000,
+      "old": 34990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 7500X3D TRAY (AMD AM5 - 6 Core - 12 Thread - Base 4.0Ghz - Turbo 4.5Ghz - Cache 102MB)",
+        "Mainboard MSI A620M-E PRO DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1067952500",
+      "name": "PC TTG AMD GAMING PRO Ryzen 7 7800X3D - RTX 5060 Ti 8GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1067952500_pc_ttg_amd_gaming_pro_ryzen_7_7800x3d_rtx_5060_ti_8gb1__3_.jpg",
+      "price": 36980000,
+      "old": 37990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD RYZEN 7 7800X3D (4.2GHZ UP TO 5.0GHZ/105MB/8 CORES 16 THREADS) (TRAY)",
+        "Mainboard Colorful BATTLE-AX B650M-PLUS WIFI V15",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1064329771",
+      "name": "PC AMD GAMING PRO RYZEN 7 7800X3D - RTX 5070 12GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1064329771_pc_amd_gaming_pro_ryzen_7_7800x3d_rtx_5070_12g__2_.png",
+      "price": 48480000,
+      "old": 53990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD RYZEN 7 7800X3D (4.2GHZ UP TO 5.0GHZ/105MB/8 CORES 16 THREADS) (TRAY)",
+        "Mainboard Colorful BATTLE-AX B650M-PLUS WIFI V15",
+        "RAM APACER NOX 16GB DDR5 Bus 5200Mhz – Black",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1063688299",
+      "name": "PC AMD GAMING Ryzen 7 9800X3D - RTX 5070 Ti 16GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1063688299_pc_amd_gaming_ryzen_7_9800x3d_rtx_5070_ti_16gb_oc_all_new_bao_hanh_36_t__5_.png",
+      "price": 67680000,
+      "old": 69990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 9800X3D (AMD AM5 - 8 Core - 16 Thread - Base 4.7Ghz - Turbo 5.2Ghz - Cache 104MB) (TRAY)",
+        "Mainboard ASUS B650M-E TUF GAMING DDR5",
+        "RAM APACER NOX 16GB BUSS 5200MHZ DDR5 BLACK",
+        "Ổ cứng SSD HIKSEMI WAVE 512GB M.2 2280 PCIe 3.0x4",
+        "Nguồn Antec GSK850 850W (80 Plus Gold / Full-Modular / ATX 3.1 - PCIE 5.1)"
+      ]
+    },
+    {
+      "id": "ttg-1070582333",
+      "name": "PC TTG AMD GAMING Ryzen 7 5700X - RTX 3050 8GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1070582333_pc_ttg_amd_gaming_ryzen_7_5700x_rtx_3050_8gb11.png",
+      "price": 18280000,
+      "old": 19990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 5700X (3.4GHz Boost 4.6GHz / 8 nhân 16 luồng / 32MB / AM4)- TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1072100840",
+      "name": "PC TTG AMD Ryzen 5 5500 - RTX 5050 8GB OC",
+      "image": "/assets/250_1072100840_pc_ttg_amd_ryzen_5_5500_rtx_5050_8gb_oc14__4_.jpg",
+      "price": 21280000,
+      "old": 24990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 5500 (AMD AM4 - 6 Core - 12 Thread - Base 3.6Ghz - Turbo 4.2Ghz - Cache 19MB - No iGPU) TRAY",
+        "Mainboard MSI A520M-A PRO DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1071614838",
+      "name": "PC TTG AMD GAMING Ryzen 5 5500 - RTX 3050 6GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1071614838_pc_ttg_amd_ryzen_5_5500_rtx_3050_6g__1_.jpg",
+      "price": 14280000,
+      "old": 15990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 5500 (AMD AM4 - 6 Core - 12 Thread - Base 3.6Ghz - Turbo 4.2Ghz - Cache 19MB - No iGPU) TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "RAM VSP 16GB BUS 3200Mhz DDR4 - TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1068280629",
+      "name": "PC TTG GAMING i5 12400F - RTX 5050 8GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1068280629_pc_ttg_gaming_i5_12400f_rtx_5050_8gb14__3_.jpg",
+      "price": 22680000,
+      "old": 24980000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "Mainboard Asus PRIME B760M-F DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1072089536",
+      "name": "PC TTG GAMING i5 12400F - 16GB DDR4 - RTX 5060 8GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1072089536_pc_ttg_gaming_i5_12400f_16gb_ddr4_rtx_5060_8gb14__1_.jpeg",
+      "price": 25280000,
+      "old": 27990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "Mainboard ASUS B760M-F PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1067310443",
+      "name": "PC TTG AMD GAMING RYZEN 5 7500F - RTX 5060 8GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1067310443_pc_ttg_amd_gaming_ryzen_5_7500f_rtx_5060_8gb_all_new_bao_hanh_36_thang14__1_.jpeg",
+      "price": 28680000,
+      "old": 30990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 7500F (3.7 GHz Upto 5.0 GHz , 6 Core- 12 Threads ,AM5) (Tray)",
+        "Mainboard MSI Pro A620AM-B EVO AM5 DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072089700",
+      "name": "PC TTG GAMING i5 14400F - 16GB DDR4 - RTX 5060 8GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1072089700_pc_ttg_gaming_i5_14400f_16gb_ddr4_rtx_5060_8gb14__1_.jpeg",
+      "price": 25680000,
+      "old": 0,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400F (Up To 4.70GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700) TRAY",
+        "Mainboard ASUS B760M-F PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100447",
+      "name": "PC TTG AMD GAMING PRO Ryzen 7 5700X - RTX 5060 8GB OC",
+      "image": "/assets/250_1072100447_pc_ttg_amd_gaming_pro_ryzen_7_5700x_rtx_5060_8gb_oc14__1_.jpeg",
+      "price": 25480000,
+      "old": 27990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 5700X (3.4GHz Boost 4.6GHz / 8 nhân 16 luồng / 32MB / AM4)- TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100354",
+      "name": "PC TTG ULTRA GAMING I5 14400F - RTX 5050 8GB",
+      "image": "/assets/250_1072100354_pc_ttg_ultra_gaming_i5_14400f_rtx_5050_8gb14__1_.jpg",
+      "price": 23480000,
+      "old": 25990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400F (Up To 4.70GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700) TRAY",
+        "Mainboard Asus PRIME B760M-F DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1072100446",
+      "name": "PC TTG AMD GAMING PRO Ryzen 7 5700X - RTX 5050 8GB OC",
+      "image": "/assets/250_1072100446_pc_ttg_amd_gaming_pro_ryzen_7_5700x_rtx_5050_8gb_oc14__1_.jpg",
+      "price": 22980000,
+      "old": 25990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 5700X (3.4GHz Boost 4.6GHz / 8 nhân 16 luồng / 32MB / AM4)- TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1058176674",
+      "name": "PC TTG AMD GAMING Ryzen 7 5700X - RTX 3050 6GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1058176674_pc_ttg_amd_gaming_ryzen_7_5700x_rtx_3050_6g__1_.jpg",
+      "price": 16860000,
+      "old": 17990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 5700X (3.4GHz Boost 4.6GHz / 8 nhân 16 luồng / 32MB / AM4)- TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính SSTC 550F - 550W PLUS"
+      ]
+    },
+    {
+      "id": "ttg-1049266798",
+      "name": "PC CHƠI GAME HIỆU SUẤT CAO RTX 3060 12GB - i5 12400F -SL: 12 Slots Order 6 Hà Nội - HCM 6 slots",
+      "image": "/assets/250_1049266798_pc_choi_game_hieu_suat_cao_rtx_3060_12gb_12400f_all__2_.jpg",
+      "price": 21980000,
+      "old": 23990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "Mainboard ASUS B760M-F PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100487",
+      "name": "PC TTG GAMING CORE ULTRA 5 250K PLUS - RTX 5070 12GB OC",
+      "image": "/assets/250_1072100487_pc_amd_gaming_ryzen_7_9700x_rtx_5070_12gb_all_new_bao_hanh_36_th__1_.png",
+      "price": 48980000,
+      "old": 53990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "Mô tả thiết bị",
+        "CPU Intel Core Ultra 5 250K Plus (Intel LGA1851 - 18 Core - 18 Thread - Base 3.3Ghz - Turbo 5.3Ghz - Cache 30MB) TRAY",
+        "Mainboard MSI B860M GAMING PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)"
+      ]
+    },
+    {
+      "id": "ttg-1072101177",
+      "name": "PC OFFICE i5 10400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro",
+      "image": "/assets/250_1072101177_1072101176_1072101175_pc_office_i5_14400f_ram_16gb_rtx_3050_6gb_kem_man_hinh_windows_11_pro.jpg",
+      "price": 19680000,
+      "old": 20990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "\"CPU Intel Core i5-10400F - TRAY NEW (3.4GHz turbo up to 4.4Ghz, 6 nhân 12 luồng, 12MB Cache, 65W)",
+        "\"",
+        "MAINBOARD SSTC H510M-HD-W11PK (KÈM WIN 11 PRO)",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)"
+      ]
+    },
+    {
+      "id": "ttg-1072101176",
+      "name": "PC OFFICE i5 12400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro",
+      "image": "/assets/250_1072101176_1072101175_pc_office_i5_14400f_ram_16gb_rtx_3050_6gb_kem_man_hinh_windows_11_pro.jpg",
+      "price": 19280000,
+      "old": 20990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "MAINBOARD SSTC H610M-HDV-W11PK (KÈM WIN 11 PRO)",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)",
+        "Nguồn máy tính SSTC 550F - 550W PLUS"
+      ]
+    },
+    {
+      "id": "ttg-1072101175",
+      "name": "PC OFFICE i5 14400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro",
+      "image": "/assets/250_1072101175_pc_office_i5_14400f_ram_16gb_rtx_3050_6gb_kem_man_hinh_windows_11_pro.jpg",
+      "price": 19980000,
+      "old": 20990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400F (Up To 4.70GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700) TRAY",
+        "MAINBOARD SSTC H610M-HDV-W11PK (KÈM WIN 11 PRO)",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)",
+        "Nguồn máy tính SSTC 550F - 550W PLUS"
+      ]
+    },
+    {
+      "id": "ttg-1072101168",
+      "name": "PC Office SSTC Ryzen 5 3400G - RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro",
+      "image": "/assets/250_1072101168_pc_office_sstc_ryzen_5_3400g_ram_8gb_ssd_256gb_kem_windows_11_pro11__1_.jpg",
+      "price": 9680000,
+      "old": 10990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 3400G 3.7GHz up to 4.2GHz, 4 nhân 8 luồng, 4MB Cache, AM4)",
+        "Mainboard SSTC B350M-HV DDR4 ( WIN 11 PRO )",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 450F (450W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100637",
+      "name": "PC TTG OFFICE Ryzen 3 3200G - RAM 8GB- SSD 256GB - Kèm Màn hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100637_pc_ttg_office_ryzen_3_3200g_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 9890000,
+      "old": 13990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 3 3200G TRAY (AMD AM4 - 4 Core - 4 Thread - Base 3.6Ghz - Turbo 4.0Ghz - Cache 6MB)",
+        "Mainboard SSTC B350M-HV DDR4 ( WIN 11 PRO )",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100644",
+      "name": "PC TTG OFFICE Core i5 10400 - RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100644_pc_ttg_office_core_i5_10400_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 12680000,
+      "old": 14990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 10400 (Intel LGA1200 - 6 Core - 12 Thread - Base 2.9Ghz - Turbo 4.3Ghz - Cache 12MB)",
+        "MAINBOARD SSTC H510M-HD (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100643",
+      "name": "PC TTG OFFICE Core i3 12100 - RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100643_pc_ttg_office_core_i3_12100_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 11980000,
+      "old": 14990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i3 12100 (Intel LGA1700 - 4 Core - 8 Thread - Base 3.3Ghz - Turbo 4.3Ghz - Cache 12MB)",
+        "MAIN SSTC H610M-HDV DDR4 (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100642",
+      "name": "PC TTG OFFICE Core i5 12400 - RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100642_pc_ttg_office_core_i5_12400_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 13280000,
+      "old": 14990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400 (Intel LGA1700 - 6 Core - 12 Thread - Base 2.5Ghz - Turbo 4.4Ghz - Cache 18MB)",
+        "MAIN SSTC H610M-HDV DDR4 (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100640",
+      "name": "PC TTG OFFICE Ryzen 5 3400G - RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100640_pc_ttg_office_ryzen_5_3400g_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 10280000,
+      "old": 13990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 3400G 3.7GHz up to 4.2GHz, 4 nhân 8 luồng, 4MB Cache, AM4)",
+        "Mainboard SSTC B350M-HV DDR4",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100639",
+      "name": "PC TTG OFFICE Ryzen 5 5500GT - RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100639_pc_ttg_office_ryzen_5_5500gt_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 12480000,
+      "old": 15990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 5500GT (AMD AM4 - 6 Core - 12 Thread - Base 3.6Ghz - Turbo 4.4Ghz - Cache 19MB)",
+        "Mainboard SSTC B350M-HV DDR4 ( WIN 11 PRO )",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100638",
+      "name": "PC TTG OFFICE i5 14400- RAM 8GB- SSD 256GB - Kèm Màn Hình - Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100638_pc_ttg_office_i5_14400_ram_8gb_ssd_256gb_kem_man_hinh_windows_11_pro__1_.png",
+      "price": 13680000,
+      "old": 16990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400 (Intel LGA1700 - 10 Core - 16 Thread - Base 2.5Ghz - Turbo 4.7Ghz - Cache 20MB) TRAY",
+        "MAIN SSTC H610M-HDV DDR4 (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072101174",
+      "name": "PC OFFICE i5 14400F - RAM 16GB - RTX 3050 6GB - Kèm Windows 11 Pro",
+      "image": "/assets/250_1072101174_1072101173_1072101172_pc_office_i5_10400f_ram_16gb_rtx_3050_6gb_kem_windows_11_pro.jpg",
+      "price": 18480000,
+      "old": 19990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400F (Up To 4.70GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700) TRAY",
+        "MAINBOARD SSTC H610M-HDV-W11PK (KÈM WIN 11 PRO)",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)",
+        "Nguồn máy tính SSTC 550F - 550W PLUS"
+      ]
+    },
+    {
+      "id": "ttg-1072101173",
+      "name": "PC OFFICE i5 12400F - RAM 16GB - RTX 3050 6GB - Kèm Windows 11 Pro",
+      "image": "/assets/250_1072101173_1072101172_pc_office_i5_10400f_ram_16gb_rtx_3050_6gb_kem_windows_11_pro.jpg",
+      "price": 17980000,
+      "old": 18990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "MAINBOARD SSTC H610M-HDV-W11PK (KÈM WIN 11 PRO)",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)",
+        "Nguồn máy tính SSTC 550F - 550W PLUS"
+      ]
+    },
+    {
+      "id": "ttg-1072101172",
+      "name": "PC OFFICE i5 10400F - RAM 16GB - RTX 3050 6GB - Kèm Windows 11 Pro",
+      "image": "/assets/250_1072101172_pc_office_i5_10400f_ram_16gb_rtx_3050_6gb_kem_windows_11_pro.jpg",
+      "price": 17980000,
+      "old": 18990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-10400F - TRAY NEW (3.4GHz turbo up to 4.4Ghz, 6 nhân 12 luồng, 12MB Cache, 65W)",
+        "MAINBOARD SSTC H510M-HD-W11PK (KÈM WIN 11 PRO)",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "SSD VSP 256GB (ĐỌC 560MB/S GHI 470MB/S) SATA III 2.5 INCH (VSP-256GB-860G)",
+        "Nguồn máy tính SSTC 550F - 550W PLUS"
+      ]
+    },
+    {
+      "id": "ttg-1072101167",
+      "name": "PC Office SSTC Ryzen 5 3400G - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro",
+      "image": "/assets/250_1072101167_pc_office_sstc_ryzen_5_3400g_ram_8gb_ssd_256gb_kem_windows_11_pro11__1_.jpg",
+      "price": 7980000,
+      "old": 9990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 3400G 3.7GHz up to 4.2GHz, 4 nhân 8 luồng, 4MB Cache, AM4)",
+        "Mainboard SSTC B350M-HV DDR4 ( WIN 11 PRO )",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 450F (450W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100577",
+      "name": "PC TTG OFFICE Ryzen 5 3400G - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100577_pc_ttg_office_ryzen_5_3400g_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 8680000,
+      "old": 12990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 3400G 3.7GHz up to 4.2GHz, 4 nhân 8 luồng, 4MB Cache, AM4)",
+        "Mainboard SSTC B350M-HV DDR4",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguonof máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100578",
+      "name": "PC TTG OFFICE Ryzen 5 5500GT - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100578_pc_ttg_office_ryzen_5_5500gt_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 10980000,
+      "old": 13990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 5500GT (AMD AM4 - 6 Core - 12 Thread - Base 3.6Ghz - Turbo 4.4Ghz - Cache 19MB)",
+        "Mainboard SSTC B350M-HV DDR4 ( WIN 11 PRO )",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguonof máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100579",
+      "name": "PC TTG OFFICE Ryzen 3 3200G - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100579_pc_ttg_office_ryzen_3_3200g_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 7980000,
+      "old": 13990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 3 3200G TRAY (AMD AM4 - 4 Core - 4 Thread - Base 3.6Ghz - Turbo 4.0Ghz - Cache 6MB)",
+        "Mainboard SSTC B350M-HV DDR4 ( WIN 11 PRO )",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguonof máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100580",
+      "name": "PC TTG OFFICE i5 14400- RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100580_pc_ttg_office_i5_14400_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 11980000,
+      "old": 13990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400 (Intel LGA1700 - 10 Core - 16 Thread - Base 2.5Ghz - Turbo 4.7Ghz - Cache 20MB) TRAY",
+        "MAIN SSTC H610M-HDV DDR4 (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100575",
+      "name": "PC TTG OFFICE Core i5 12400 - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100575_pc_ttg_office_core_i5_12400_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 11680000,
+      "old": 13990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400 (Intel LGA1700 - 6 Core - 12 Thread - Base 2.5Ghz - Turbo 4.4Ghz - Cache 18MB)",
+        "MAIN SSTC H610M-HDV DDR4 (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100574",
+      "name": "PC TTG OFFICE Core i3 12100 - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100574_pc_ttg_office_core_i3_12100_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 10480000,
+      "old": 12990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i3 12100 (Intel LGA1700 - 4 Core - 8 Thread - Base 3.3Ghz - Turbo 4.3Ghz - Cache 12MB)",
+        "MAIN SSTC H610M-HDV DDR4 (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072100573",
+      "name": "PC TTG OFFICE Core i5 10400 - RAM 8GB- SSD 256GB - Kèm Windows 11 Pro ( Dành Cho Kế Toán - Thu Ngân - Doanh Nghiệp)",
+      "image": "/assets/250_1072100573_pc_ttg_office_core_i5_10400_ram_8gb_ssd_256gb_kem_windows_11_pro__2_.png",
+      "price": 10980000,
+      "old": 12990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 10400 (Intel LGA1200 - 6 Core - 12 Thread - Base 2.9Ghz - Turbo 4.3Ghz - Cache 12MB)",
+        "MAINBOARD SSTC H510M-HD (WIN 11 PRO)",
+        "Ram SSTC 8GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3 (SSTC-MMP256-25)",
+        "Nguồn máy tính SSTC 550F (550W)"
+      ]
+    },
+    {
+      "id": "ttg-1072090334",
+      "name": "PC TTG GAMING i5 12400F - 16GB DDR4 - RTX 5060 Ti 8GB ( ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1072090334_pc_ttg_gaming_i5_12400f_16gb_ddr4_rtx_5060_ti_8gb__2_.jpg",
+      "price": 27980000,
+      "old": 28990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "Mainboard Asus PRIME B760M-F DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100125",
+      "name": "PC TTG GAMING i5 12400F - 16GB DDR4 - RTX 5060 Ti 16GB",
+      "image": "/assets/250_1072100125_pc_ttg_gaming_i5_12400f_16gb_ddr4_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 35680000,
+      "old": 37990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "Mainboard ASUS B760M-K PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1069164519",
+      "name": "PC TTG GAMING i5 14400F - RTX 3060 12GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1069164519_pc_ttg_gaming_i5_14400f_rtx_3060_12g__3_.jpg",
+      "price": 22680000,
+      "old": 24990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400F (Up To 4.70GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700) TRAY",
+        "Mainboard ASUS B760M-F PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100355",
+      "name": "PC TTG GAMING i5 14400F - 16GB DDR4 - RTX 5060 Ti 16GB OC",
+      "image": "/assets/250_1072100355_pc_ttg_gaming_i5_14400f_16gb_ddr4_rtx_5060_ti_16gb_oc12__1_.jpg",
+      "price": 36280000,
+      "old": 39990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 14400F (Up To 4.70GHz, 10 Nhân 16 Luồng, 20MB Cache, LGA 1700) TRAY",
+        "Mainboard ASUS B760M-K PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100484",
+      "name": "PC TTG GAMING CORE ULTRA 5 250K PLUS - RTX 5060 8GB OC",
+      "image": "/assets/250_1072100484_pc_ttg_gaming_core_ultra_5_250k_plus_rtx_5060_8gb_oc14__1_.jpeg",
+      "price": 34980000,
+      "old": 37990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 5 250K Plus (Intel LGA1851 - 18 Core - 18 Thread - Base 3.3Ghz - Turbo 5.3Ghz - Cache 30MB) TRAY",
+        "Mainboard Asus PRIME Z890M-PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100486",
+      "name": "PC TTG GAMING CORE ULTRA 5 250K PLUS - RTX 5060 Ti 16GB",
+      "image": "/assets/250_1072100486_pc_ttg_gaming_core_ultra_5_250k_plus_rtx_5060_ti_16gb1__1_.jpg",
+      "price": 45480000,
+      "old": 48990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 5 250K Plus (Intel LGA1851 - 18 Core - 18 Thread - Base 3.3Ghz - Turbo 5.3Ghz - Cache 30MB) TRAY",
+        "Mainboard Asus PRIME Z890M-PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100488",
+      "name": "PC TTG GAMING CORE ULTRA 5 250K PLUS - RTX 5070 Ti 16GB OC",
+      "image": "/assets/250_1072100488_pc_ttg_gaming_core_ultra_5_250k_plus_rtx_5070_ti_16gb_o__5_.png",
+      "price": 70680000,
+      "old": 72990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 5 250K Plus (Intel LGA1851 - 18 Core - 18 Thread - Base 3.3Ghz - Turbo 5.3Ghz - Cache 30MB) TRAY",
+        "Mainboard Asus PRIME Z890M-PLUS WIFI DDR5",
+        "RAM APACER NOX 32GB (2x16GB) BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn Antec GSK850 850W (80 Plus Gold / Full-Modular / ATX 3.1 - PCIE 5.1)"
+      ]
+    },
+    {
+      "id": "ttg-1064330842",
+      "name": "PC TTG GAMING 4K PRO i5 14600KF - RTX 5070 12GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1064330842_pc_ttg_gaming_pro_i5_14600kf_rtx_5070_12g__2_.png",
+      "price": 46480000,
+      "old": 49990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-14600KF (Up to 5.3Ghz, 14 NHÂN 20 LUỒNG, 24MB CACHE) TRAY",
+        "Mainboard MSI B760M GAMING WIFI PLUS DDR5",
+        "RAM APACER NOX 16GB DDR5 Bus 5200Mhz – Black",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1063688365",
+      "name": "PC TTG GAMING I5 14600KF - RTX 5070 Ti 16GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1063688365_pc_ttg_gaming_i5_14600kf_rtx_5070_ti_16gb_oc_all_new_bao_hanh_36__5_.png",
+      "price": 62980000,
+      "old": 64990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-14600KF (Up to 5.3Ghz, 14 NHÂN 20 LUỒNG, 24MB CACHE) TRAY",
+        "Mainboard MSI B760M GAMING PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUSS 5200MHZ DDR5 BLACK",
+        "Ổ cứng SSD HIKSEMI WAVE 512GB M.2 2280 PCIe 3.0x4",
+        "Nguồn Antec GSK850 850W (80 Plus Gold / Full-Modular / ATX 3.1 - PCIE 5.1)"
+      ]
+    },
+    {
+      "id": "ttg-1066265326",
+      "name": "PC TTG GAMING i5 14600KF - RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066265326_pc_ttg_gaming_i5_14600kf_rtx_5060_ti_16gb11__1_.jpg",
+      "price": 42480000,
+      "old": 45990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-14600KF (Up to 5.3Ghz, 14 NHÂN 20 LUỒNG, 24MB CACHE) TRAY",
+        "Mainboard MSI B760M GAMING WIFI PLUS DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1066265479",
+      "name": "PC TTG GAMING ULTRA 5 245KF - RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066265479_pc_ttg_gaming_ultra_5_245kf_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 43980000,
+      "old": 45990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 5 245KF (Up to 5.2GHz , 14 nhân - 14 luồng ,24MB Cache, Arrow Lake -S) TRAY",
+        "Mainboard MSI B860M GAMING PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính Einarex AXIS MASTER L1 650W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1065253279",
+      "name": "PC TTG GAMING ULTRA 5 245KF - RTX 5070 12GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1065253279_pc_ttg_gaming_ultra_5_245kf_rtx_5070_12gb_o__2_.png",
+      "price": 47680000,
+      "old": 48990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "Mô tả thiết bị",
+        "CPU Intel Core Ultra 5 245KF (Up to 5.2GHz , 14 nhân - 14 luồng ,24MB Cache, Arrow Lake -S) TRAY",
+        "Mainboard Gigabyte B860M AORUS ELITE WIFI 6E DDR5",
+        "RAM APACER NOX 16GB DDR5 Bus 5200Mhz – Black",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)"
+      ]
+    },
+    {
+      "id": "ttg-1066265651",
+      "name": "PC TTG GAMING ULTRA 7 265KF - RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066265651_pc_ttg_gaming_ultra_7_265kf_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 46680000,
+      "old": 49990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 7 265KF (Up to 5.5GHz , 20 nhân - 20 luồng ,30MB Cache, Arrow Lake -S) - TRAY",
+        "Mainboard MSI B860M GAMING PLUS WIFI DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính Einarex AXIS MASTER L1 650W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1065253399",
+      "name": "PC TTG GAMING ULTRA 7 265KF - RTX 5070 Ti 16GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1065253399_pc_ttg_gaming_ultra_7_265kf_rtx_5070_ti_16gb_o__5_.png",
+      "price": 71980000,
+      "old": 74990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 7 265KF (Up to 5.5GHz , 20 nhân - 20 luồng ,30MB Cache, Arrow Lake -S) - TRAY",
+        "Mainboard MSI B860M GAMING PLUS WIFI DDR5",
+        "RAM APACER NOX 32GB (2x16GB) BUSS 5200MHZ DDR5 BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "NNguồn Antec GSK850 850W (80 Plus Gold / Full-Modular / ATX 3.1 - PCIE 5.1)"
+      ]
+    },
+    {
+      "id": "ttg-1072100356",
+      "name": "PC TTG GAMING ULTRA 7 270K PLUS - RTX 5060 Ti 16GB",
+      "image": "/assets/250_1072100356_pc_ttg_gaming_ultra_7_270k_plus_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 47980000,
+      "old": 51990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 7 270K Plus (24 Nhân 24 Luồng , Up 5.5GHz)",
+        "Mainboard GIGABYTE B860M AORUS ELITE WIFI DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính Gigabyte P750BS 750W (80 Plus Bronze, GP-P750BS)"
+      ]
+    },
+    {
+      "id": "ttg-1071614812",
+      "name": "PC TTG AMD GAMING Ryzen 5 5500 - RTX 3050 8GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1071614812_pc_ttg_amd_ryzen_5_5500_rtx_3050_8gb11.png",
+      "price": 15680000,
+      "old": 16990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 5500 (AMD AM4 - 6 Core - 12 Thread - Base 3.6Ghz - Turbo 4.2Ghz - Cache 19MB - No iGPU) TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ cứng SSD 256GB SSTC Megamouth Sata 3",
+        "Nguồn máy tính SSTC 550F - 550W"
+      ]
+    },
+    {
+      "id": "ttg-1071614808",
+      "name": "PC TTG AMD GAMING Ryzen 5 5500 - RTX 3060 12GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1071614808_pc_ttg_amd_ryzen_5_5500_rtx_3060_12g__3_.jpg",
+      "price": 20860000,
+      "old": 21990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 5500 (AMD AM4 - 6 Core - 12 Thread - Base 3.6Ghz - Turbo 4.2Ghz - Cache 19MB - No iGPU) TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1058176778",
+      "name": "PC TTG AMD GAMING Ryzen 7 5700X - RTX 3060 12GB OC (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1058176778_pc_amd_gaming_ryzen_7_5700x_rtx_3060_12gb___2_.jpg",
+      "price": 22280000,
+      "old": 24990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 5700X (3.4GHz Boost 4.6GHz / 8 nhân 16 luồng / 32MB / AM4)- TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1071614787",
+      "name": "PC TTG AMD GAMING Ryzen 7 5700X - RX 7600 8GB OC",
+      "image": "/assets/250_1071614787_pc_ttg_amd_gaming_ryzen_7_5700x_rx_7600_8gb___2_.jpg",
+      "price": 19480000,
+      "old": 20990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 7 5700X (3.4GHz Boost 4.6GHz / 8 nhân 16 luồng / 32MB / AM4)- TRAY",
+        "Mainboard MSI PRO A520M-S DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1066265752",
+      "name": "PC TTG AMD GAMING RYZEN 5 7500F - RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066265752_pc_ttg_amd_gaming_ryzen_5_7500f_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 38680000,
+      "old": 41990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 7500F (3.7 GHz Upto 5.0 GHz , 6 Core- 12 Threads ,AM5) (Tray)",
+        "Mainboard MSI A620M-E PRO DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1064329869",
+      "name": "PC TTG AMD GAMING PRO RYZEN 5 7500F - RTX 5070 12GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1064329869_pc_ttg_amd_gaming_pro_ryzen_5_7500f_rtx_5070_12__2_.png",
+      "price": 42980000,
+      "old": 45990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 7500F (3.7 GHz Upto 5.0 GHz , 6 Core- 12 Threads ,AM5) (Tray)",
+        "Mainboard MSI A620M-E PRO DDR5",
+        "RAM APACER NOX 16GB DDR5 Bus 5200Mhz – Black",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100172",
+      "name": "PC TTG AMD GAMING RYZEN 5 7500X3D - RTX 5060 Ti 16GB OC",
+      "image": "/assets/250_1072100172_pc_ttg_amd_gaming_ryzen_5_7500x3d_rtx_5060_ti_16gb_oc12__1_.jpg",
+      "price": 41980000,
+      "old": 45990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 7500X3D TRAY (AMD AM5 - 6 Core - 12 Thread - Base 4.0Ghz - Turbo 4.5Ghz - Cache 102MB)",
+        "Mainboard MSI A620M-E PRO DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1067310425",
+      "name": "PC TTG AMD GAMING RYZEN 7 7800X3D - RTX 5060 8GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1067310425_pc_ttg_amd_gaming_ryzen_7_7800x3d_rtx_5060_8gb_all_new_bao_hanh_36_thang14__1_.jpeg",
+      "price": 34280000,
+      "old": 37990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD RYZEN 7 7800X3D (4.2GHZ UP TO 5.0GHZ/105MB/8 CORES 16 THREADS) (TRAY)",
+        "Mainboard Colorful BATTLE-AX B650M-PLUS WIFI V15",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1066265777",
+      "name": "PC TTG AMD GAMING RYZEN 7 7800X3D - RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066265777_pc_ttg_amd_gaming_ryzen_7_7800x3d_rtx_5060_ti_16gb11__1_.jpg",
+      "price": 44480000,
+      "old": 45990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD RYZEN 7 7800X3D (4.2GHZ UP TO 5.0GHZ/105MB/8 CORES 16 THREADS) (TRAY)",
+        "Mainboard Colorful BATTLE-AX B650M-PLUS WIFI V15",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1063688277",
+      "name": "PC AMD GAMING Ryzen 7 7800X3D - RTX 5070 Ti 16GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1063688277_pc_amd_gaming_ryzen_7_7800x3d_rtx_5070_ti_16gb_o__5_.png",
+      "price": 64680000,
+      "old": 66990000,
+      "category": "PC Gaming",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD RYZEN 7 7800X3D (Up to 5.0GHZ/8 CORES 16 THREADS) - TRAY",
+        "Mainboard Colorful BATTLE-AX B650M-PLUS WIFI V15",
+        "RAM APACER NOX 16GB BUSS 5200MHZ DDR5 BLACK",
+        "Ổ cứng SSD HIKSEMI WAVE 512GB M.2 2280 PCIe 3.0x4",
+        "Nguồn Antec GSK850 850W (80 Plus Gold / Full-Modular / ATX 3.1 - PCIE 5.1)"
+      ]
+    },
+    {
+      "id": "ttg-1066856777",
+      "name": "PC TTG DESIGNER - EDIT VIDEO i5 12400F - RTX 3060 12GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066856777_pc_ttg_designer_edit_video_i5_12400f_rtx_3060_12gb_all_new_bao_hanh_3__2_.jpg",
+      "price": 21980000,
+      "old": 23990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5 12400F (Upto 4.4Ghz, 6 nhân 12 luồng, 18MB Cache, 65W) TRAY",
+        "Mainboard ASUS B760M-F PRIME DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1066856963",
+      "name": "PC TTG DESIGNER - EDIT VIDEO I5 14600KF - RTX 3060 12GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066856963_pc_ttg_designer_edit_video_i5_14600kf_rtx_3060_12__3_.jpg",
+      "price": 26280000,
+      "old": 27990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-14600KF (Up to 5.3Ghz, 14 NHÂN 20 LUỒNG, 24MB CACHE) TRAY",
+        "Mainboard Colorful BATTLE-AX B760M-PLUS WIFI V21 DDR4",
+        "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072100127",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO i5 14600KF - 32GB DDR4 - RTX 5060 Ti 16GB",
+      "image": "/assets/250_1072100127_pc_ttg_designer_3d_render_edit_video_i5_14600kf_32gb_ddr4_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 41680000,
+      "old": 42990000,
+      "category": "PC Workstation",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i5-14600KF (Up to 5.3Ghz, 14 NHÂN 20 LUỒNG, 24MB CACHE) TRAY",
+        "Mainboard Colorful BATTLE-AX B760M-PLUS WIFI V21 DDR4M",
+        "Ram SSTC 32GB (2x16GB) Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1065253370",
+      "name": "PC TTG GAMING ULTRA 5 245KF - RTX 3060 12GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1065253370_pc_ttg_gaming_ultra_5_245kf_rtx_3060_12gb_o__3_.jpg",
+      "price": 30860000,
+      "old": 38990000,
+      "category": "PC Gaming",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 5 245KF (Up to 5.2GHz , 14 nhân - 14 luồng ,24MB Cache, Arrow Lake -S) TRAY",
+        "Mainboard Gigabyte B860M AORUS ELITE WIFI 6E DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1070013563",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO i7 14700F - RTX 3060 12GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1070013563_pc_ttg_designer_3d_render_edit_video_i7_14700f_rtx_3060_12__3_.jpg",
+      "price": 31980000,
+      "old": 35990000,
+      "category": "PC Workstation",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU INTEL CORE I7-14700F (UP TO 5.4GHZ, 20 NHÂN 28 LUỒNG, 33MB CACHE, 65W) TRAY",
+        "Mainboard Colorful BATTLE-AX B760M-PLUS WIFI V21 DDR4",
+        "Ram SSTC 32GB (2x16GB) Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1070013586",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO i7 14700F - RTX 5060 Ti 16GB (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1070013586_pc_ttg_designer_3d_render_edit_video_i7_14700f_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 50980000,
+      "old": 51990000,
+      "category": "PC Workstation",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU INTEL CORE I7-14700F (UP TO 5.4GHZ, 20 NHÂN 28 LUỒNG, 33MB CACHE, 65W) TRAY",
+        "Mainboard MSI B760M GAMING WIFI PLUS DDR5",
+        "RAM APACER NOX 32GB (2x16GB) BUSS 5200MHZ DDR5 BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1066857207",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO i7 14700KF - RTX 3060 12GB OC (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066857207_dsc02568_copy_548ff4ee39d546899c9f8842ed9385de.jpg",
+      "price": 40980000,
+      "old": 44990000,
+      "category": "PC Workstation",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i7 14700KF (Intel LGA1700 - 20 Core - 28 Thread - Base 3.4Ghz - Turbo 5.6Mhz (TRAY)",
+        "Mainboard GIGABYTE Z790 D AX WIFI DDR5",
+        "RAM GEIL SPEAR V 32GB (2x16GB) BUSS 5200MHZ DDR5 BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1066857250",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO i7 14700KF - RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066857250_dsc02692_copy_a798c0ec042343d2b16a79438b08ea1a.jpg",
+      "price": 53280000,
+      "old": 55990000,
+      "category": "PC Workstation",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i7 14700KF (Intel LGA1700 - 20 Core - 28 Thread - Base 3.4Ghz - Turbo 5.6Mhz (TRAY)",
+        "Mainboard GIGABYTE Z790 D AX WIFI DDR5",
+        "RAM APACER NOX 32GB (2x16GB) BUSS 5200MHZ DDR5 BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1067573995",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO I7 14700KF - RTX 5070 Ti 16GB OC (ALL NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1067573995_pc_ttg_designer_3d_render_edit_video_i7_14700kf_rtx_5070_ti_16gb_o.png",
+      "price": 73980000,
+      "old": 75990000,
+      "category": "PC Workstation",
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core i7 14700KF (Intel LGA1700 - 20 Core - 28 Thread - Base 3.4Ghz - Turbo 5.6Mhz (TRAY)",
+        "Mainboard GIGABYTE Z790 D WIFI DDR5",
+        "RAM APACER NOX 32GB (2x16GB) BUSS 5200MHZ DDR5 BLACK",
+        "Ổ cứng SSD HIKSEMI WAVE 512GB M.2 2280 PCIe 3.0x4",
+        "Nguồn Antec GSK850 850W (80 Plus Gold / Full-Modular / ATX 3.1 - PCIE 5.1)"
+      ]
+    },
+    {
+      "id": "ttg-1062364953",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO Ryzen 9 9900X - RTX 3060 12GB OC (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1062364953_pc_workstation_edit_video_ryzen_9_9900x_rtx_3060_12gb___3_.jpg",
+      "price": 34980000,
+      "old": 36990000,
+      "category": "PC Workstation",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 9 9900X (4.4 GHz Boost 5.6 GHz | 12 Cores / 24 Threads | 64 MB Cache) (TRAY)",
+        "Mainboard ASUS B650M-E TUF GAMING DDR5",
+        "RAM APACER NOX 16GB BUSS 5200Mhz DDR5",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn FSP VITA 750BD - 750W (PPA7508005 BRONZE/DÂY LIỀN/US/ĐEN)"
+      ]
+    },
+    {
+      "id": "ttg-1066857685",
+      "name": "PC TTG DESIGNER -3D RENDER - EDIT VIDEO RYZEN 9 9900X- RTX 5060 Ti 16GB (All NEW - Bảo hành 36 tháng)",
+      "image": "/assets/250_1066857685_pc_ttg_designer_3d_render_edit_video_ryzen_9_9900x_rtx_5060_ti_16gb12__1_.jpg",
+      "price": 47280000,
+      "old": 49990000,
+      "category": "PC Workstation",
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 9 9900X (4.4 GHz Boost 5.6 GHz | 12 Cores / 24 Threads | 64 MB Cache) (TRAY)",
+        "Mainboard ASUS B650M-E TUF GAMING DDR5",
+        "RAM APACER NOX 16GB BUS 5200MHZ BLACK",
+        "Ổ Cứng SSD HIKSEMI WAVE 512GB - M.2 2280 PCIe Gen3 x4 (Đọc 2500MB/s - Ghi 1025MB/s)",
+        "Nguồn máy tính FSP VIC BD 750 750W 80 Plus Bronze"
+      ]
+    },
+    {
+      "id": "ttg-1072101178",
+      "name": "CPU AMD Ryzen 9 9950X3D2 Dual Edition TRAY (Up to 5.6GHz | 16 Cores Zen5 | 192 MB Cache)",
+      "category": "CPU",
+      "image": "/assets/250_1072101178_cpu_amd_ryzen_9_9950x3d2_dual_edition_tray_up_to_5_6ghz_16_cores_zen5_192_mb_cache.jpg",
+      "price": 26990000,
+      "old": 29990000,
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "Số nhân, số luồng: 16 nhân Zen 5",
+        "Xung nhịp CPU: Up to 5.6 GHz",
+        "Bộ nhớ Cache (L3): 192MB",
+        "TDP: 200W",
+        "CPU Socket: AM5"
+      ]
+    },
+    {
+      "id": "ttg-1072101157",
+      "name": "CPU Intel Core i7-12700KF (3.8GHz turbo up to 5.0Ghz, 12 nhân 20 luồng, 20MB Cache, 125W) - Socket Intel LGA 1700/Alder Lake)",
+      "category": "CPU",
+      "image": "/assets/250_1072101157_cpu_intel_core_i7_12700kf_3_8ghz_turbo_up_to_5_0ghz_12_nhan_20_luong_20mb_cache_125w_socket_intel_lga_1700_alder_lake.jpg",
+      "price": 7199000,
+      "old": 9990000,
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "Socket: FCLGA1700",
+        "Số lõi/luồng: 12/20",
+        "Tần số turbo tối đa: 5.00 Ghz",
+        "Performance-core Max Turbo Frequency: 4.90 GHz",
+        "Efficient-core Max Turbo Frequency: 3.80 GHz"
+      ]
+    },
+    {
+      "id": "ttg-1072101156",
+      "name": "CPU AMD Ryzen 5 3400G, with Wraith Spire cooler/ 3.7 GHz (4.2 GHz with boost) / 6MB / 4 cores 8 threads / Radeon Vega 11 / 65W / Socket AM4",
+      "category": "CPU",
+      "image": "/assets/250_1072101156_cpu_amd_ryzen_5_3400g_with_wraith_spire_cooler_3_7_ghz_4_2_ghz_with_boost_6mb_4_core.png",
+      "price": 3900000,
+      "old": 4990000,
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "-Dòng CPU: Ryzen thế hệ 3 Socket AM4",
+        "-Kiến trúc : TSMC 7nm FinFET",
+        "-Số nhân : 4 ( Core )",
+        "-Số luồng : 8 ( Thread )",
+        "-Xung mặc định : 3.6Ghz ( Default Clock )"
+      ]
+    },
+    {
+      "id": "ttg-1072101155",
+      "name": "CPU Intel Core Ultra 7 265K (Up to 5.5GHz , 20 nhân - 20 luồng ,30MB Cache, Arrow Lake -S) - TRAY",
+      "category": "CPU",
+      "image": "/assets/250_1072101155_1065266566_cpu_intel_core_ultra_7_265k_92c0c90af4c84f4ca003a8352f6b37bd.jpg",
+      "price": 8990000,
+      "old": 12299000,
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "CPU Intel Core Ultra 7 265K",
+        "Socket: LGA 1851",
+        "Số nhân/luồng: 20(8P-Core|12E-Core)/20 luồng",
+        "Boost Clock (P-Core): 5.5GHz",
+        "Boost Clock (E-Core): 4.6GHz"
+      ]
+    },
+    {
+      "id": "ttg-1072101153",
+      "name": "CPU Intel Pentium Gold G6405 (4.1GHz, 2 nhân 4 luồng, 4MB Cache, 58W) - Socket Intel LGA 1200)",
+      "category": "CPU",
+      "image": "/assets/250_1072101153_cpu_intel_pentium_gold_g6405_4_1ghz_2_nhan_4_luong_4mb_cache_58w_socket_intel_lga_1200.png",
+      "price": 1999000,
+      "old": 0,
+      "brand": "Intel",
+      "warranty": 36,
+      "specs": [
+        "Socket: LGA 1200",
+        "Số lõi/luồng: 2/4",
+        "Xung nhịp: 4.10 GHz",
+        "Bộ nhớ đệm: 4MB",
+        "Đồ họa tích hợp: Intel® UHD Graphics 610"
+      ]
+    },
+    {
+      "id": "ttg-1072101129",
+      "name": "MAINBOARD SSTC B760M-HDV-D5",
+      "category": "Mainboard",
+      "image": "/assets/250_1072101129_mainboard_sstc_b760m_hdv_d5.jpg",
+      "price": 2590000,
+      "old": 2990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Socket / CPU hỗ trợ: Intel LGA1700",
+        "Chipset: Intel B760",
+        "Kiểu dáng (Form Factor): Micro-ATX (M-ATX)",
+        "Khe RAM: Hỗ trợ chuẩn DDR5 (2 khe DIMM)",
+        "Lưu trữ (Storage): 2 x M.2 NVMe PCIe 4.0, 4 x SATA 6Gb/s"
+      ]
+    },
+    {
+      "id": "ttg-1072101128",
+      "name": "Mainboard ASUS TUF GAMING B760M-PLUS WIFI II DDR5",
+      "category": "Mainboard",
+      "image": "/assets/250_1072101128_mainboard_asus_tuf_gaming_b760m_plus_wifi_ii_ddr5__1_.jpg",
+      "price": 4290000,
+      "old": 4790000,
+      "brand": "ASUS",
+      "warranty": 36,
+      "specs": [
+        "Socket: LGA1700 hỗ trợ CPU Intel thế hệ thứ 12, 13 và 14",
+        "Kích thước: mATX",
+        "Khe cắm RAM: 4 khe (Tối đa 192GB)",
+        "Khe cắm mở rộng: 1 x PCIe 5.0 x16 slot, 1 x PCIe 4.0 x4 slot, 1 x PCIe 3.0 x1 slot",
+        "Khe cắm ổ cứng: 3 x M.2 slots and 4 x SATA 6Gb/s ports"
+      ]
+    },
+    {
+      "id": "ttg-1072101071",
+      "name": "Mainboard Gigabyte A520M-K V2",
+      "category": "Mainboard",
+      "image": "/assets/250_1072101071_mainboard_gigabyte_a520m_k_v2__1_.jpg",
+      "price": 1590000,
+      "old": 1990000,
+      "brand": "Gigabyte",
+      "warranty": 36,
+      "specs": [
+        "Socket: AM4",
+        "Kích thước: Micro ATX",
+        "Khe cắm RAM: 2 khe (Tối đa 64GB)",
+        "Khe cắm mở rộng: 1 x PCI Express x16 slot, supporting PCIe 3.0 and running at x16, 1 x PCI Express x1 slot, supporting PCIe 3.0 and running at x1",
+        "Khe cắm ổ cứng: 1 x M.2 connector, 4 x SATA 6Gb/s connectors"
+      ]
+    },
+    {
+      "id": "ttg-1072100991",
+      "name": "Mainboard GIGABYTE B850M AORUS ELITE WIFI7 ICE-P",
+      "category": "Mainboard",
+      "image": "/assets/250_1072100991_mainboard_gigabyte_b850m_aorus_elite_wifi7_ice_p__5_.jpg",
+      "price": 5990000,
+      "old": 8990000,
+      "brand": "Gigabyte",
+      "warranty": 36,
+      "specs": [
+        "Chipset: AMD B850",
+        "Kích thước: M-ATX",
+        "Socket CPU: AM5",
+        "CPU Hỗ trợ: AMD Ryzen 7000, 8000, 9000 Series",
+        "RAM Hỗ trợ: 4x DDR5 ( tối đa 256GB)"
+      ]
+    },
+    {
+      "id": "ttg-1072100990",
+      "name": "MAINBOARD COLORFUL COLORFIRE B850M-MEOW WIFI7 V14",
+      "category": "Mainboard",
+      "image": "/assets/250_1072100990_mainboard_colorful_colorfire_b850m_meow_wifi7_v14__1_.png",
+      "price": 4690000,
+      "old": 5990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Chipset: AMD B850",
+        "Kích thước: M-ATX",
+        "Socket CPU: AM5",
+        "CPU Hỗ trợ: AMD Ryzen 7000, 8000, 9000 Series",
+        "RAM Hỗ trợ: 4x DDR5 ( tối đa 256GB)"
+      ]
+    },
+    {
+      "id": "ttg-1072101235",
+      "name": "RAM HIKSEMI FUTURE U100 16GB RGB Bus 3200Mhz DDR4 (HSC416U32C4)",
+      "category": "RAM",
+      "image": "/assets/250_1072101235_ram_hiksemi_future_rgb_ddr4_16gb_3200mhz_u10_u_dimm_hsc416u32c41.jpg",
+      "price": 2590000,
+      "old": 3690000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Loại RAM: RAM PC DDR4",
+        "Bus: 3200Mhz",
+        "Đèn led ARGB",
+        "Màu sắc: ĐEN",
+        "Kích thước: 133.25*31.25*1.4mm"
+      ]
+    },
+    {
+      "id": "ttg-1072101218",
+      "name": "RAM LAPTOP LEXAR 16GB DDR5 5600 (LD5S16G56C46ST-BGS)",
+      "category": "RAM",
+      "image": "/assets/250_1072101218_ram_laptop_lexar_16gb_ddr5_5600_ld5s16g56c46st_bgs.jpg",
+      "price": 6790000,
+      "old": 8990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Dung lượng: 16GB",
+        "Số lượng: 1 thanh",
+        "Bus: 5600 Mhz",
+        "Loại: DDR5"
+      ]
+    },
+    {
+      "id": "ttg-1072101217",
+      "name": "RAM LAPTOP GSKILL 16GB DDR4 BUS 3200 (F4-3200C22S-16GRS)",
+      "category": "RAM",
+      "image": "/assets/250_1072101217_ram_laptop_gskill_16gb_ddr4_bus_3200_f4_3200c22s_16grs.jpg",
+      "price": 3590000,
+      "old": 3990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Dung lượng: 16 GB",
+        "Bus: 3200MHz",
+        "Độ trễ: CL 22-22-22-52",
+        "Điện áp: 1.2V"
+      ]
+    },
+    {
+      "id": "ttg-1072101140",
+      "name": "Ram TeamGroup Elite Plus 32GB (16GBx2) DDR4 Bus 3200Mhz",
+      "category": "RAM",
+      "image": "/assets/250_1072101140_ram_teamgroup_elite_plus_32gb_16gbx2_ddr4_bus_3200mhz.jpg",
+      "price": 5790000,
+      "old": 6990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Hãng: TEAMGROUP",
+        "Chuẩn: DDR4",
+        "Dung lượng: 32GB (2 x 16GB)",
+        "Bus: 3200",
+        "Tản nhiệt: Có"
+      ]
+    },
+    {
+      "id": "ttg-1072101139",
+      "name": "Ram SSTC 32GB (16GBx2) Bus 3200Mhz DDR4 BLACK TẢN NHIỆT",
+      "category": "RAM",
+      "image": "/assets/250_1072101139_ram_sstc_32gb_16gbx2_bus_3200mhz_ddr4_black_tan_nhiet.jpg",
+      "price": 5180000,
+      "old": 5490000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Thương hiệu: SSTC",
+        "Dung lượng: 32GB (16GBx2)",
+        "Chuẩn kết nối: DDR4",
+        "Bus Ram: 3200Mhz"
+      ]
+    },
+    {
+      "id": "ttg-1072100205",
+      "name": "CARD MÀN HÌNH COLORFUL RTX 3060 NB DUO 12G V3 L-V",
+      "category": "VGA - Card màn hình",
+      "image": "/assets/250_1072100205_11104_card_man_hinh_colorful_rtx_3060_nb_duo_12g_v3_l_v_1.jpg",
+      "price": 10990000,
+      "old": 12900000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Dung lượng bộ nhớ: 12GB GDDR6",
+        "Core Clock: Base:1320Mhz; Boost:1777Mhz",
+        "Băng thông: 192bit",
+        "Kết nối: 3DP+HDMI",
+        "Nguồn yêu cầu: 550W"
+      ]
+    },
+    {
+      "id": "ttg-1071760709",
+      "name": "Card Màn Hình ZOTAC GAMING GeForce RTX 3060 12GB Twin Edge",
+      "category": "VGA - Card màn hình",
+      "image": "/assets/250_1071760709_vga_zotac_gaming_geforce_rtx_3060_twin_edge_oc_1_afff6c5928f549419c37d121ff64260b.jpg",
+      "price": 10990000,
+      "old": 12990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Nhân đồ họa: Nvidia RTX 3060",
+        "Xung nhịp: 1807 Mhz",
+        "Số nhân Cuda: 3584",
+        "Dung lượng VRAM: 12GB GDDR6"
+      ]
+    },
+    {
+      "id": "ttg-1072101219",
+      "name": "Card màn hình ASUS T1 GeForce RTX 5060Ti 8GB GDDR7 OC Edition (T1-RTX5060TI-O8G-GAMING)",
+      "category": "VGA - Card màn hình",
+      "image": "/assets/250_1072101219_card_man_hinh_asus_t1_geforce_rtx_5060ti_8gb_gddr7_oc_edition__6_.jpg",
+      "price": 18990000,
+      "old": 20990000,
+      "brand": "ASUS",
+      "warranty": 36,
+      "specs": [
+        "AI Performance: 759 TOPs",
+        "Dung lượng bộ nhớ: 8GB GDDR7",
+        "OC mode : 2662 MHz",
+        "Default mode : 2632 MHz (Boost Clock)",
+        "Băng thông: 128-bit"
+      ]
+    },
+    {
+      "id": "ttg-1072101197",
+      "name": "Card màn hình Colorful GeForce RTX 5050 Gaming DUO 8GB",
+      "category": "VGA - Card màn hình",
+      "image": "/assets/250_1072101197_card_man_hinh_colorful_geforce_rtx_5050_gaming_duo_8gb__2_.jpg",
+      "price": 10990000,
+      "old": 11990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "GeForce RTX 5050, 2560 nhân CUDA.",
+        "Xung nhịp: Base 2317MHz, Boost 2572MHz.",
+        "Bộ nhớ 8GB GDDR6, băng thông 320GB/s.",
+        "Băng thông bộ nhớ 128bit, tốc độ 20Gbps.",
+        "Yêu cầu nguồn 500W, TDP 130W."
+      ]
+    },
+    {
+      "id": "ttg-1072101196",
+      "name": "Card màn hình ASUS DUAL GeForce RTX 5050 8GB OC GDDR6",
+      "category": "VGA - Card màn hình",
+      "image": "/assets/250_1072101196_card_man_hinh_asus_dual_geforce_rtx_5050_8gb_oc_gddr6__1_.jpg",
+      "price": 10990000,
+      "old": 12990000,
+      "brand": "ASUS",
+      "warranty": 36,
+      "specs": [
+        "AI Performance: 433 TOPs",
+        "Dung lượng bộ nhớ: 8GB GDDR6",
+        "Băng thông: 128-bit",
+        "Kết nối: DisplayPort 2.1b *3, HDMI 2.1b *1",
+        "Nguồn yêu cầu: 550W"
+      ]
+    },
+    {
+      "id": "ttg-1072101236",
+      "name": "Ổ cứng SSD Sandisk Optimus GX Pro 8100 4TB M.2 PCIe 5x4 (Đọc 14900MB/s - Ghi 14000MB/s)",
+      "category": "Ổ cứng SSD, HDD",
+      "image": "/assets/250_1072101236_o_cung_ssd_sandisk_optimus_gx_pro_8100_4tb_m_2_pcie_5x4_doc_14900mb_s_ghi_14000mb_s1.jpg",
+      "price": 37990000,
+      "old": 43990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Chuẩn SSD: M.2 2280 NVMe PCIe 5.0 x4",
+        "Dung lượng: 4TB",
+        "Tốc độ đọc: 14900MB/s",
+        "Tốc độ ghi: 14000MB/s",
+        "TBW: 2400TB"
+      ]
+    },
+    {
+      "id": "ttg-1072101229",
+      "name": "Ổ Cứng SSD LEXAR NM610 Pro T1TB M.2 2280 PCIe Gen3 x4 (Đọc 3300MB/s - Ghi 2600MB/s) - (LNM610P001T-RNNNG)",
+      "category": "Ổ cứng SSD, HDD",
+      "image": "/assets/250_1072101229_o_cung_ssd_lexar_nm610_pro_t1tb_m_2_2280_pcie_gen3_x4.jpg",
+      "price": 3990000,
+      "old": 4990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Dung lượng ổ cứng: 1 TB",
+        "Form Factor: M.2 2280",
+        "Chuẩn kết nối: PCIe Gen 3.0 x4 NVMe",
+        "Tốc độ đọc tuần tự: 3300 MB/s",
+        "Tốc độ ghi tuần tự: 2600 MB/s"
+      ]
+    },
+    {
+      "id": "ttg-1072101227",
+      "name": "Ổ cứng SSD WD Green SN3000 1TB NVMe PCIe Gen4x4 WDS100T5G0E",
+      "category": "Ổ cứng SSD, HDD",
+      "image": "/assets/250_1072101227_o_cung_ssd_wd_green_sn3000_1tb_nvme_pcie_gen4x4_wds100t5g0e__2_.jpg",
+      "price": 3990000,
+      "old": 4990000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "SSD WD Green SN3000 1TB WDS100T5G0E",
+        "Kích thước: M.2 2280",
+        "Giao diện: PCIe Gen4x4",
+        "Dung lượng: 1TB",
+        "Tốc độ đọc/ghi tối đa: 5000MB/s - 4200MB/s"
+      ]
+    },
+    {
+      "id": "ttg-1072101147",
+      "name": "Ổ cứng SSD Kioxia EXCERIA BASIC 2TB NVMe Gen 4x4",
+      "category": "Ổ cứng SSD, HDD",
+      "image": "/assets/250_1072101147_o_cung_ssd_kioxia_exceria_basic_2tb_nvme_gen_4x4.jpeg",
+      "price": 6990000,
+      "old": 9090000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Dung lượng ổ cứng: 2 TB",
+        "Form Factor: M.2 2280",
+        "Chuẩn kết nối: PCIe Gen 4.0 x4 NVMe",
+        "Tốc độ đọc tuần tự: Lên đến 7300 MB/s",
+        "Tốc độ ghi tuần tự: Lên đến 6800 MB/s"
+      ]
+    },
+    {
+      "id": "ttg-1072101075",
+      "name": "Ổ cứng SSD OCPC MFL-200 512GB M2 NVME PCIE 3.0 (OCMFL200G512)",
+      "category": "Ổ cứng SSD, HDD",
+      "image": "/assets/250_1072101075_o_cung_ssd_ocpc_mfl_200_512gb_m2_nvme_pcie_3_0.jpg",
+      "price": 2390000,
+      "old": 2790000,
+      "brand": "TTG",
+      "warranty": 36,
+      "specs": [
+        "Dung lượng: 512GB",
+        "Chuẩn SSD: M.2 NVMe",
+        "Giao diện: PCIe Gen3 ×4",
+        "Tốc độ đọc tuần tự: Lên đến 2500 MB/s",
+        "Tốc độ ghi tuần tự: Lên đến 1300 MB/s"
+      ]
+    },
+    {
+      "id": "ttg-1072101047",
+      "name": "Màn Hình Gaming LG UltraGear 27G523B-B (27 inch - IPS - FHD - 200Hz - 1ms)",
+      "category": "Màn hình",
+      "image": "/assets/250_1072101047_man_hinh_gaming_lg_ultragear_27g523b_b_1.jpg",
+      "price": 3590000,
+      "old": 4990000,
+      "brand": "LG",
+      "warranty": 36,
+      "specs": [
+        "Kiểu dáng màn hình: Phẳng",
+        "Tỉ lệ khung hình: 16:9",
+        "Kích thước mặc định: 27 inch",
+        "Công nghệ tấm nền: IPS",
+        "Phân giải điểm ảnh: FHD (1920x1080)"
+      ]
+    },
+    {
+      "id": "ttg-1072101046",
+      "name": "Màn Hình Gaming LG UltraGear 25G523B-B (25 inch - IPS - FHD - 200Hz - 1ms)",
+      "category": "Màn hình",
+      "image": "/assets/250_1072101046_man_hinh_gaming_lg_ultragear_25g523b_b_1.jpg",
+      "price": 2990000,
+      "old": 4990000,
+      "brand": "LG",
+      "warranty": 36,
+      "specs": [
+        "Kiểu dáng màn hình: Phẳng",
+        "Tỉ lệ khung hình: 16:9",
+        "Kích thước mặc định: 25 inch",
+        "Công nghệ tấm nền: IPS",
+        "Phân giải điểm ảnh: FHD (1920x1080)"
+      ]
+    },
+    {
+      "id": "ttg-1072101045",
+      "name": "Màn Hình Gaming LG UltraGear 27G64NA-B (27 Inch/ QHD/ IPS/ 300Hz/ 1ms)",
+      "category": "Màn hình",
+      "image": "/assets/250_1072101045_man_hinh_gaming_lg_ultragear_27g64na_b_1.jpg",
+      "price": 6690000,
+      "old": 7990000,
+      "brand": "LG",
+      "warranty": 36,
+      "specs": [
+        "Kiểu dáng màn hình: Phẳng",
+        "Tỉ lệ khung hình: 16:9",
+        "Kích thước mặc định: 27 inch",
+        "Công nghệ tấm nền: IPS",
+        "Phân giải điểm ảnh: 2K - 2560 x 1440"
+      ]
+    },
+    {
+      "id": "ttg-1072100271",
+      "name": "Màn Hình LG UltraGear G6 27G610A-B (27 inch - IPS - 2K - 200Hz - 1ms)",
+      "category": "Màn hình",
+      "image": "/assets/250_1072100271_man_hinh_lg_ultragear_g6_27g610a_b_1.jpg",
+      "price": 5190000,
+      "old": 5990000,
+      "brand": "LG",
+      "warranty": 36,
+      "specs": [
+        "Kiểu dáng màn hình: Phẳng",
+        "Tỉ lệ khung hình: 16:9",
+        "Kích thước mặc định: 27 inch",
+        "Công nghệ tấm nền: IPS",
+        "Phân giải điểm ảnh: 2K - 2560 x 1440"
+      ]
+    },
+    {
+      "id": "ttg-1072100260",
+      "name": "Màn Hình AOC 24G50Z (23.8 inch - IPS - FHD - 260Hz - 0.3ms)",
+      "category": "Màn hình",
+      "image": "/assets/250_1072100260_man_hinh_aoc_24g50z_1.jpg",
+      "price": 2680000,
+      "old": 3990000,
+      "brand": "AOC",
+      "warranty": 36,
+      "specs": [
+        "Kiểu dáng màn hình: Phẳng",
+        "Tỉ lệ khung hình:",
+        "Kích thước mặc định: 23.8 inch",
+        "Công nghệ tấm nền: Fast IPS",
+        "Phân giải điểm ảnh: 1920 × 1080 (FHD)"
+      ]
+    },
+    {
+      "id": "ttg-1072100750",
+      "name": "Laptop MSI Cyborg 15 B2RWEKG - 402VN (Intel Core 5 210H | RTX 5050 8GB | 15.6 inch FHD 144Hz | 16GB | 512GB | Win 11 | Đen)",
+      "category": "Laptop",
+      "image": "/assets/250_1072100750_laptop_msi_cyborg_15_b2rwekg_402vn__1_.png",
+      "price": 33990000,
+      "old": 36990000,
+      "brand": "MSI",
+      "warranty": 36,
+      "specs": [
+        "CPU: Intel Core 5 210H (8 nhân, 12 luồng, upto 4.8GHz, 12MB Cache)",
+        "VGA: NVIDIA GeForce RTX 5050 8GB (AI TOPS: 440)",
+        "Màn hình: 15.6 inch FHD (1920*1080), 144Hz 45%NTSC IPS-Level",
+        "RAM: 16GB DDR5",
+        "Ổ cứng: 512GB NVMe PCIe SSD Gen4x4 w/o DRAM"
+      ]
+    },
+    {
+      "id": "ttg-1072100749",
+      "name": "Laptop Asus ROG Zephyrus G16 GU606AX-TB042WS (Intel Core Ultra 9 386H | RTX 5090 | 16 inch 2.5K OLED 240Hz | 64GB | 2TB | Win 11 | Office | Xám)",
+      "category": "Laptop",
+      "image": "/assets/250_1072100749_laptop_asus_rog_zephyrus_g16_gu606ax_tb042ws__4_.png",
+      "price": 154990000,
+      "old": 179000000,
+      "brand": "ASUS",
+      "warranty": 36,
+      "specs": [
+        "CPU: Intel® Core™ Ultra 9 386H (2.1 GHz up to 4.9 GHz, 18MB Cache)",
+        "VGA: NVIDIA® GeForce RTX™ 5090 24GB GDDR7 (AI TOPS: 912)",
+        "Màn hình: 16inch 2.5K (2560 x 1600, WQXGA) OLED, 16:10, 240Hz, G-Sync, 100% DCI-P3, ROG Nebula HDR Display, Anti-reflection(AR) display, Pantone Validated, Dolby Vision HDR, MUX Switch + NVIDIA® Advanced Optimus",
+        "RAM: 64GB LPDDR5X 8533MHz on board",
+        "Ổ cứng: 2TB PCIe® 4.0 NVMe™ M.2 SSD (còn trống 1 slot)"
+      ]
+    },
+    {
+      "id": "ttg-1072100676",
+      "name": "Laptop Acer Nitro ANV15-41-R732 NH.QPESV.005 (AMD Ryzen 5 6600H | RTX 4050 6GB | 15.6 inch FHD | 16GB | 512GB | Windows 11 Home SL | Đen)",
+      "category": "Laptop",
+      "image": "/assets/250_1072100676_laptop_acer_nitro_anv15_41_r732_nh_qpesv_005.png",
+      "price": 30990000,
+      "old": 34990000,
+      "brand": "AMD",
+      "warranty": 36,
+      "specs": [
+        "CPU AMD Ryzen 5 6600H (L3 16MB, Up to 4.5 GHz)",
+        "RAM 16GB DDR5 4800MHz (1x16GB)",
+        "SSD 512GB PCIe NVMe",
+        "VGA NVIDIA GeForce RTX 4050 6GB GDDR6 (194 AI TOPS)",
+        "Display 15.6 inch FHD, IPS, 165Hz, 300nits, 45% NTSC, Non-touch",
+        "${item}"
+      ]
+    }
+  ]
+}

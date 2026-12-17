@@ -1,0 +1,267 @@
+import React, { useEffect, useRef, useState } from "react";
+import { useStore } from "../context/StoreContext.jsx";
+import { quoteCart, placeOrder } from "../services/cart.js";
+import { useMockData } from "../config/runtime.js";
+import { FormField } from "../components/common/FormField.jsx";
+import { Button, ButtonLink } from "../components/common/Button.jsx";
+import { Alert } from "../components/common/Alert.jsx";
+import { PageState } from "../components/common/PageState.jsx";
+import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
+import { money } from "../utils/money.js";
+export function CheckoutPage() {
+  const { items, subtotal, version, loading, error, loadCart } = useStore();
+  const [errors, E] = useState({}),
+    [notice, N] = useState(""),
+    [busy, B] = useState(false),
+    [quote, Q] = useState(null),
+    [order, O] = useState(null);
+  const key = useRef(null),
+    lock = useRef(false),
+    values = useRef(null);
+  useEffect(() => {
+    const c = new AbortController();
+    loadCart(c.signal);
+    return () => c.abort();
+  }, [loadCart]);
+  async function submit(e) {
+    e.preventDefault();
+    if (lock.current) return;
+    const f = Object.fromEntries(new FormData(e.currentTarget)),
+      next = {};
+    if (!f.name.trim()) next.name = "Nhập họ và tên người nhận.";
+    if (!/^(?:0|\+84)[0-9]{9}$/.test(f.phone.replace(/[ .-]/g, "")))
+      next.phone = "Nhập số điện thoại Việt Nam hợp lệ.";
+    if (!f.address.trim()) next.address = "Nhập địa chỉ nhận hàng.";
+    E(next);
+    N("");
+    if (Object.keys(next).length) {
+      requestAnimationFrame(() =>
+        document.querySelector('[aria-invalid="true"]')?.focus(),
+      );
+      return;
+    }
+    if (useMockData) {
+      N(
+        "Chưa có kết nối xử lý đơn hàng. Đơn chưa được tạo và giỏ hàng vẫn được giữ nguyên.",
+      );
+      return;
+    }
+    lock.current = true;
+    B(true);
+    try {
+      values.current = f;
+      const data = await quoteCart({
+        cartVersion: version,
+        recipient: {
+          name: f.name.trim(),
+          phone: f.phone,
+          email: f.email || undefined,
+        },
+        address: {
+          line1: f.address.trim(),
+          wardName: f.ward.trim(),
+          provinceName: f.province.trim(),
+          countryCode: "VN",
+        },
+        shippingMethod: "standard",
+        ...(f.coupon?.trim() ? { couponCode: f.coupon.trim() } : {}),
+      });
+      Q(data);
+      key.current = crypto.randomUUID();
+    } catch (err) {
+      N(err.message);
+    } finally {
+      B(false);
+      lock.current = false;
+    }
+  }
+  async function confirm() {
+    if (lock.current || !quote) return;
+    lock.current = true;
+    B(true);
+    N("");
+    try {
+      if (new Date(quote.expiresAt) <= new Date()) {
+        Q(null);
+        throw Error("Báo giá đã hết hạn. Vui lòng kiểm tra lại thông tin.");
+      }
+      const f = values.current;
+      const data = await placeOrder(
+        {
+          quoteId: quote.id,
+          paymentMethod: "cod",
+          contact: {
+            name: f.name.trim(),
+            phone: f.phone,
+            email: f.email || undefined,
+          },
+          note: f.note,
+          policyVersion: quote.policyVersion,
+        },
+        key.current,
+      );
+      if (!data?.id || !data?.number)
+        throw Error(
+          "Chưa nhận được xác nhận đơn hợp lệ. Giữ nguyên giỏ và kiểm tra lại.",
+        );
+      O(data);
+      await loadCart();
+    } catch (err) {
+      N(err.message);
+      if (["QUOTE_CHANGED", "QUOTE_EXPIRED", "OUT_OF_STOCK"].includes(err.code))
+        Q(null);
+    } finally {
+      B(false);
+      lock.current = false;
+    }
+  }
+  if (order)
+    return (
+      <PageState title={"Đã tạo đơn " + order.number}>
+        <p>Đơn được máy chủ xác nhận. Bạn có thể theo dõi tiến độ xử lý.</p>
+        <ButtonLink to={"/orders/" + order.id}>Xem đơn hàng</ButtonLink>
+        <ButtonLink variant="outline" to="/track-order">
+          Tra cứu đơn khách
+        </ButtonLink>
+      </PageState>
+    );
+  return (
+    <>
+      <Breadcrumb text="Đặt hàng" />
+      <div className="panel formpanel">
+        <h1 className="heading">Thông tin đặt hàng</h1>
+        {loading ? (
+          <PageState kind="loading" />
+        ) : error ? (
+          <PageState
+            kind="error"
+            title="Không tải được giỏ hàng"
+            onRetry={() => loadCart()}
+          >
+            {error.message}
+          </PageState>
+        ) : !items.length ? (
+          <PageState title="Giỏ hàng chưa có sản phẩm">
+            <ButtonLink to="/catalog">Chọn sản phẩm</ButtonLink>
+          </PageState>
+        ) : (
+          <form
+            onSubmit={submit}
+            onChange={() => {
+              if (quote) {
+                Q(null);
+                key.current = null;
+              }
+            }}
+          >
+            <FormField
+              name="name"
+              label="Họ và tên"
+              required
+              autoComplete="name"
+              maxLength={100}
+              error={errors.name}
+            />
+            <FormField
+              name="phone"
+              label="Số điện thoại"
+              required
+              type="tel"
+              autoComplete="tel"
+              error={errors.phone}
+            />
+            <FormField
+              name="email"
+              label="Email nhận thông tin"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+            />
+            <FormField
+              name="address"
+              label="Địa chỉ nhận hàng tại Hà Nội"
+              required
+              autoComplete="street-address"
+              maxLength={300}
+              error={errors.address}
+            />
+            {!useMockData && (
+              <>
+                <FormField
+                  name="ward"
+                  label="Phường/xã"
+                  required
+                  autoComplete="address-level2"
+                  maxLength={100}
+                />
+                <FormField
+                  name="province"
+                  label="Tỉnh/thành phố"
+                  defaultValue="Hà Nội"
+                  required
+                  autoComplete="address-level1"
+                  maxLength={100}
+                />
+                <FormField name="coupon" label="Mã giảm giá" maxLength={80} />
+              </>
+            )}
+            <FormField
+              name="note"
+              label="Ghi chú"
+              as="textarea"
+              maxLength={1000}
+            />
+            <fieldset>
+              <legend>Phương thức thanh toán</legend>
+              <label>
+                <input type="radio" name="payment" value="cod" defaultChecked />{" "}
+                Thanh toán khi nhận hàng (COD)
+              </label>
+            </fieldset>
+            <div className="checkout-summary">
+              {quote ? (
+                <>
+                  <h2>Báo giá từ cửa hàng</h2>
+                  {[
+                    ["Tiền hàng", quote.totals.subtotal],
+                    [
+                      "Giảm giá",
+                      (quote.totals.itemDiscount || 0) +
+                        (quote.totals.orderDiscount || 0),
+                    ],
+                    ["Phí giao hàng", quote.totals.shippingFee],
+                    ["Phí lắp ráp", quote.totals.assemblyFee],
+                    ["Thuế cộng thêm", quote.totals.taxTotal],
+                  ].map(([label, value]) => (
+                    <p key={label}>
+                      {label}: {money(value || 0)}
+                    </p>
+                  ))}
+                  <b>Tổng thanh toán: {money(quote.totals.grandTotal)}</b>
+                </>
+              ) : (
+                <>
+                  <b>Tạm tính: {money(subtotal)}</b>
+                  <p>
+                    Phí giao hàng và tổng thanh toán sẽ được xác nhận từ máy
+                    chủ.
+                  </p>
+                </>
+              )}
+            </div>
+            <Alert>{notice}</Alert>
+            {quote ? (
+              <Button busy={busy} onClick={confirm}>
+                Xác nhận đặt hàng COD
+              </Button>
+            ) : (
+              <Button type="submit" busy={busy}>
+                Kiểm tra thông tin đặt hàng
+              </Button>
+            )}
+          </form>
+        )}
+      </div>
+    </>
+  );
+}

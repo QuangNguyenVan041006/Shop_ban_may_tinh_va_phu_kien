@@ -1,0 +1,70 @@
+{
+  "purpose": "Development reference only; not production inventory, pricing or store identity",
+  "source": "https://ttgshop.vn/",
+  "referenceFile": "src/frontend/reference.json",
+  "products": 111,
+  "categoryCounts": {
+    "PC Gaming": 70,
+    "PC Workstation": 8,
+    "CPU": 5,
+    "Mainboard": 5,
+    "RAM": 5,
+    "VGA - Card màn hình": 5,
+    "Ổ cứng SSD, HDD": 5,
+    "Màn hình": 5,
+    "Laptop": 3
+  },
+  "banners": 15,
+  "menuGroups": 17,
+  "assetFiles": 129,
+  "referencedAssets": 129,
+  "missingAssets": [],
+  "placeholderCategories": [
+    {
+      "category": "Tản nhiệt",
+      "image": "/device-7.svg"
+    },
+    {
+      "category": "Vỏ Case",
+      "image": "/device-8.svg"
+    },
+    {
+      "category": "Nguồn PSU",
+      "image": "/device-9.svg"
+    },
+    {
+      "category": "Bàn phím",
+      "image": "/device-11.svg"
+    },
+    {
+      "category": "Chuột",
+      "image": "/device-12.svg"
+    },
+    {
+      "category": "Tai nghe",
+      "image": "/device-13.svg"
+    },
+    {
+      "category": "Ghế Gaming",
+      "image": "/device-15.svg"
+    }
+  ],
+  "unverifiedFields": [
+    "actual SKU/code",
+    "stock/onHand/reserved",
+    "current sale price",
+    "warranty policy",
+    "structured compatibility specifications",
+    "shipping dimensions/weight",
+    "image usage rights",
+    "store brand/contact/address"
+  ],
+  "productionActions": [
+    "Replace TTGShop identity and contact information",
+    "Review or replace images and promotional banners",
+    "Import actual SKUs with traceable opening stock",
+    "Validate product specifications and warranty terms",
+    "Configure Hanoi shipping zones and actual fee policies",
+    "Keep sourceId-to-SKU mapping only for explicit development migration"
+  ]
+}

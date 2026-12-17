@@ -1,0 +1,40 @@
+import { rateLimit } from "./middlewares/rate-limit.js";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import cookieParser from "cookie-parser";
+import { requestContext } from "./middlewares/request-context.js";
+import { originGuard } from "./middlewares/security.js";
+import { errorHandler, notFound } from "./middlewares/error-handler.js";
+import { sessionService } from "./services/session-service.js";
+import { createRoutes } from "./routes/index.js";
+export function createApp({ db, config, logger, state = { stopping: false } }) {
+  const app = express();
+  app.disable("x-powered-by");
+  app.set("trust proxy", config.TRUST_PROXY_HOPS);
+  app.use(requestContext(logger));
+  app.use(helmet());
+  app.use(originGuard(config));
+  app.use(
+    cors({
+      origin: (origin, cb) =>
+        cb(null, origin ? config.allowedOrigins.includes(origin) : false),
+      credentials: true,
+      exposedHeaders: ["X-Request-Id"],
+      allowedHeaders: ["Content-Type", "X-CSRF-Token", "Idempotency-Key"],
+      methods: ["GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"],
+    }),
+  );
+  app.use(express.json({ limit: config.BODY_LIMIT, strict: true }));
+  app.use(cookieParser());
+  app.use(rateLimit(db, config));
+  app.use((req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+  });
+  const sessions = sessionService(db, config);
+  app.use("/api/v1", createRoutes({ db, sessions, state }));
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}
