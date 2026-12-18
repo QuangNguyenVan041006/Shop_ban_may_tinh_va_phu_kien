@@ -248,6 +248,9 @@ test("select SKU, cart, quote and retry order with the same idempotency key", as
   await page.getByLabel("Họ và tên", { exact: true }).fill("Khách Hà Nội");
   await page.getByLabel("Số điện thoại", { exact: true }).fill("0901234567");
   await page
+    .getByLabel("Email nhận thông tin", { exact: true })
+    .fill("customer@example.test");
+  await page
     .getByLabel("Địa chỉ nhận hàng tại Hà Nội")
     .fill("Địa chỉ thử nghiệm");
   await page.getByLabel("Phường/xã", { exact: true }).fill("Phường thử nghiệm");

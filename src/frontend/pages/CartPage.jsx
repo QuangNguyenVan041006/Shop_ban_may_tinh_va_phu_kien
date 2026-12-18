@@ -9,7 +9,8 @@ import { useStore } from "../context/StoreContext.jsx";
 import { useMockData } from "../config/runtime.js";
 import { money } from "../utils/money.js";
 export function CartPage() {
-  const { items, subtotal, loading, error, busy, loadCart, qty } = useStore();
+  const { items, subtotal, loading, error, busy, loadCart, qty, clearCart } =
+    useStore();
   useEffect(() => {
     const c = new AbortController();
     loadCart(c.signal);
@@ -39,10 +40,26 @@ export function CartPage() {
             {items.map((p) => (
               <article className="cartrow" key={p.id}>
                 <ProductImage
-                  src={typeof p.image === "object" ? p.image.url : p.image}
+                  src={typeof p.image === "object" ? p.image?.url : p.image}
                   alt={p.name}
                 />
-                <div className="cart-product-name">{p.name}</div>
+                <div className="cart-product-name">
+                  {p.name}
+                  {p.priceChanged && (
+                    <p role="status">Giá đã thay đổi; giỏ hiển thị giá mới.</p>
+                  )}
+                  {p.availability === "unavailable" ? (
+                    <p className="field-error">
+                      Sản phẩm đã ngừng bán. Hãy xóa khỏi giỏ.
+                    </p>
+                  ) : (
+                    p.issues?.length > 0 && (
+                      <p className="field-error">
+                        Không đủ hàng. Hãy giảm số lượng hoặc xóa sản phẩm.
+                      </p>
+                    )
+                  )}
+                </div>
                 <strong>{money(p.unitPrice)}</strong>
                 <QuantityControl
                   value={p.quantity}
@@ -72,6 +89,16 @@ export function CartPage() {
                 ? "Giỏ tham khảo; tồn kho chưa được xác nhận."
                 : "Phí giao và tổng thanh toán được xác nhận ở bước tiếp theo."}
             </p>
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={() => {
+                if (window.confirm("Xóa toàn bộ sản phẩm trong giỏ?"))
+                  clearCart();
+              }}
+            >
+              Xóa giỏ hàng
+            </Button>
             <ButtonLink to="/checkout">TIẾN HÀNH ĐẶT HÀNG</ButtonLink>
           </div>
         </section>

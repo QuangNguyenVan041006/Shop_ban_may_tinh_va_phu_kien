@@ -108,8 +108,20 @@ export function CheckoutPage() {
       await loadCart();
     } catch (err) {
       N(err.message);
-      if (["QUOTE_CHANGED", "QUOTE_EXPIRED", "OUT_OF_STOCK"].includes(err.code))
+      if (err.code === "QUOTE_CHANGED" && err.details?.quote) {
+        Q(err.details.quote);
+        key.current = crypto.randomUUID();
+      } else if (
+        [
+          "QUOTE_CHANGED",
+          "QUOTE_EXPIRED",
+          "OUT_OF_STOCK",
+          "CART_VERSION_CONFLICT",
+        ].includes(err.code)
+      ) {
         Q(null);
+        if (err.code === "CART_VERSION_CONFLICT") await loadCart();
+      }
     } finally {
       B(false);
       lock.current = false;
@@ -173,6 +185,7 @@ export function CheckoutPage() {
             <FormField
               name="email"
               label="Email nhận thông tin"
+              required={!useMockData}
               type="email"
               autoComplete="email"
               maxLength={254}
@@ -249,6 +262,10 @@ export function CheckoutPage() {
                 </>
               )}
             </div>
+            <p>
+              Báo giá chưa giữ hàng. Đơn chỉ được tạo khi máy chủ xác nhận đủ
+              tồn kho.
+            </p>
             <Alert>{notice}</Alert>
             {quote ? (
               <Button busy={busy} onClick={confirm}>

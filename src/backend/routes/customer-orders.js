@@ -17,9 +17,22 @@ export function customerOrderRoutes(router, db, sessions, context) {
     number: o.number,
     status: o.status,
     canLink: !o.userId,
+    version: o.version,
+    paymentMethod: o.paymentMethod,
+    paymentStatus: o.paymentStatus,
+    expiresAt: o.expiresAt,
+    canCancel:
+      ["pending", "confirmed"].includes(o.status) &&
+      o.paymentStatus === "pending",
     createdAt: o.createdAt,
     contact: o.contactSnapshot,
     address: o.addressSnapshot,
+    history: o.history?.map((h) => ({
+      id: h.id,
+      status: h.toStatus,
+      reason: h.reason,
+      createdAt: h.createdAt,
+    })),
     items: o.items?.map((i) => ({
       id: i.id,
       name: i.nameSnapshot,
@@ -76,7 +89,10 @@ export function customerOrderRoutes(router, db, sessions, context) {
             }
           : {}),
       },
-      include: { items: true },
+      include: {
+        items: true,
+        history: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] },
+      },
     });
     if (!order) throw missing();
     sendData(res, orderView(order));

@@ -159,7 +159,7 @@ test("build controls have labels and add chosen components; quantity and removal
   await expect(page.locator(".cartrow")).toHaveCount(1);
   await page.getByRole("button", { name: /Tăng số lượng/ }).click();
   await expect(page.locator(".quantity output")).toHaveText("2");
-  await page.getByRole("button", { name: /Xóa / }).click();
+  await page.locator(".cartrows").getByRole("button", { name: /Xóa / }).click();
   await expect(
     page.getByRole("heading", { name: "Giỏ hàng đang trống" }),
   ).toBeVisible();

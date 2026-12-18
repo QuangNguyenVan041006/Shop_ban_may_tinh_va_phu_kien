@@ -57,8 +57,8 @@ export function authenticationRoutes(router, db, sessions, context) {
         "INVALID_CREDENTIALS",
         "Email hoặc mật khẩu không đúng.",
       );
-    await sessions.login(req, res, user, req.session);
-    sendData(res, await publicUser(db, user));
+    const cartMerge = await sessions.login(req, res, user, req.session);
+    sendData(res, { ...(await publicUser(db, user)), cartMerge });
   });
   router.post("/auth/logout", auth, csrf, async (req, res) => {
     const raw = req.cookies?.[guestCookie];

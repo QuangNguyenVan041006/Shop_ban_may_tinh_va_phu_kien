@@ -25,7 +25,9 @@
     "test:backend:integration": "node scripts/test-backend-integration.js",
     "db:cleanup": "node scripts/cleanup-backend.js",
     "test:catalog:e2e": "node scripts/test-catalog-e2e.js",
-    "notifications:preview": "node scripts/preview-notification.js"
+    "notifications:preview": "node scripts/preview-notification.js",
+    "orders:expire": "node scripts/expire-orders.js",
+    "checkout:configure": "node scripts/configure-checkout.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

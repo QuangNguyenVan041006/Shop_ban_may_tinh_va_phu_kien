@@ -1,6 +1,6 @@
 ﻿# Website bán PC và phụ kiện — Hà Nội
 
-React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai Phase 0–4: nền frontend/backend, catalog, tài khoản, địa chỉ, phiên và phân quyền dùng PostgreSQL. Chưa phải bản ra mắt: giao dịch giỏ/đơn COD thuộc Phase 5; email/SMS hiện lưu outbox mã hóa và cần cấu hình kênh gửi thực tế.
+React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai Phase 0–5: catalog, tài khoản, phân quyền, giỏ, báo giá, đặt/hủy COD và giữ/hoàn tồn trên PostgreSQL. Chưa mở bán: checkout cần chính sách phí/hạn mức/thời hạn được chủ cửa hàng duyệt; email/SMS vẫn cần cấu hình kênh gửi thực tế.
 
 ## Chạy dự án
 
@@ -24,6 +24,8 @@ Setup tạo credential local ngẫu nhiên trong `src/backend/.env` được Git
 
 `npm run dev` vẫn chỉ chạy frontend; cần backend chạy ở terminal khác bằng `npm run dev:backend`. Frontend mặc định dùng API, Vite proxy `/api` tới cổng 3001.
 
+Checkout chưa cấu hình sẽ trả `CHECKOUT_NOT_CONFIGURED`; xem cách nạp chính sách đã duyệt và chạy tác vụ hết hạn tại [Phase 5](docs/phase-5/README.md). Seed không tự bật phí mẫu hoặc mở bán COD.
+
 ## Dữ liệu và chế độ phát triển
 
 `npm run db:seed` tạo 6 sản phẩm mẫu có nhãn phát triển, 4 banner và 1 collection trong database local; tồn mẫu bằng 0, không dùng làm hàng thật. Seed lặp không reset giá/tồn đã sửa và bị từ chối ngoài development/test/local database được phép.
@@ -40,7 +42,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 - [Phase 2](docs/phase-2/README.md): nền Express/PostgreSQL, tạo owner và cấu hình vận hành local.
 - [Phase 3](docs/phase-3/README.md): catalog, stock/price, CMS đọc và tích hợp API thật.
 - [Phase 4](docs/phase-4/README.md): tài khoản, phiên, địa chỉ, phân quyền và tra cứu đơn có xác minh.
-- [OpenAPI hiện tại](docs/phase-4/openapi.json): API tổng hợp qua Phase 4.
+- [Phase 5](docs/phase-5/README.md): giỏ/checkout/COD, giữ tồn, retry/idempotency, hủy và hết hạn.
+- [OpenAPI hiện tại](docs/phase-5/openapi.json): API tổng hợp qua Phase 5.
 
 ## Kiểm thử
 
@@ -51,7 +54,7 @@ npm run test:frontend
 npm run test:catalog:e2e
 ```
 
-Kết quả Phase 4: 13 unit + 35 integration PostgreSQL + 20 regression frontend + 16 E2E desktop/mobile với API thật = **84 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
+Kết quả Phase 5: 16 unit + 53 integration PostgreSQL + 20 regression frontend + 22 E2E desktop/mobile với API thật = **111 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
 
 Windows dùng Edge trong Playwright. Môi trường khác cần `npx playwright install chromium`. E2E thật dùng cổng 3103/5177; regression UI dùng 5175/4175 để không ảnh hưởng cổng phát triển 3001/5173.
 

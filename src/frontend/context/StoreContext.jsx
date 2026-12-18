@@ -10,7 +10,12 @@ import { stored } from "../utils/storage.js";
 import { getPreviewCatalog } from "../services/preview-data.js";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { useMockData } from "../config/runtime.js";
-import { fetchCart, addCartItem, changeCartItem } from "../services/cart.js";
+import {
+  fetchCart,
+  addCartItem,
+  changeCartItem,
+  clearRemoteCart,
+} from "../services/cart.js";
 const StoreContext = createContext(null),
   CART_KEY = "pcshop:preview-cart:v1";
 function clean(value, products = null) {
@@ -42,11 +47,24 @@ export function StoreProvider({ children }) {
     [busy, B] = useState(false),
     [notice, setNotice] = useState(""),
     [modal, setModal] = useState("");
+  useEffect(() => {
+    if (!useMockData && Object.keys(clean(stored(CART_KEY, {}))).length)
+      setNotice(
+        "Giỏ tham khảo cũ chưa có mã SKU hợp lệ để nhập. Vui lòng chọn lại sản phẩm từ danh mục hiện tại.",
+      );
+  }, []);
   const generation = useRef(0);
   useEffect(() => {
-    const clear = () => {
+    const clear = (event) => {
       if (useMockData) return;
       generation.current++;
+      if (event.detail?.merged)
+        setNotice(
+          [
+            "Đã hợp nhất giỏ khách vào tài khoản.",
+            ...(event.detail.warnings || []),
+          ].join(" "),
+        );
       R(null);
       remoteRef.current = null;
       setCart({});
@@ -166,6 +184,15 @@ export function StoreProvider({ children }) {
       }),
     );
   }
+  async function clearCart() {
+    if (useMockData) {
+      setCart({});
+      return true;
+    }
+    return mutate(() =>
+      clearRemoteCart({ expectedVersion: remoteRef.current?.version }),
+    );
+  }
   const items = useMockData
     ? products
         .filter((p) => cart[p.id])
@@ -199,6 +226,7 @@ export function StoreProvider({ children }) {
         loadCart,
         add,
         qty,
+        clearCart,
         notice,
         setNotice,
         modal,

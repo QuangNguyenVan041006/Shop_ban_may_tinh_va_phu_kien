@@ -26,14 +26,17 @@ export function AccountModal({ type, close }) {
     B(true);
     const form = new FormData(event.currentTarget);
     try {
-      await request(register ? "/auth/register" : "/auth/login", {
-        method: "POST",
-        body: {
-          ...(register ? { name: form.get("name") } : {}),
-          email: form.get("email"),
-          password: form.get("password"),
+      const response = await request(
+        register ? "/auth/register" : "/auth/login",
+        {
+          method: "POST",
+          body: {
+            ...(register ? { name: form.get("name") } : {}),
+            email: form.get("email"),
+            password: form.get("password"),
+          },
         },
-      });
+      );
       S(
         register
           ? "Tạo tài khoản thành công. Bạn có thể đăng nhập."
@@ -41,7 +44,11 @@ export function AccountModal({ type, close }) {
       );
       if (!register) {
         resetCsrf();
-        window.dispatchEvent(new Event("pcshop:auth-changed"));
+        window.dispatchEvent(
+          new CustomEvent("pcshop:auth-changed", {
+            detail: response.data.cartMerge,
+          }),
+        );
         close();
         navigate("/account");
       }

@@ -55,6 +55,7 @@ async function main() {
       "test",
       "--config",
       "playwright.catalog.config.js",
+      ...process.argv.slice(2),
     ],
   ]) {
     const result = spawnSync(process.execPath, args, { env, stdio: "inherit" });

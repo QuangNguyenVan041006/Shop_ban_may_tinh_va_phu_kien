@@ -15,10 +15,10 @@ export async function currentUser(signal) {
 export async function saveProfile(body) {
   return (await request("/auth/me", { method: "PATCH", body })).data;
 }
-export async function listOrders(signal) {
+export async function listOrders(signal, page = 1) {
   if (useMockData)
     throw new ApiError("Đăng nhập để xem lịch sử đơn hàng.", { status: 401 });
-  return request("/orders?page=1&pageSize=20", { signal });
+  return request("/orders?page=" + page + "&pageSize=20", { signal });
 }
 export async function getOrder(id, signal) {
   if (useMockData)

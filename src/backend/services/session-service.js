@@ -1,3 +1,4 @@
+import { mergeGuestCart, ownerLock } from "./cart-service.js";
 import { randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 import { AppError } from "../utils/app-error.js";
 export const hashToken = (value, secret) =>
@@ -18,40 +19,49 @@ export function sessionService(db, config) {
     async login(req, res, user, oldSession) {
       const token = randomBytes(32).toString("base64url");
       const csrf = hashToken(token + ":csrf", config.SESSION_SECRET);
-      await db.$transaction(async (tx) => {
-        await tx.$queryRawUnsafe(
-          'SELECT id FROM "User" WHERE id=$1::uuid FOR UPDATE',
-          user.id,
-        );
-        const fresh = await tx.user.findUnique({ where: { id: user.id } });
-        if (
-          !fresh ||
-          fresh.status !== "active" ||
-          fresh.authVersion !== user.authVersion ||
-          fresh.passwordHash !== user.passwordHash
-        )
-          throw new AppError(
-            401,
-            "INVALID_CREDENTIALS",
-            "Email hoặc mật khẩu không đúng.",
+      const merged = await db.$transaction(
+        async (tx) => {
+          await ownerLock(tx, { userId: user.id });
+          await tx.$queryRawUnsafe(
+            'SELECT id FROM "User" WHERE id=$1::uuid FOR UPDATE',
+            user.id,
           );
-        if (oldSession)
-          await tx.session.updateMany({
-            where: { id: oldSession.id },
-            data: { revokedAt: new Date() },
+          const fresh = await tx.user.findUnique({ where: { id: user.id } });
+          if (
+            !fresh ||
+            fresh.status !== "active" ||
+            fresh.authVersion !== user.authVersion ||
+            fresh.passwordHash !== user.passwordHash
+          )
+            throw new AppError(
+              401,
+              "INVALID_CREDENTIALS",
+              "Email hoặc mật khẩu không đúng.",
+            );
+          const result = await mergeGuestCart(tx, user, oldSession);
+          if (oldSession)
+            await tx.session.updateMany({
+              where: { id: oldSession.id },
+              data: { revokedAt: new Date() },
+            });
+          await tx.session.create({
+            data: {
+              kind: "user",
+              userId: user.id,
+              authVersion: user.authVersion,
+              tokenHash: digest(token),
+              csrfHash: digest(csrf),
+              expiresAt: new Date(
+                Date.now() + config.SESSION_TTL_SECONDS * 1000,
+              ),
+            },
           });
-        await tx.session.create({
-          data: {
-            kind: "user",
-            userId: user.id,
-            authVersion: user.authVersion,
-            tokenHash: digest(token),
-            csrfHash: digest(csrf),
-            expiresAt: new Date(Date.now() + config.SESSION_TTL_SECONDS * 1000),
-          },
-        });
-      });
+          return result;
+        },
+        { maxWait: 10000, timeout: 15000 },
+      );
       res.cookie(sessionCookieName(config), token, cookieOptions(config));
+      return merged;
     },
     async logout(req, res) {
       const session = await this.find(req);
@@ -108,6 +118,8 @@ export function sessionService(db, config) {
             expiresAt: new Date(Date.now() + config.SESSION_TTL_SECONDS * 1000),
           },
         });
+        req.cookies ||= {};
+        req.cookies[sessionCookieName(config)] = token;
         res.cookie(sessionCookieName(config), token, cookieOptions(config));
       }
       return csrfToken;

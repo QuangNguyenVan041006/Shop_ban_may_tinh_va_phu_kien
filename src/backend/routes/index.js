@@ -1,3 +1,4 @@
+import { commerceRoutes } from "./commerce.js";
 import { accountRoutes } from "./accounts.js";
 import { catalogController } from "../controllers/catalog-controller.js";
 import { Router } from "express";
@@ -12,6 +13,7 @@ export function createRoutes({ db, sessions, state }) {
     sendData(res, { csrfToken: await sessions.csrf(req, res) }),
   );
   accountRoutes(router, db, sessions);
+  commerceRoutes(router, db, sessions);
   const catalog = catalogController(db);
   router.get("/categories", catalog.categories);
   router.get("/brands", catalog.brands);

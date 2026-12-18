@@ -2,16 +2,49 @@ import { apiBaseUrl } from "../config/runtime.js";
 export class ApiError extends Error {
   constructor(
     message,
-    { code = "REQUEST_FAILED", status = 0, fields = [], requestId } = {},
+    {
+      code = "REQUEST_FAILED",
+      status = 0,
+      fields = [],
+      requestId,
+      details,
+    } = {},
   ) {
     super(message);
     this.name = "ApiError";
-    Object.assign(this, { code, status, fields, requestId });
+    Object.assign(this, { code, status, fields, requestId, details });
   }
 }
-let csrfToken;
+let csrfToken,
+  csrfPromise,
+  csrfVersion = 0;
 export function resetCsrf() {
   csrfToken = undefined;
+  csrfPromise = undefined;
+  csrfVersion++;
+}
+export async function ensureCsrf(signal) {
+  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+  if (csrfToken) return csrfToken;
+  if (!csrfPromise) {
+    const version = csrfVersion;
+    csrfPromise = request("/auth/csrf")
+      .then((result) => {
+        if (typeof result.data.csrfToken !== "string")
+          throw new ApiError("Không tạo được phiên yêu cầu.", {
+            code: "INVALID_RESPONSE",
+          });
+        if (version !== csrfVersion) return null;
+        csrfToken = result.data.csrfToken;
+        return csrfToken;
+      })
+      .finally(() => {
+        if (version === csrfVersion) csrfPromise = undefined;
+      });
+  }
+  const token = await csrfPromise;
+  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+  return token || ensureCsrf(signal);
 }
 export async function request(
   path,
@@ -31,15 +64,7 @@ export async function request(
     const h = new Headers(headers);
     h.set("Accept", "application/json");
     if (body !== undefined) h.set("Content-Type", "application/json");
-    if (mutation) {
-      if (!csrfToken) {
-        const result = await request("/auth/csrf", {
-          signal: controller.signal,
-        });
-        csrfToken = result.data.csrfToken;
-      }
-      h.set("X-CSRF-Token", csrfToken);
-    }
+    if (mutation) h.set("X-CSRF-Token", await ensureCsrf(controller.signal));
     const response = await fetch(apiBaseUrl + path, {
       method,
       headers: h,
@@ -63,6 +88,7 @@ export async function request(
           status: response.status,
           code: json?.error?.code,
           fields: json?.error?.fields,
+          details: json?.error?.details,
           requestId:
             json?.error?.requestId || response.headers.get("X-Request-Id"),
         },

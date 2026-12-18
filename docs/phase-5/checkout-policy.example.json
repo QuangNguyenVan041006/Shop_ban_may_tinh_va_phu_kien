@@ -1,0 +1,10 @@
+﻿{
+  "version": "REPLACE_WITH_REVIEWED_VERSION",
+  "currency": "VND",
+  "taxMode": "included",
+  "quoteTtlSeconds": null,
+  "codHoldSeconds": null,
+  "codMaxAmount": null,
+  "assemblyFee": null,
+  "shippingRates": [{ "provinceName": "Hà Nội", "fee": null }]
+}

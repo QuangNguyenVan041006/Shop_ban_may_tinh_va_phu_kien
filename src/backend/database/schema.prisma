@@ -255,6 +255,7 @@ model CartItem {
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   cartId String @db.Uuid
   skuId String @db.Uuid
+  unitPriceSeen BigInt?
   cart Cart @relation(fields:[cartId],references:[id],onDelete:Cascade)
   sku Sku @relation(fields:[skuId],references:[id],onDelete:Restrict)
   quantity Int
@@ -284,6 +285,8 @@ model Order {
   quoteId String @unique @db.Uuid
   quote Quote @relation(fields:[quoteId],references:[id],onDelete:Restrict)
   status OrderStatus @default(pending)
+  paymentMethod String @default("cod") @db.VarChar(20)
+  paymentStatus String @default("pending") @db.VarChar(30)
   currency String @default("VND") @db.Char(3)
   subtotal BigInt
   discountTotal BigInt @default(0)
@@ -313,7 +316,7 @@ model OrderItem {
   order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
   sku Sku @relation(fields:[skuId],references:[id],onDelete:Restrict)
   skuCodeSnapshot String @db.VarChar(80)
-  nameSnapshot String @db.VarChar(300)
+  nameSnapshot String @db.VarChar(600)
   quantity Int
   unitPrice BigInt
   discountTotal BigInt @default(0)
@@ -503,4 +506,11 @@ model OrderChallenge {
  usedAt DateTime? @db.Timestamptz(3)
  createdAt DateTime @default(now()) @db.Timestamptz(3)
  @@index([expiresAt])
+}
+
+model CheckoutPolicy {
+ code String @id @db.VarChar(40)
+ configuration Json
+ testOnly Boolean @default(false)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }

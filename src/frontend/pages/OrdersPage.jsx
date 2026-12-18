@@ -1,7 +1,8 @@
+import { OrderSummary } from "../components/orders/OrderSummary.jsx";
 import { request } from "../services/http.js";
 import { Alert } from "../components/common/Alert.jsx";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { listOrders, getOrder } from "../services/account.js";
 import { PageState } from "../components/common/PageState.jsx";
@@ -21,6 +22,12 @@ export const orderStatus = {
   returned: "Đã hoàn hàng",
 };
 export function OrdersPage() {
+  const [params, setParams] = useSearchParams();
+  const requestedPage = Number(params.get("page") || 1);
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
   const [claimMessage, setClaimMessage] = useState(""),
     [claimBusy, setClaimBusy] = useState(false);
   async function claim() {
@@ -35,11 +42,28 @@ export function OrdersPage() {
       setClaimBusy(false);
     }
   }
+  async function cancel() {
+    const reason = window.prompt("Lý do hủy đơn:");
+    if (!reason?.trim()) return;
+    setClaimBusy(true);
+    setClaimMessage("");
+    try {
+      await request("/orders/" + id + "/cancel", {
+        method: "POST",
+        body: { expectedVersion: result.data.version, reason: reason.trim() },
+      });
+      result.retry();
+    } catch (e) {
+      setClaimMessage(e.message);
+    } finally {
+      setClaimBusy(false);
+    }
+  }
   const { id } = useParams(),
     { setModal } = useStore();
   const result = useAsyncResource(
-    (signal) => (id ? getOrder(id, signal) : listOrders(signal)),
-    id || "orders",
+    (signal) => (id ? getOrder(id, signal) : listOrders(signal, page)),
+    id || "orders:" + page,
   );
   useEffect(() => {
     window.addEventListener("pcshop:auth-changed", result.retry);
@@ -72,6 +96,25 @@ export function OrdersPage() {
       ) : id ? (
         <section className="panel order-detail">
           <h2>Đơn {result.data.number}</h2>
+          <p>
+            Thanh toán COD ·{" "}
+            {result.data.paymentStatus === "paid"
+              ? "Đã thanh toán"
+              : result.data.paymentStatus === "cancelled"
+                ? "Đã hủy thanh toán"
+                : "Chưa thanh toán"}
+          </p>
+          {result.data.canCancel && (
+            <Button variant="outline" busy={claimBusy} onClick={cancel}>
+              Hủy đơn hàng
+            </Button>
+          )}
+          {result.data.expiresAt && result.data.status === "pending" && (
+            <p>
+              Hạn xác nhận:{" "}
+              {new Date(result.data.expiresAt).toLocaleString("vi-VN")}
+            </p>
+          )}
           {result.data.canLink && (
             <Button variant="outline" busy={claimBusy} onClick={claim}>
               Liên kết đơn với tài khoản
@@ -79,6 +122,7 @@ export function OrdersPage() {
           )}
           <Alert kind="info">{claimMessage}</Alert>
           <p>{orderStatus[result.data.status] || result.data.status}</p>
+          <OrderSummary order={result.data} />
           {result.data.items?.map((item) => (
             <div className="order-item" key={item.id}>
               <span>
@@ -90,6 +134,17 @@ export function OrdersPage() {
           <p className="bigprice">
             {money(result.data.totals?.grandTotal || 0)}
           </p>
+          {result.data.history?.length > 0 && (
+            <section>
+              <h3>Lịch sử đơn hàng</h3>
+              {result.data.history.map((h) => (
+                <p key={h.id}>
+                  {new Date(h.createdAt).toLocaleString("vi-VN")} ·{" "}
+                  {orderStatus[h.status] || h.status} · {h.reason}
+                </p>
+              ))}
+            </section>
+          )}
           <ButtonLink variant="outline" to="/orders">
             Danh sách đơn hàng
           </ButtonLink>
@@ -112,6 +167,27 @@ export function OrdersPage() {
               </ButtonLink>
             </article>
           ))}
+          {result.data.meta?.totalPages > 1 && (
+            <nav aria-label="Phân trang đơn hàng">
+              <Button
+                variant="outline"
+                disabled={page <= 1}
+                onClick={() => setParams({ page: String(page - 1) })}
+              >
+                Trang trước
+              </Button>{" "}
+              <span>
+                Trang {page} / {result.data.meta.totalPages}
+              </span>{" "}
+              <Button
+                variant="outline"
+                disabled={page >= result.data.meta.totalPages}
+                onClick={() => setParams({ page: String(page + 1) })}
+              >
+                Trang tiếp
+              </Button>
+            </nav>
+          )}
         </div>
       )}
     </>

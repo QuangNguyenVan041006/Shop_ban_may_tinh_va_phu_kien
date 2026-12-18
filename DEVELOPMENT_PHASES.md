@@ -185,24 +185,26 @@ Khách đăng nhập được, tải lại không mất phiên hợp lệ và đ
 
 ## 8. Phase 5 — Giỏ hàng, checkout và đơn hàng COD
 
+Đã triển khai phần ứng dụng và kiểm thử; xem [tài liệu Phase 5](docs/phase-5/README.md). Phí giao/hạn mức/thời hạn COD là cấu hình bắt buộc do cửa hàng chốt; chưa nạp chính sách mẫu vào dev/production.
+
 ### Backend
 
-- [ ] API lấy giỏ, thêm, cập nhật số lượng, xóa mặt hàng và xóa giỏ.
-- [ ] Quy định cách hợp nhất giỏ local với giỏ tài khoản sau đăng nhập.
-- [ ] API báo giá/checkout tính lại giá, phí giao hàng và kiểm tra SKU còn bán.
-- [ ] Tạo đơn trong transaction; trừ hoặc giữ tồn kho bằng thao tác có điều kiện để tránh bán vượt kho khi nhiều khách cùng mua.
-- [ ] Lưu snapshot tên/SKU/giá vào OrderItem và địa chỉ vào Order để thay đổi sau này không làm sai đơn cũ.
-- [ ] Chống tạo đơn trùng khi khách bấm lại hoặc retry bằng idempotency key và ràng buộc database.
-- [ ] API lịch sử, chi tiết và hủy đơn theo quyền sở hữu/trạng thái cho phép; luồng khách chưa đăng nhập cần bằng chứng truy cập hợp lệ.
-- [ ] Khi hủy đơn, hoàn phần tồn đã giữ/trừ đúng một lần và ghi lịch sử.
+- [x] API lấy giỏ, thêm, cập nhật số lượng, xóa mặt hàng và xóa giỏ.
+- [x] Quy định cách hợp nhất giỏ local với giỏ tài khoản sau đăng nhập.
+- [x] API báo giá/checkout tính lại giá, phí giao hàng và kiểm tra SKU còn bán.
+- [x] Tạo đơn trong transaction; trừ hoặc giữ tồn kho bằng thao tác có điều kiện để tránh bán vượt kho khi nhiều khách cùng mua.
+- [x] Lưu snapshot tên/SKU/giá vào OrderItem và địa chỉ vào Order để thay đổi sau này không làm sai đơn cũ.
+- [x] Chống tạo đơn trùng khi khách bấm lại hoặc retry bằng idempotency key và ràng buộc database.
+- [x] API lịch sử, chi tiết và hủy đơn theo quyền sở hữu/trạng thái cho phép; luồng khách chưa đăng nhập cần bằng chứng truy cập hợp lệ.
+- [x] Khi hủy đơn, hoàn phần tồn đã giữ/trừ đúng một lần và ghi lịch sử.
 
 ### Frontend
 
-- [ ] Giỏ đồng bộ backend cho tài khoản; hiển thị khi sản phẩm bị xóa, hết hàng hoặc đổi giá.
-- [ ] Checkout kiểm tra người nhận, số điện thoại, địa chỉ, phí giao hàng và phương thức COD.
-- [ ] Khóa nút lúc gửi đơn; hiển thị lỗi có thể khôi phục và mã đơn sau thành công.
-- [ ] Chỉ xóa giỏ sau khi server xác nhận đơn đã tạo.
-- [ ] Trang lịch sử/chi tiết đơn và thao tác hủy hợp lệ.
+- [x] Giỏ đồng bộ backend cho tài khoản; hiển thị khi sản phẩm bị xóa, hết hàng hoặc đổi giá.
+- [x] Checkout kiểm tra người nhận, số điện thoại, địa chỉ, phí giao hàng và phương thức COD.
+- [x] Khóa nút lúc gửi đơn; hiển thị lỗi có thể khôi phục và mã đơn sau thành công.
+- [x] Chỉ xóa giỏ sau khi server xác nhận đơn đã tạo.
+- [x] Trang lịch sử/chi tiết đơn và thao tác hủy hợp lệ.
 
 ### Trạng thái đơn dự kiến
 
