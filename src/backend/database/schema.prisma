@@ -52,6 +52,7 @@ enum JobStatus {
 }
 
 model User {
+  promotionUses PromotionUse[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   emailNormalized String @unique @db.VarChar(254)
   name String @db.VarChar(100)
@@ -267,6 +268,8 @@ model CartItem {
   @@unique([cartId,skuId])
 }
 model Quote {
+  couponSnapshot Json?
+  paymentMethod String @default("cod") @db.VarChar(20)
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   cartId String @db.Uuid
   cart Cart @relation(fields:[cartId],references:[id],onDelete:Restrict)
@@ -283,6 +286,8 @@ model Quote {
   @@index([cartId,expiresAt])
 }
 model Order {
+  promotionUse PromotionUse?
+  payment Payment?
   afterSalesPolicy Json?
   shipments Shipment[]
   serviceCases ServiceCase[]
@@ -543,6 +548,8 @@ model MediaAsset {
  createdAt DateTime @default(now()) @db.Timestamptz(3)
 }
 model CashEvent {
+ paymentId String? @db.Uuid
+ payment Payment? @relation(fields:[paymentId],references:[id],onDelete:Restrict)
  remittance Json?
  serviceCaseId String? @unique @db.Uuid
  serviceCase ServiceCase? @relation(fields:[serviceCaseId],references:[id],onDelete:Restrict)
@@ -553,12 +560,149 @@ model CashEvent {
  amount BigInt
  reference String @db.VarChar(150)
  reason String @db.VarChar(300)
- actorId String @db.Uuid
+ actorId String? @db.Uuid
  operationKey String @unique @db.VarChar(150)
  occurredAt DateTime @db.Timestamptz(3)
  createdAt DateTime @default(now()) @db.Timestamptz(3)
  @@unique([orderId,kind,reference])
  @@index([occurredAt,kind])
+}
+
+model Promotion {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ code String @unique @db.VarChar(40)
+ name String @db.VarChar(150)
+ active Boolean @default(false)
+ kind String @db.VarChar(20)
+ value Int
+ minimumSubtotal BigInt
+ maximumDiscount BigInt
+ maxUses Int
+ perUserLimit Int
+ startsAt DateTime @db.Timestamptz(3)
+ endsAt DateTime @db.Timestamptz(3)
+ skuIds String[] @db.Uuid
+ categoryIds String[] @db.Uuid
+ version Int @default(1)
+ uses PromotionUse[]
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+model PromotionUse {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ promotionId String @db.Uuid
+ promotion Promotion @relation(fields:[promotionId],references:[id],onDelete:Restrict)
+ orderId String @unique @db.Uuid
+ order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
+ userId String @db.Uuid
+ user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+ discountAmount BigInt
+ snapshot Json
+ releasedAt DateTime? @db.Timestamptz(3)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([promotionId,userId,releasedAt])
+}
+model Payment {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ orderId String @unique @db.Uuid
+ order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
+ reference String @unique @db.VarChar(40)
+ provider String @default("sepay") @db.VarChar(20)
+ environment String @db.VarChar(20)
+ accountNumber String @db.VarChar(50)
+ bankCode String @db.VarChar(50)
+ bankGateway String? @db.VarChar(50)
+ accountHolder String @db.VarChar(150)
+ amount BigInt
+ currency String @default("VND") @db.Char(3)
+ status String @default("pending") @db.VarChar(30)
+ version Int @default(1)
+ transactionNo String? @db.VarChar(150)
+ expiresAt DateTime @db.Timestamptz(3)
+ paidAt DateTime? @db.Timestamptz(3)
+ responseCode String? @db.VarChar(10)
+ exception String? @db.VarChar(300)
+ lastQueriedAt DateTime? @db.Timestamptz(3)
+ cashEvents CashEvent[]
+ events PaymentEvent[]
+ refunds PaymentRefund[]
+ transfers BankTransfer[]
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@index([status,lastQueriedAt])
+ @@unique([environment,accountNumber,transactionNo])
+}
+model PaymentSettings {
+ code String @id @db.VarChar(30)
+ version Int @default(1)
+ configuration Json
+ encryptedSecrets String
+ updatedBy String @db.Uuid
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+model PaymentEvent {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ paymentId String @db.Uuid
+ payment Payment @relation(fields:[paymentId],references:[id],onDelete:Restrict)
+ digest String @unique @db.Char(64)
+ source String @db.VarChar(20)
+ responseCode String @db.VarChar(10)
+ transactionStatus String @db.VarChar(10)
+ applied Boolean
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([paymentId,createdAt])
+}
+model PaymentRefund {
+ bankTransferId String? @unique @db.Uuid
+ bankTransfer BankTransfer? @relation(fields:[bankTransferId],references:[id],onDelete:Restrict)
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ paymentId String @db.Uuid
+ payment Payment @relation(fields:[paymentId],references:[id],onDelete:Restrict)
+ reference String @unique @db.VarChar(32)
+ amount BigInt
+ reason String @db.VarChar(300)
+ serviceCaseId String? @unique @db.Uuid
+ status String @default("requested") @db.VarChar(30)
+ version Int @default(1)
+ requestedBy String @db.Uuid
+ approvedBy String? @db.Uuid
+ evidence String? @db.VarChar(150)
+ requestSnapshot Json?
+ responseCode String? @db.VarChar(10)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@index([paymentId,status])
+}
+model BankTransfer {
+ version Int @default(1)
+ matchedReference String? @db.VarChar(40)
+ settlementEvidence String? @db.VarChar(150)
+ settlementActorId String? @db.Uuid
+ settledAt DateTime? @db.Timestamptz(3)
+ refundedByDebitId String? @unique @db.Uuid
+ refundedByDebit BankTransfer? @relation("TransferExceptionRefund",fields:[refundedByDebitId],references:[id],onDelete:Restrict)
+ refundedCredit BankTransfer? @relation("TransferExceptionRefund")
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ providerId String @db.VarChar(100)
+ environment String @db.VarChar(20)
+ digest String @db.Char(64)
+ paymentId String? @db.Uuid
+ payment Payment? @relation(fields:[paymentId],references:[id],onDelete:Restrict)
+ accountNumber String @db.VarChar(50)
+ bankCode String @db.VarChar(50)
+ referenceCode String @db.VarChar(150)
+ content String @db.VarChar(2000)
+ direction String @db.VarChar(10)
+ amount BigInt
+ transactionDate DateTime @db.Timestamptz(3)
+ source String @db.VarChar(20)
+ status String @default("pending") @db.VarChar(30)
+ error String? @db.VarChar(300)
+ refund PaymentRefund?
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@unique([environment,providerId])
+ @@index([status,createdAt])
+ @@index([environment,accountNumber,referenceCode])
 }
 
 model FulfillmentPolicy {

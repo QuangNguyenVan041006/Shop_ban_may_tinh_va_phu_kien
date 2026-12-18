@@ -79,7 +79,7 @@ export async function prepareShipment(db, config, actor, id, input, key) {
           orderId: id,
           reference,
           mode: input.mode,
-          expectedCod: order.grandTotal,
+        expectedCod: order.paymentMethod === "cod" ? order.grandTotal : 0n,
           requestSnapshot: carrierPayload(order, policy, input, reference),
         },
       });

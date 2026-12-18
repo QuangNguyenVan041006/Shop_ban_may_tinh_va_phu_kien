@@ -273,20 +273,24 @@ Kiểm tra được đơn giao thành công, giao thất bại, hoàn hàng và 
 
 ## 11. Phase 8 — Thanh toán trực tuyến và khuyến mãi
 
+Đã triển khai phần ứng dụng theo phương án chủ dự án chọn: **QR chuyển khoản + SePay tự nhận giao dịch**, có [Cài đặt thanh toán và tài liệu Phase 8](docs/phase-8/README.md). Chưa có tài khoản SePay của cửa hàng nên kết nối thật tắt mặc định, cần nghiệm thu Test mode/Live. Hoàn tiền thực hiện qua ngân hàng rồi đối chiếu giao dịch tiền ra, không tự chuyển tiền bằng token SePay.
+
 ### Backend
 
-- [ ] Chọn nhà cung cấp thanh toán; triển khai trước ở sandbox.
-- [ ] Tạo giao dịch, xác minh chữ ký webhook/IPN và đối chiếu mã đơn, số tiền, đơn vị tiền tệ.
-- [ ] Xử lý callback trùng/khác thứ tự theo nguyên tắc idempotent; không tin URL redirect từ trình duyệt để đánh dấu đã thanh toán.
-- [ ] Chốt thời hạn giữ hàng; xử lý giao dịch thành công sau khi đơn hết hạn hoặc bị hủy.
-- [ ] Có tác vụ đối soát giao dịch chưa rõ trạng thái, quy trình hoàn tiền và ghi nhận lịch sử.
-- [ ] Mã giảm giá có điều kiện, hạn dùng, số lượt dùng và giới hạn mỗi người; server tính ưu đãi và cập nhật lượt dùng nhất quán.
+- [x] Chọn SePay, triển khai adapter hỗ trợ Test mode và Live, mặc định chưa bật.
+- [x] Tạo giao dịch QR, xác minh HMAC/API Key webhook và đối chiếu mã đơn, ngân hàng, tài khoản, tiền VND.
+- [x] Chống callback trùng/khác thứ tự; trạng thái tiền do backend và giao dịch ngân hàng quyết định.
+- [x] Cấu hình thời hạn giữ hàng; xử lý tiền về sau khi đơn hết hạn/hủy mà không tự giữ lại tồn.
+- [x] Worker/API đối soát, hàng chờ ngoại lệ, duyệt hoàn và chứng từ tiền ra theo quyền.
+- [x] Mã giảm giá có điều kiện, hạn dùng, tổng lượt và giới hạn theo tài khoản; cập nhật lượt trong transaction.
+- [x] Trang cài đặt nhập token/secret mã hóa, quyền owner, kiểm tra kết nối, bật/tắt QR.
+- [ ] Nghiệm thu Test mode/Live bằng tài khoản SePay và ngân hàng thực tế của cửa hàng.
 
 ### Frontend
 
-- [ ] Chọn phương thức thanh toán và áp dụng mã giảm giá có hiển thị điều kiện/lỗi.
-- [ ] Trang kết quả phân biệt đang chờ, thành công, thất bại, hủy; lấy trạng thái chính thức từ backend.
-- [ ] Hiển thị trạng thái hoàn tiền và hướng dẫn khi giao dịch chưa được xác nhận.
+- [x] Chọn COD/QR, áp dụng mã giảm giá và hiển thị ưu đãi/lỗi từ server.
+- [x] Trang QR tự theo dõi trạng thái chờ/đã nhận/hủy/hết hạn/cần đối soát, có retry khi API/ảnh lỗi.
+- [x] Hiển thị trạng thái hoàn tiền và hướng dẫn khi chưa có giao dịch được xác nhận.
 
 ### Tiêu chí hoàn thành
 

@@ -22,6 +22,13 @@ import {
   releaseStock,
 } from "./order-stock-service.js";
 import { sealNotification } from "./notification-service.js";
+import {
+  couponDiscount,
+  discountedLines,
+  releasePromotion,
+} from "./promotion-service.js";
+import { requirePaymentConfig } from "./sepay-service.js";
+import { paymentRuntime } from "./payment-settings-service.js";
 export async function commerceTransaction(db, operation) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -42,19 +49,28 @@ export async function commerceTransaction(db, operation) {
     }
   }
 }
-function totals(policy, snapshot, address) {
+function totals(policy, snapshot, address, discountTotal = 0, method = "cod") {
   const total = {
     subtotal: snapshot.subtotal,
-    discountTotal: 0,
+    discountTotal,
     shippingFee: shippingFee(policy, address),
     assemblyFee: policy.assemblyFee,
     taxTotal: 0,
     currency: "VND",
   };
   total.grandTotal = checkedMoney(
-    total.subtotal + total.shippingFee + total.assemblyFee,
+    total.subtotal -
+      total.discountTotal +
+      total.shippingFee +
+      total.assemblyFee,
   );
-  if (total.grandTotal > policy.codMaxAmount)
+  if (total.grandTotal < 1)
+    throw new AppError(
+      422,
+      "AMOUNT_LIMIT",
+      "Tổng thanh toán sau ưu đãi phải từ 1 VND.",
+    );
+  if (method === "cod" && total.grandTotal > policy.codMaxAmount)
     throw new AppError(
       422,
       "COD_LIMIT",
@@ -72,22 +88,44 @@ function assertGuestContact(session, contact) {
 }
 async function buildQuote(tx, config, session, cart, input) {
   assertGuestContact(session, input.recipient);
-  if (input.couponCode)
-    throw new AppError(
-      422,
-      "COUPON_UNAVAILABLE",
-      "Mã giảm giá chưa được hỗ trợ.",
-    );
+  const method = input.paymentMethod || "cod";
+  if (method === "bank_qr") {
+    config = await paymentRuntime(tx, config);
+    requirePaymentConfig(config);
+  }
   const policy = await checkoutPolicy(tx, config),
     snapshot = await saleSnapshot(tx, cart),
-    amounts = totals(policy, snapshot, input.address);
+    discount = await couponDiscount(tx, session, input.couponCode, snapshot),
+    amounts = totals(
+      policy,
+      snapshot,
+      input.address,
+      discount.discountTotal,
+      method,
+    ),
+    lines = discountedLines(
+      snapshot.lines,
+      discount.coupon,
+      discount.discountTotal,
+    );
+  if (
+    method === "bank_qr" &&
+    (amounts.grandTotal < 1 || amounts.grandTotal > 1000000000)
+  )
+    throw new AppError(
+      422,
+      "PAYMENT_AMOUNT_LIMIT",
+      "Thanh toán QR hỗ trợ tổng đơn từ 1 đến 1 tỷ VND.",
+    );
   const q = await tx.quote.create({
     data: {
       cartId: cart.id,
       cartVersion: cart.version,
       requestHash: fingerprint(input),
       totals: amounts,
-      lineSnapshots: snapshot.lines,
+      lineSnapshots: lines,
+      couponSnapshot: discount.coupon || undefined,
+      paymentMethod: method,
       addressSnapshot: input.address,
       recipientSnapshot: input.recipient,
       policyVersion: policy.policyVersion,
@@ -100,10 +138,11 @@ async function buildQuote(tx, config, session, cart, input) {
     cartVersion: cart.version,
     policyVersion: q.policyVersion,
     totals: amounts,
-    lines: snapshot.lines,
+    lines,
+    coupon: discount.coupon,
     address: input.address,
     recipient: input.recipient,
-    paymentMethod: "cod",
+    paymentMethod: method,
   };
 }
 export async function createQuote(db, config, session, input) {
@@ -154,6 +193,16 @@ export async function createCodOrder(db, config, session, input, key) {
         "QUOTE_EXPIRED",
         "Báo giá hết hạn. Vui lòng lấy báo giá mới.",
       );
+    if (quote.paymentMethod !== input.paymentMethod)
+      throw new AppError(
+        409,
+        "QUOTE_CHANGED",
+        "Phương thức thanh toán đã thay đổi. Lấy lại báo giá.",
+      );
+    if (input.paymentMethod === "bank_qr") {
+      config = await paymentRuntime(tx, config);
+      requirePaymentConfig(config);
+    }
     if (quote.cart.status !== "active")
       throw new AppError(409, "CART_VERSION_CONFLICT", "Giỏ hàng đã thay đổi.");
     checkVersion(quote.cart, quote.cartVersion);
@@ -169,21 +218,49 @@ export async function createCodOrder(db, config, session, input, key) {
     await lockSaleCatalog(tx, quote.cartId);
     const policy = await checkoutPolicy(tx, config),
       snapshot = await saleSnapshot(tx, quote.cart),
-      amounts = totals(policy, snapshot, quote.addressSnapshot);
+      discount = await couponDiscount(
+        tx,
+        session,
+        quote.couponSnapshot?.code,
+        snapshot,
+      ),
+      amounts = totals(
+        policy,
+        snapshot,
+        quote.addressSnapshot,
+        discount.discountTotal,
+        quote.paymentMethod,
+      ),
+      lines = discountedLines(
+        snapshot.lines,
+        discount.coupon,
+        discount.discountTotal,
+      );
     if (
       policy.policyVersion !== quote.policyVersion ||
       canonical(amounts) !== canonical(quote.totals) ||
-      canonical(snapshot.lines) !== canonical(quote.lineSnapshots)
+      canonical(lines) !== canonical(quote.lineSnapshots) ||
+      canonical(discount.coupon) !== canonical(quote.couponSnapshot)
     ) {
       const replacement = await buildQuote(tx, config, session, quote.cart, {
         cartVersion: quote.cartVersion,
         recipient: quote.recipientSnapshot,
         address: quote.addressSnapshot,
         shippingMethod: "standard",
+        paymentMethod: quote.paymentMethod,
+        ...(quote.couponSnapshot?.code
+          ? { couponCode: quote.couponSnapshot.code }
+          : {}),
       });
       return { changed: true, quote: replacement };
     }
-    const expiresAt = new Date(Date.now() + policy.codHoldSeconds * 1000);
+    const expiresAt = new Date(
+      Date.now() +
+        (input.paymentMethod === "bank_qr"
+          ? config.ONLINE_HOLD_SECONDS
+          : policy.codHoldSeconds) *
+          1000,
+    );
     const fulfillment = await tx.fulfillmentPolicy.findUnique({
       where: { code: "current" },
     });
@@ -205,9 +282,10 @@ export async function createCodOrder(db, config, session, input, key) {
           randomBytes(6).toString("hex").toUpperCase(),
         userId: session.userId || null,
         quoteId: quote.id,
-        paymentMethod: "cod",
+        paymentMethod: input.paymentMethod,
         paymentStatus: "pending",
         subtotal: BigInt(amounts.subtotal),
+        discountTotal: BigInt(amounts.discountTotal),
         shippingFee: BigInt(amounts.shippingFee),
         assemblyFee: BigInt(amounts.assemblyFee),
         grandTotal: BigInt(amounts.grandTotal),
@@ -219,7 +297,7 @@ export async function createCodOrder(db, config, session, input, key) {
         expiresAt,
       },
     });
-    for (const line of snapshot.lines)
+    for (const line of lines)
       await tx.orderItem.create({
         data: {
           orderId: order.id,
@@ -230,6 +308,7 @@ export async function createCodOrder(db, config, session, input, key) {
           warrantyMonthsSnapshot: line.warrantyMonths,
           unitPrice: BigInt(line.unitPrice),
           lineTotal: BigInt(line.lineTotal),
+          discountTotal: BigInt(line.discountTotal),
           components: {
             create: line.components.map((c) => ({
               skuId: c.skuId,
@@ -239,13 +318,42 @@ export async function createCodOrder(db, config, session, input, key) {
           },
         },
       });
+    if (discount.coupon)
+      await tx.promotionUse.create({
+        data: {
+          promotionId: discount.coupon.id,
+          orderId: order.id,
+          userId: session.userId,
+          discountAmount: BigInt(discount.discountTotal),
+          snapshot: discount.coupon,
+        },
+      });
+    if (input.paymentMethod === "bank_qr")
+      await tx.payment.create({
+        data: {
+          orderId: order.id,
+          reference:
+            config.SEPAY_MEMO_PREFIX +
+            randomBytes(8).toString("hex").toUpperCase(),
+          environment: config.SEPAY_ENV,
+          accountNumber: config.SEPAY_ACCOUNT_NUMBER,
+          bankCode: config.SEPAY_BANK_CODE,
+          bankGateway: config.SEPAY_BANK_GATEWAY,
+          accountHolder: config.SEPAY_ACCOUNT_HOLDER,
+          amount: order.grandTotal,
+          expiresAt,
+        },
+      });
     await reserveStock(tx, order, snapshot.lines, expiresAt);
     await tx.orderStatusHistory.create({
       data: {
         orderId: order.id,
         toStatus: "pending",
         actorId: session.userId || null,
-        reason: "Khách đặt COD",
+        reason:
+          input.paymentMethod === "cod"
+            ? "Khách đặt COD"
+            : "Khách đặt đơn chờ chuyển khoản QR SePay",
       },
     });
     await tx.cart.update({
@@ -312,6 +420,14 @@ export async function cancelOrExpireOrder(
       "Đơn hiện không được phép hủy.",
     );
   await releaseStock(tx, current, reason);
+  await releasePromotion(tx, current.id);
+  await tx.payment.updateMany({
+    where: { orderId: current.id, status: { in: ["pending", "failed"] } },
+    data: {
+      status: expire ? "expired" : "cancelled",
+      version: { increment: 1 },
+    },
+  });
   const next = await tx.order.update({
     where: { id: order.id },
     data: {
@@ -369,7 +485,7 @@ export async function expirePendingOrders(db, limit = 100) {
       )
         return;
       await cancelOrExpireOrder(tx, order, {
-        reason: "Hết thời hạn xác nhận COD",
+        reason: order.paymentMethod === "bank_qr" ? "Hết thời hạn thanh toán QR" : "Hết thời hạn xác nhận COD",
         expire: true,
       });
       count++;

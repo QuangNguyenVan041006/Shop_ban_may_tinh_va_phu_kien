@@ -7,7 +7,9 @@ import {
 } from "./admin-service.js";
 import { dispatchStock } from "./admin-inventory-service.js";
 import { releaseStock } from "./order-stock-service.js";
+import { releasePromotion } from "./promotion-service.js";
 export const adminOrderInclude = {
+  payment: { select: { id: true, status: true } },
   shipments: { select: { id: true, trackingNumber: true, status: true } },
   items: { include: { components: true } },
   history: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] },
@@ -49,6 +51,16 @@ export async function transitionOrder(db, actor, id, input, key) {
           "Không thể chuyển trạng thái đơn theo hướng này.",
         );
       if (
+        order.paymentMethod === "bank_qr" &&
+        input.status !== "cancelled" &&
+        order.paymentStatus !== "paid"
+      )
+        throw new AppError(
+          409,
+          "ONLINE_PAYMENT_REQUIRED",
+          "Đơn QR phải được xác nhận đã thu đủ tiền trước khi xử lý giao hàng.",
+        );
+      if (
         order.status === "pending" &&
         order.expiresAt &&
         order.expiresAt <= new Date()
@@ -71,13 +83,22 @@ export async function transitionOrder(db, actor, id, input, key) {
           );
         if (order.status === "packing")
           await assertPermission(tx, actor, "inventory.adjust");
-        if (order.paymentStatus !== "pending")
+        if (
+          order.paymentStatus !== "pending" &&
+          !(order.paymentMethod === "bank_qr" && order.paymentStatus === "paid")
+        )
           throw new AppError(
             409,
             "PAYMENT_STATE_CONFLICT",
             "Đơn đã có tiền phải xử lý theo quy trình hoàn tiền.",
           );
         await releaseStock(tx, order, input.reason);
+        if (order.paymentStatus === "pending")
+          await releasePromotion(tx, order.id);
+        await tx.payment.updateMany({
+          where: { orderId: id, status: "pending" },
+          data: { status: "cancelled", version: { increment: 1 } },
+        });
       }
       if (["shipping", "completed"].includes(input.status) && !input.reference)
         throw new AppError(
@@ -120,7 +141,7 @@ export async function transitionOrder(db, actor, id, input, key) {
             ? { shippedAt: new Date(), shippingReference: input.reference }
             : {}),
           ...(input.status === "completed" ? { completedAt: new Date() } : {}),
-          ...(input.status === "cancelled"
+          ...(input.status === "cancelled" && order.paymentStatus === "pending"
             ? { paymentStatus: "cancelled" }
             : {}),
         },

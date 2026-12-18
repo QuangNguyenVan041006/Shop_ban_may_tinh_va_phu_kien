@@ -316,6 +316,7 @@ export function AdminAfterSalesPage() {
               </form>
             )}
             {c.status === "refund_approved" &&
+              c.order.paymentMethod !== "bank_qr" &&
               can(user, "payments.reconcile") && (
                 <form className="admin-form" onSubmit={refund}>
                   <h3>Ghi chứng từ hoàn {money(c.refundAmount)}</h3>
@@ -339,6 +340,18 @@ export function AdminAfterSalesPage() {
                     Xác nhận đã hoàn tiền
                   </Button>
                 </form>
+              )}
+            {c.status === "refund_approved" &&
+              c.order.payment?.id &&
+              can(user, "payments.reconcile") && (
+                <ButtonLink
+                  variant="outline"
+                  to={
+                    "/admin/payments/" + c.order.payment.id + "?caseId=" + c.id
+                  }
+                >
+                  Lập phiếu hoàn chuyển khoản theo hồ sơ
+                </ButtonLink>
               )}
             <h3>Lịch sử xử lý</h3>
             {c.history.map((h) => (

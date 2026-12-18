@@ -1,5 +1,6 @@
 import { OrderSummary } from "../components/orders/OrderSummary.jsx";
 import { AfterSales } from "../components/orders/AfterSales.jsx";
+import { paymentStatusLabels } from "./PaymentPage.jsx";
 import { request } from "../services/http.js";
 import { Alert } from "../components/common/Alert.jsx";
 import React, { useEffect, useState } from "react";
@@ -98,13 +99,18 @@ export function OrdersPage() {
         <section className="panel order-detail">
           <h2>Đơn {result.data.number}</h2>
           <p>
-            Thanh toán COD ·{" "}
-            {result.data.paymentStatus === "paid"
-              ? "Đã thanh toán"
-              : result.data.paymentStatus === "cancelled"
-                ? "Đã hủy thanh toán"
-                : "Chưa thanh toán"}
+            {result.data.paymentMethod === "bank_qr"
+              ? "Chuyển khoản QR"
+              : "Thanh toán COD"}{" "}
+            ·{" "}
+            {paymentStatusLabels[result.data.paymentStatus] ||
+              "Chưa thanh toán"}
           </p>
+          {result.data.paymentMethod === "bank_qr" && (
+            <ButtonLink to={"/orders/" + id + "/payment"} variant="outline">
+              Xem QR / trạng thái thanh toán
+            </ButtonLink>
+          )}
           {result.data.canCancel && (
             <Button variant="outline" busy={claimBusy} onClick={cancel}>
               Hủy đơn hàng

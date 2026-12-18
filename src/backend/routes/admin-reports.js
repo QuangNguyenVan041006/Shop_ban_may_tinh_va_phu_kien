@@ -47,8 +47,11 @@ export function adminReportRoutes(router, db, sessions) {
           db.$queryRaw`SELECT COUNT(*)::int AS count, COALESCE(SUM((remittance->>'netRemitted')::bigint),0)::bigint AS "netRemitted", COALESCE(SUM((remittance->>'carrierFee')::bigint),0)::bigint AS "carrierFees" FROM "CashEvent" WHERE kind='cod_collection' AND remittance IS NOT NULL AND "occurredAt">=${new Date(from)} AND "occurredAt"<${new Date(to)}`,
         ]);
       const value = (key) => orders._sum[key] || 0n,
-        collected =
-          cash.find((r) => r.kind === "cod_collection")?._sum.amount || 0n,
+        collected = cash
+          .filter((r) =>
+            ["cod_collection", "online_collection"].includes(r.kind),
+          )
+          .reduce((n, r) => n + (r._sum.amount || 0n), 0n),
         refunded = cash.find((r) => r.kind === "refund")?._sum.amount || 0n;
       sendData(res, {
         from,

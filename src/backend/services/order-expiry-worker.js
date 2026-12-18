@@ -7,7 +7,7 @@ export function startOrderExpiryWorker({ db, logger, intervalMs = 60000 }) {
     running = expirePendingOrders(db)
       .then((count) => {
         if (count)
-          logger.info({ expiredOrders: count }, "expired pending COD orders");
+          logger.info({ expiredOrders: count }, "expired pending orders");
       })
       .catch((error) =>
         logger.error(

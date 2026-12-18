@@ -395,7 +395,8 @@ export function AdminOrderDetail() {
           <>
             <h3>{r.data.number}</h3>
             <p>
-              {orderStatus[r.data.status]} · COD:{" "}
+              {orderStatus[r.data.status]} ·{" "}
+              {r.data.paymentMethod === "bank_qr" ? "QR:" : "COD:"}{" "}
               {cashStatus[r.data.paymentStatus] || r.data.paymentStatus}
             </p>
             <OrderSummary
@@ -420,6 +421,7 @@ export function AdminOrderDetail() {
               onSaved={r.retry}
             />
             {can(user, "payments.reconcile") &&
+              r.data.paymentMethod === "cod" &&
               r.data.status === "completed" &&
               r.data.paymentStatus !== "refunded" && (
                 <CashForm
@@ -428,6 +430,14 @@ export function AdminOrderDetail() {
                   onSaved={r.retry}
                 />
               )}
+            {r.data.payment?.id && can(user, "payments.reconcile") && (
+              <ButtonLink
+                variant="outline"
+                to={"/admin/payments/" + r.data.payment.id}
+              >
+                Đối soát / hoàn chuyển khoản
+              </ButtonLink>
+            )}
             <h3>Lịch sử xử lý</h3>
             {r.data.history.map((h) => (
               <p key={h.id}>
@@ -437,15 +447,19 @@ export function AdminOrderDetail() {
             ))}
             {r.data.cashEventsVisible && (
               <>
-                <h3>Chứng từ COD / hoàn tiền</h3>
+                <h3>Chứng từ thu / hoàn tiền</h3>
                 {!r.data.cashEvents.length && (
                   <p>Chưa ghi nhận chứng từ tiền.</p>
                 )}
                 {r.data.cashEvents.map((c) => (
                   <p key={c.id}>
                     {new Date(c.occurredAt).toLocaleString("vi-VN")} ·{" "}
-                    {c.kind === "refund" ? "Hoàn tiền" : "Thu COD"} ·{" "}
-                    {money(c.amount)} · {c.reference}
+                    {c.kind === "refund"
+                      ? "Hoàn tiền"
+                      : c.kind === "online_collection"
+                        ? "Thu chuyển khoản"
+                        : "Thu COD"}{" "}
+                    · {money(c.amount)} · {c.reference}
                     {c.remittance && (
                       <>
                         {" "}

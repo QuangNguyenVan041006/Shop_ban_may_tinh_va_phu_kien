@@ -8,7 +8,25 @@ import { Alert } from "../components/common/Alert.jsx";
 import { PageState } from "../components/common/PageState.jsx";
 import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
 import { money } from "../utils/money.js";
+import { useNavigate } from "react-router-dom";
+import { request } from "../services/http.js";
 export function CheckoutPage() {
+  const navigate = useNavigate();
+  const [methods, M] = useState({ cod: true, bank_qr: false }),
+    [methodError, ME] = useState("");
+  useEffect(() => {
+    if (useMockData) return;
+    const c = new AbortController();
+    request("/payment-methods", { signal: c.signal })
+      .then((r) => M(r.data))
+      .catch((e) => {
+        if (!c.signal.aborted)
+          ME(
+            "Không tải được phương thức QR. Có thể thử lại trang hoặc chọn COD.",
+          );
+      });
+    return () => c.abort();
+  }, []);
   const { items, subtotal, version, loading, error, loadCart } = useStore();
   const [errors, E] = useState({}),
     [notice, N] = useState(""),
@@ -64,6 +82,7 @@ export function CheckoutPage() {
           countryCode: "VN",
         },
         shippingMethod: "standard",
+        paymentMethod: f.payment || "cod",
         ...(f.coupon?.trim() ? { couponCode: f.coupon.trim() } : {}),
       });
       Q(data);
@@ -89,7 +108,7 @@ export function CheckoutPage() {
       const data = await placeOrder(
         {
           quoteId: quote.id,
-          paymentMethod: "cod",
+          paymentMethod: quote.paymentMethod || "cod",
           contact: {
             name: f.name.trim(),
             phone: f.phone,
@@ -106,6 +125,8 @@ export function CheckoutPage() {
         );
       O(data);
       await loadCart();
+      if (data.paymentMethod === "bank_qr")
+        navigate("/orders/" + data.id + "/payment");
     } catch (err) {
       N(err.message);
       if (err.code === "QUOTE_CHANGED" && err.details?.quote) {
@@ -230,6 +251,14 @@ export function CheckoutPage() {
                 <input type="radio" name="payment" value="cod" defaultChecked />{" "}
                 Thanh toán khi nhận hàng (COD)
               </label>
+              {methods.bank_qr && (
+                <label>
+                  <input type="radio" name="payment" value="bank_qr" /> Chuyển
+                  khoản QR — tự động xác nhận qua SePay
+                  {methods.environment === "sandbox" ? " (Test mode)" : ""}
+                </label>
+              )}
+              <Alert kind="info">{methodError}</Alert>
             </fieldset>
             <div className="checkout-summary">
               {quote ? (
@@ -239,8 +268,9 @@ export function CheckoutPage() {
                     ["Tiền hàng", quote.totals.subtotal],
                     [
                       "Giảm giá",
-                      (quote.totals.itemDiscount || 0) +
-                        (quote.totals.orderDiscount || 0),
+                      quote.totals.discountTotal ??
+                        (quote.totals.itemDiscount || 0) +
+                          (quote.totals.orderDiscount || 0),
                     ],
                     ["Phí giao hàng", quote.totals.shippingFee],
                     ["Phí lắp ráp", quote.totals.assemblyFee],
@@ -251,6 +281,11 @@ export function CheckoutPage() {
                     </p>
                   ))}
                   <b>Tổng thanh toán: {money(quote.totals.grandTotal)}</b>
+                  {quote.coupon && (
+                    <p>
+                      Đã áp dụng mã {quote.coupon.code} · {quote.coupon.name}
+                    </p>
+                  )}
                 </>
               ) : (
                 <>
@@ -269,7 +304,9 @@ export function CheckoutPage() {
             <Alert>{notice}</Alert>
             {quote ? (
               <Button busy={busy} onClick={confirm}>
-                Xác nhận đặt hàng COD
+                {quote.paymentMethod === "bank_qr"
+                  ? "Tạo đơn và lấy QR thanh toán"
+                  : "Xác nhận đặt hàng COD"}
               </Button>
             ) : (
               <Button type="submit" busy={busy}>

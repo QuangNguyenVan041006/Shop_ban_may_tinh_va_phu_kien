@@ -1,5 +1,7 @@
 export const rolePermissions = {
   owner: [
+    "payments.configure",
+    "promotions.write",
     "shipping.configure",
     "shipping.write",
     "returns.approve",
@@ -17,6 +19,7 @@ export const rolePermissions = {
     "users.manage",
   ],
   admin: [
+    "promotions.write",
     "shipping.configure",
     "shipping.write",
     "returns.approve",
@@ -44,29 +47,30 @@ export const rolePermissions = {
 };
 export async function bootstrapRoles(tx) {
   const all = [...new Set(Object.values(rolePermissions).flat())];
-  for (const code of all)
-    await tx.permission.upsert({
-      where: { code },
-      create: { code },
-      update: {},
-    });
-  for (const [code, permissions] of Object.entries(rolePermissions)) {
-    const role = await tx.role.upsert({
-      where: { code },
-      create: { code, name: code },
-      update: {},
-    });
-    for (const code of permissions) {
-      const permission = await tx.permission.findUniqueOrThrow({
-        where: { code },
-      });
-      await tx.rolePermission.upsert({
-        where: {
-          roleId_permissionId: { roleId: role.id, permissionId: permission.id },
-        },
-        create: { roleId: role.id, permissionId: permission.id },
-        update: {},
-      });
-    }
-  }
+  await tx.permission.createMany({
+    data: all.map((code) => ({ code })),
+    skipDuplicates: true,
+  });
+  await tx.role.createMany({
+    data: Object.keys(rolePermissions).map((code) => ({ code, name: code })),
+    skipDuplicates: true,
+  });
+  const roles = await tx.role.findMany({
+    where: { code: { in: Object.keys(rolePermissions) } },
+    select: { id: true, code: true },
+  });
+  const permissions = await tx.permission.findMany({
+      where: { code: { in: all } },
+      select: { id: true, code: true },
+    }),
+    byCode = new Map(permissions.map((p) => [p.code, p.id]));
+  await tx.rolePermission.createMany({
+    data: roles.flatMap((role) =>
+      rolePermissions[role.code].map((code) => ({
+        roleId: role.id,
+        permissionId: byCode.get(code),
+      })),
+    ),
+    skipDuplicates: true,
+  });
 }

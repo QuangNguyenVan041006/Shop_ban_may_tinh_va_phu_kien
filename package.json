@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "payments:reconcile": "node scripts/reconcile-payments.js",
     "shipping:process-webhooks": "node scripts/process-carrier-webhooks.js",
     "dev": "vite",
     "build": "vite build",

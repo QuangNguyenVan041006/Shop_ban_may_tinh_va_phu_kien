@@ -1,4 +1,5 @@
 import { startOrderExpiryWorker } from "./services/order-expiry-worker.js";
+import { startPaymentWorker } from "./services/payment-worker.js";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { createApp } from "./app.js";
@@ -40,6 +41,7 @@ export async function startServer({
     "api listening",
   );
   const stopOrderExpiry = startOrderExpiryWorker({ db, logger });
+  const stopPayments = startPaymentWorker({ db, config, logger });
   let shutdownPromise;
   const signal = () =>
     shutdown()
@@ -57,6 +59,7 @@ export async function startServer({
       try {
         await new Promise((resolve) => server.close(resolve));
         await stopOrderExpiry();
+        await stopPayments();
         await db.$disconnect();
         logger.info("shutdown complete");
       } finally {

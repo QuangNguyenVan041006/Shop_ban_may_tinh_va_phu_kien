@@ -20,6 +20,10 @@ import {
 } from "./admin/AdminFulfillmentPage.jsx";
 import { AdminAfterSalesPage } from "./admin/AdminAfterSalesPage.jsx";
 import { AdminShippingPolicyPage } from "./admin/AdminShippingPolicyPage.jsx";
+import { AdminPaymentSettingsPage } from "./admin/AdminPaymentSettingsPage.jsx";
+import { AdminPaymentsPage } from "./admin/AdminPaymentsPage.jsx";
+import { AdminBankTransfersPage } from "./admin/AdminBankTransfersPage.jsx";
+import { AdminPromotionsPage } from "./admin/AdminPromotionsPage.jsx";
 const access = async (signal) =>
   (await request("/admin/access", { signal })).data;
 export function AdminPage() {
@@ -70,6 +74,9 @@ export function AdminPage() {
       ["Thông số", "/admin/specifications", "catalog.read"],
       ["Kho hàng", "/admin/inventory", "inventory.read"],
       ["Đơn hàng", "/admin/orders", "orders.read"],
+      ["Cài đặt thanh toán", "/admin/payment-settings", "payments.configure"],
+      ["Thanh toán", "/admin/payments", "payments.reconcile"],
+      ["Ưu đãi", "/admin/promotions", "promotions.write"],
       ["Vận đơn", "/admin/shipments", "orders.read"],
       ["Hậu mãi", "/admin/after-sales", "support.read"],
       [
@@ -100,6 +107,46 @@ export function AdminPage() {
         </nav>
         <div className="admin-content">
           <Routes>
+            <Route
+              path="payments"
+              element={
+                <AdminGate permission="payments.reconcile">
+                  <AdminPaymentsPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="payments/:id"
+              element={
+                <AdminGate permission="payments.reconcile">
+                  <AdminPaymentsPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="bank-transfers"
+              element={
+                <AdminGate permission="payments.reconcile">
+                  <AdminBankTransfersPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="promotions"
+              element={
+                <AdminGate permission="promotions.write">
+                  <AdminPromotionsPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="payment-settings"
+              element={
+                <AdminGate permission="payments.configure">
+                  <AdminPaymentSettingsPage />
+                </AdminGate>
+              }
+            />
             <Route
               path="shipments"
               element={

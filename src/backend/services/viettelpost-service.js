@@ -127,8 +127,8 @@ export function carrierPayload(order, policy, input, reference) {
     PRODUCT_WIDTH: input.width,
     PRODUCT_HEIGHT: input.height,
     ORDER_SERVICE: policy.serviceCode,
-    ORDER_PAYMENT: 3,
-    MONEY_COLLECTION: Number(order.grandTotal),
+    ORDER_PAYMENT: order.paymentMethod === "cod" ? 3 : 1,
+    MONEY_COLLECTION: order.paymentMethod === "cod" ? Number(order.grandTotal) : 0,
     EXTRA_MONEY: 0,
     ORDER_NOTE: "Nguoi gui tra cuoc; thu ho dung tong don da xac nhan.",
   };

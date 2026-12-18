@@ -1,5 +1,6 @@
 import { serveMedia } from "./services/upload-service.js";
 import { carrierWebhookRoutes } from "./routes/carrier-webhook.js";
+import { paymentCallbacks } from "./routes/payment-callbacks.js";
 import { rateLimit } from "./middlewares/rate-limit.js";
 import express from "express";
 import cors from "cors";
@@ -16,6 +17,7 @@ export function createApp({ db, config, logger, state = { stopping: false } }) {
   app.set("trust proxy", config.TRUST_PROXY_HOPS);
   app.use(requestContext(logger));
   app.use(helmet());
+  app.use("/api/v1/payment-webhooks", paymentCallbacks(db,config));
   // Carrier authentication is independent from browser Origin/CSRF/session cookies.
   app.use("/api/v1/webhooks", carrierWebhookRoutes(db, config));
   app.use(originGuard(config));

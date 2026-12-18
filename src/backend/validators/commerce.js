@@ -63,13 +63,14 @@ export const quoteSchema = z
       })
       .strict(),
     shippingMethod: z.literal("standard"),
+    paymentMethod: z.enum(["cod", "bank_qr"]).default("cod"),
     couponCode: z.string().trim().min(1).max(80).optional(),
   })
   .strict();
 export const orderCreateSchema = z
   .object({
     quoteId: z.string().uuid(),
-    paymentMethod: z.literal("cod"),
+    paymentMethod: z.enum(["cod", "bank_qr"]),
     contact: contactSchema,
     note: z.string().trim().max(1000).default(""),
     policyVersion: z.string().min(1).max(80),

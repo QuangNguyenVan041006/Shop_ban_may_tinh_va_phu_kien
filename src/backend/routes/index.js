@@ -1,5 +1,7 @@
 import { adminCatalogRoutes } from "./admin-catalog.js";
 import { fulfillmentRoutes } from "./fulfillment.js";
+import { paymentRoutes } from "./payments.js";
+import { promotionRoutes } from "./promotions.js";
 import { adminOperationsRoutes } from "./admin-operations.js";
 import { adminReportRoutes } from "./admin-reports.js";
 import { adminMediaRoutes } from "./admin-media.js";
@@ -19,6 +21,8 @@ export function createRoutes({ db, sessions, state }) {
   );
   accountRoutes(router, db, sessions);
   fulfillmentRoutes(router, db, sessions);
+  paymentRoutes(router,db,sessions);
+  promotionRoutes(router,db,sessions);
   commerceRoutes(router, db, sessions);
   adminCatalogRoutes(router, db, sessions);
   adminOperationsRoutes(router, db, sessions);

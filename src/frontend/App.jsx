@@ -2,6 +2,7 @@ import { PasswordPage } from "./pages/PasswordPage.jsx";
 import { AccountPage } from "./pages/AccountPage.jsx";
 import { OrdersPage } from "./pages/OrdersPage.jsx";
 import { TrackOrderPage } from "./pages/TrackOrderPage.jsx";
+import { PaymentPage } from "./pages/PaymentPage.jsx";
 import React, { useCallback, lazy, Suspense } from "react";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { useMockData } from "./config/runtime.js";
@@ -76,6 +77,7 @@ function App() {
           <Route path="/account" element={<AccountPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrdersPage />} />
+          <Route path="/orders/:id/payment" element={<PaymentPage />} />
           <Route path="/track-order" element={<TrackOrderPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />

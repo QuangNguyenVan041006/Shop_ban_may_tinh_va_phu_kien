@@ -12,6 +12,7 @@ const origin = z
     }
   }, "Must be an HTTP(S) origin without path/trailing slash");
 const schema = z.object({
+  ONLINE_HOLD_SECONDS: z.coerce.number().int().min(300).max(3600).default(900),
   VTP_ENABLED: z
     .enum(["true", "false"])
     .default("false")

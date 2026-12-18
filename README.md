@@ -1,6 +1,6 @@
 ﻿# Website bán PC và phụ kiện — Hà Nội
 
-React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai ứng dụng qua Phase 7: catalog, tài khoản, giỏ/COD, quản trị, vận đơn Viettel Post, đổi trả/bảo hành và đối soát chứng từ. Chưa mở bán: cần chính sách thực tế được cửa hàng duyệt, credential/nghiệm thu Viettel Post và kênh gửi email/SMS. Kết nối hãng tắt mặc định; đã có luồng vận chuyển thủ công.
+React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai ứng dụng qua Phase 8: catalog, tài khoản, COD, QR SePay tự xác nhận, ưu đãi, quản trị, vận chuyển và hậu mãi. Có mục Cài đặt thanh toán để owner nhập token/secret mã hóa. Chưa mở bán: cần chính sách thực tế, tài khoản/nghiệm thu SePay và Viettel Post, kênh gửi email/SMS. Thanh toán và kết nối hãng thật chưa bật mặc định.
 
 ## Chạy dự án
 
@@ -45,7 +45,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 - [Phase 5](docs/phase-5/README.md): giỏ/checkout/COD, giữ tồn, retry/idempotency, hủy và hết hạn.
 - [Phase 6](docs/phase-6/README.md): quản trị catalog/ảnh/kho, xử lý đơn và chứng từ/báo cáo theo quyền.
 - [Phase 7](docs/phase-7/README.md): vận chuyển Viettel Post, kho hoàn, đổi trả/bảo hành, serial và chứng từ hoàn/COD.
-- [OpenAPI hiện tại](docs/phase-7/openapi.json): API tổng hợp qua Phase 7.
+- [Phase 8](docs/phase-8/README.md): cài đặt API SePay, QR, webhook/đối soát, hoàn tiền và ưu đãi.
+- [OpenAPI hiện tại](docs/phase-8/openapi.json): API tổng hợp qua Phase 8.
 
 ## Kiểm thử
 
@@ -56,7 +57,7 @@ npm run test:frontend
 npm run test:catalog:e2e
 ```
 
-Kết quả qua Phase 7: 21 unit + 80 integration PostgreSQL + 20 regression frontend + 28 E2E desktop/mobile với API thật = **149 test qua**; build thành công. Adapter Viettel Post kiểm thử bằng response giả lập, vận đơn E2E dùng luồng thủ công; chưa nghiệm thu hãng thật. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
+Kết quả qua Phase 8: 27 unit + 96 integration PostgreSQL + 20 regression frontend + 32 E2E desktop/mobile = **175 test qua**; build thành công. SePay kiểm thử bằng webhook xác thực/response API giả lập, vận đơn Viettel Post E2E dùng luồng thủ công; chưa nghiệm thu tiền hoặc hãng thật. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
 
 Windows dùng Edge trong Playwright. Môi trường khác cần `npx playwright install chromium`. E2E thật dùng cổng 3103/5177; regression UI dùng 5175/4175 để không ảnh hưởng cổng phát triển 3001/5173.
 
@@ -96,4 +97,4 @@ scripts/                  # Setup, owner bootstrap, runner test
 
 Giữ thứ tự CSS: Tailwind → base → storefront → responsive. `node_modules`, dist, log, .env và kết quả kiểm thử đã có trong .gitignore.
 
-Đăng nhập/OTP, giỏ server, báo giá/đơn, giữ/xuất kho và hậu mãi đã dùng PostgreSQL. Email/SMS hiện mới có outbox; thanh toán online, ưu đãi và các phần còn lại theo lộ trình chưa được bật. CMS có schema/API đọc theo lịch; quản trị banner/bài viết thuộc Phase 9.
+Đăng nhập/OTP, giỏ server, báo giá/đơn, giữ/xuất kho, hậu mãi và ưu đãi đã dùng PostgreSQL. QR SePay cần owner nhập cấu hình tại `/#/admin/payment-settings` và nghiệm thu trước khi bật. Email/SMS hiện mới có outbox. CMS có schema/API đọc theo lịch; quản trị banner/bài viết thuộc Phase 9.

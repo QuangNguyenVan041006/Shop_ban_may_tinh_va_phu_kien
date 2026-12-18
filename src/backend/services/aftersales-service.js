@@ -532,7 +532,10 @@ export async function caseAction(db, actor, id, input, key) {
             "Cần hồ sơ đề nghị hoàn, số tiền và chứng từ duyệt.",
           );
         const collection = await tx.cashEvent.aggregate({
-            where: { orderId: order.id, kind: "cod_collection" },
+            where: {
+              orderId: order.id,
+              kind: { in: ["cod_collection", "online_collection"] },
+            },
             _sum: { amount: true },
           }),
           refunded = await tx.cashEvent.aggregate({
@@ -546,8 +549,13 @@ export async function caseAction(db, actor, id, input, key) {
         const itemLimit = row.items.reduce(
           (sum, r) =>
             sum +
-            Number(order.items.find((i) => i.id === r.orderItemId).unitPrice) *
-              r.quantity,
+            Math.floor(
+              (Number(
+                order.items.find((i) => i.id === r.orderItemId).lineTotal,
+              ) *
+                r.quantity) /
+                order.items.find((i) => i.id === r.orderItemId).quantity,
+            ),
           0,
         );
         if (

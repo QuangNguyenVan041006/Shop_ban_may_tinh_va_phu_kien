@@ -553,6 +553,8 @@ export function fulfillmentRoutes(router, db, sessions) {
               id: true,
               number: true,
               status: true,
+              paymentMethod: true,
+              payment: { select: { id: true } },
               items: { include: { components: true } },
               reservations: {
                 include: {
