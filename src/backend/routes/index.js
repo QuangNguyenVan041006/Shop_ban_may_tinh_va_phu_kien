@@ -1,8 +1,8 @@
+import { accountRoutes } from "./accounts.js";
 import { catalogController } from "../controllers/catalog-controller.js";
 import { Router } from "express";
 import { healthController } from "../controllers/health-controller.js";
 import { sendData } from "../utils/response.js";
-import { requireUser } from "../middlewares/security.js";
 export function createRoutes({ db, sessions, state }) {
   const router = Router();
   const health = healthController(db, state);
@@ -11,28 +11,7 @@ export function createRoutes({ db, sessions, state }) {
   router.get("/auth/csrf", async (req, res) =>
     sendData(res, { csrfToken: await sessions.csrf(req, res) }),
   );
-  router.get("/auth/me", requireUser(sessions), async (req, res) => {
-    const roles = await db.userRole.findMany({
-      where: { userId: req.user.id },
-      include: {
-        role: { include: { permissions: { include: { permission: true } } } },
-      },
-    });
-    sendData(res, {
-      id: req.user.id,
-      name: req.user.name,
-      email: req.user.emailNormalized,
-      phone: req.user.phone,
-      roles: roles.map((r) => r.role.code),
-      permissions: [
-        ...new Set(
-          roles.flatMap((r) =>
-            r.role.permissions.map((p) => p.permission.code),
-          ),
-        ),
-      ],
-    });
-  });
+  accountRoutes(router, db, sessions);
   const catalog = catalogController(db);
   router.get("/categories", catalog.categories);
   router.get("/brands", catalog.brands);

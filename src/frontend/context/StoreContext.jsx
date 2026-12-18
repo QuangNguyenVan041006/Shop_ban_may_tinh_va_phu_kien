@@ -42,6 +42,24 @@ export function StoreProvider({ children }) {
     [busy, B] = useState(false),
     [notice, setNotice] = useState(""),
     [modal, setModal] = useState("");
+  const generation = useRef(0);
+  useEffect(() => {
+    const clear = () => {
+      if (useMockData) return;
+      generation.current++;
+      R(null);
+      remoteRef.current = null;
+      setCart({});
+      E(null);
+      L(false);
+    };
+    window.addEventListener("pcshop:auth-changed", clear);
+    window.addEventListener("pcshop:auth-expired", clear);
+    return () => {
+      window.removeEventListener("pcshop:auth-changed", clear);
+      window.removeEventListener("pcshop:auth-expired", clear);
+    };
+  }, []);
   const lock = useRef(false),
     remoteRef = useRef(null);
   useEffect(() => {
@@ -71,31 +89,35 @@ export function StoreProvider({ children }) {
   }, [notice]);
   const loadCart = useCallback(async (signal) => {
     if (useMockData) return;
+    const epoch = generation.current;
     L(true);
     E(null);
     try {
       const data = await fetchCart(signal);
-      if (!signal?.aborted) {
+      if (!signal?.aborted && epoch === generation.current) {
         R(data);
         remoteRef.current = data;
       }
     } catch (err) {
-      if (!signal?.aborted) E(err);
+      if (!signal?.aborted && epoch === generation.current) E(err);
     } finally {
-      if (!signal?.aborted) L(false);
+      if (!signal?.aborted && epoch === generation.current) L(false);
     }
   }, []);
   async function mutate(operation) {
     if (lock.current) return false;
     lock.current = true;
+    const epoch = generation.current;
     B(true);
     E(null);
     try {
       const data = await operation();
+      if (epoch !== generation.current) return false;
       R(data);
       remoteRef.current = data;
       return true;
     } catch (err) {
+      if (epoch !== generation.current) return false;
       E(err);
       setNotice(err.message);
       if (err.code === "CART_VERSION_CONFLICT") await loadCart();

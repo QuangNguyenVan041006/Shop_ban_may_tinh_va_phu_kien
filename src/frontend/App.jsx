@@ -1,3 +1,5 @@
+import { PasswordPage } from "./pages/PasswordPage.jsx";
+import { AdminPage } from "./pages/AdminPage.jsx";
 import { AccountPage } from "./pages/AccountPage.jsx";
 import { OrdersPage } from "./pages/OrdersPage.jsx";
 import { TrackOrderPage } from "./pages/TrackOrderPage.jsx";
@@ -48,6 +50,15 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/product/:id" element={<ProductDetailPage />} />
+          <Route
+            path="/forgot-password"
+            element={<PasswordPage key="forgot" />}
+          />
+          <Route
+            path="/reset-password"
+            element={<PasswordPage key="reset" reset />}
+          />
+          <Route path="/admin/*" element={<AdminPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrdersPage />} />

@@ -15,5 +15,5 @@ export function jsonSafe(value) {
     );
   return value;
 }
-export const sendData = (res, data, status = 200) =>
-  res.status(status).json({ data: jsonSafe(data) });
+export const sendData = (res, data, status = 200, meta) =>
+  res.status(status).json({ data: jsonSafe(data), ...(meta ? { meta } : {}) });

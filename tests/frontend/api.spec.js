@@ -48,6 +48,11 @@ test("production sends filters to server and renders canonical product URL", asy
       url.pathname.endsWith("/brands")
     )
       return route.fulfill({ json: { data: [] } });
+    if (url.pathname.endsWith("/auth/me"))
+      return route.fulfill({
+        status: 401,
+        json: { error: { message: "Vui lòng đăng nhập." } },
+      });
     expect(url.searchParams.get("sort")).toBe("price_asc");
     expect(url.searchParams.get("page")).toBe("2");
     return route.fulfill({
@@ -333,7 +338,9 @@ test("account profile and order screens handle actual API data and logout", asyn
   await page.goto("/#/account");
   await page.getByLabel("Họ và tên", { exact: true }).fill("Tên mới");
   await page.getByRole("button", { name: "Lưu thông tin" }).click();
-  await expect(page.getByRole("status")).toContainText("Đã lưu thông tin");
+  await expect(
+    page.getByText("Đã lưu thông tin tài khoản.", { exact: true }),
+  ).toBeVisible();
   await page
     .getByRole("link", { name: "Đơn hàng của tôi", exact: true })
     .click();

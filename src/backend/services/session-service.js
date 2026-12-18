@@ -4,7 +4,7 @@ export const hashToken = (value, secret) =>
   createHmac("sha256", secret).update(value).digest("hex");
 export const sessionCookieName = (config) =>
   config.NODE_ENV === "production" ? "__Host-pcshop_session" : "pcshop_session";
-const cookieOptions = (config) => ({
+export const cookieOptions = (config) => ({
   httpOnly: true,
   secure: config.NODE_ENV === "production",
   sameSite: "lax",
@@ -14,6 +14,55 @@ const cookieOptions = (config) => ({
 export function sessionService(db, config) {
   const digest = (value) => hashToken(value, config.SESSION_SECRET);
   return {
+    config,
+    async login(req, res, user, oldSession) {
+      const token = randomBytes(32).toString("base64url");
+      const csrf = hashToken(token + ":csrf", config.SESSION_SECRET);
+      await db.$transaction(async (tx) => {
+        await tx.$queryRawUnsafe(
+          'SELECT id FROM "User" WHERE id=$1::uuid FOR UPDATE',
+          user.id,
+        );
+        const fresh = await tx.user.findUnique({ where: { id: user.id } });
+        if (
+          !fresh ||
+          fresh.status !== "active" ||
+          fresh.authVersion !== user.authVersion ||
+          fresh.passwordHash !== user.passwordHash
+        )
+          throw new AppError(
+            401,
+            "INVALID_CREDENTIALS",
+            "Email hoặc mật khẩu không đúng.",
+          );
+        if (oldSession)
+          await tx.session.updateMany({
+            where: { id: oldSession.id },
+            data: { revokedAt: new Date() },
+          });
+        await tx.session.create({
+          data: {
+            kind: "user",
+            userId: user.id,
+            authVersion: user.authVersion,
+            tokenHash: digest(token),
+            csrfHash: digest(csrf),
+            expiresAt: new Date(Date.now() + config.SESSION_TTL_SECONDS * 1000),
+          },
+        });
+      });
+      res.cookie(sessionCookieName(config), token, cookieOptions(config));
+    },
+    async logout(req, res) {
+      const session = await this.find(req);
+      if (session)
+        await db.session.update({
+          where: { id: session.id },
+          data: { revokedAt: new Date() },
+        });
+      const { maxAge, ...options } = cookieOptions(config);
+      res.clearCookie(sessionCookieName(config), options);
+    },
     async find(req) {
       const raw = req.cookies?.[sessionCookieName(config)];
       if (typeof raw !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(raw))
@@ -26,7 +75,8 @@ export function sessionService(db, config) {
         !session ||
         session.revokedAt ||
         session.expiresAt <= new Date() ||
-        session.user?.status === "blocked"
+        session.user?.status === "blocked" ||
+        (session.user && session.authVersion !== session.user.authVersion)
       )
         return null;
       return session;

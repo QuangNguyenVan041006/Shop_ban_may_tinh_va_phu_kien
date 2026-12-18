@@ -7,11 +7,15 @@ try {
   const results = await db.$transaction([
     db.rateLimitBucket.deleteMany({ where: { expiresAt: { lt: now } } }),
     db.session.deleteMany({ where: { expiresAt: { lt: now } } }),
+    db.accountToken.deleteMany({ where: { expiresAt: { lt: now } } }),
+    db.orderChallenge.deleteMany({ where: { expiresAt: { lt: now } } }),
   ]);
   console.log(
     JSON.stringify({
       expiredRateLimitBuckets: results[0].count,
       expiredSessions: results[1].count,
+      expiredAccountTokens: results[2].count,
+      expiredOrderChallenges: results[3].count,
     }),
   );
 } catch (error) {

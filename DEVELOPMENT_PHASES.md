@@ -33,19 +33,19 @@ Phần mềm hiện tại vẫn chỉ có frontend và các thao tác mô phỏn
 
 ## 2. Bảng các phase
 
-| Phase | Nội dung | Phụ thuộc | Mốc đầu ra |
-| --- | --- | --- | --- |
-| 0 | Chốt nghiệp vụ và kiến trúc | Không | Phạm vi, mô hình dữ liệu và hợp đồng API |
-| 1 | Hoàn thiện nền tảng frontend | 0 | Giao diện và trạng thái chuẩn cho các trang |
-| 2 | Dựng backend và database | 0 | Server, migration, seed và xử lý lỗi |
-| 3 | API danh mục/sản phẩm, kết nối frontend | 1, 2 | Khách xem và tìm sản phẩm từ database |
-| 4 | Tài khoản và phân quyền | 2 | Đăng nhập thật và kiểm soát truy cập |
-| 5 | Giỏ hàng, checkout, đơn hàng COD | 3, 4 | Đặt và theo dõi đơn hàng thật |
-| 6 | Trang quản trị và quản lý kho | 3, 4, 5 | Quản trị vận hành được luồng bán hàng |
-| 7 | Vận chuyển, đổi trả và bảo hành | 3–6 | Luồng giao nhận và hậu mãi có quản trị |
-| 8 | Thanh toán trực tuyến và khuyến mãi | 3–6; phối hợp 7 | Đối soát, hoàn tiền và ưu đãi |
-| 9 | Build PC, nội dung và trải nghiệm mua hàng | 3–6; phối hợp 7–8 | Các tính năng kinh doanh đã chốt hoạt động đầy đủ |
-| 10 | Nghiệm thu, triển khai và vận hành | 1–9 | Website production được nghiệm thu, có giám sát và hỗ trợ |
+| Phase | Nội dung                                   | Phụ thuộc         | Mốc đầu ra                                                |
+| ----- | ------------------------------------------ | ----------------- | --------------------------------------------------------- |
+| 0     | Chốt nghiệp vụ và kiến trúc                | Không             | Phạm vi, mô hình dữ liệu và hợp đồng API                  |
+| 1     | Hoàn thiện nền tảng frontend               | 0                 | Giao diện và trạng thái chuẩn cho các trang               |
+| 2     | Dựng backend và database                   | 0                 | Server, migration, seed và xử lý lỗi                      |
+| 3     | API danh mục/sản phẩm, kết nối frontend    | 1, 2              | Khách xem và tìm sản phẩm từ database                     |
+| 4     | Tài khoản và phân quyền                    | 2                 | Đăng nhập thật và kiểm soát truy cập                      |
+| 5     | Giỏ hàng, checkout, đơn hàng COD           | 3, 4              | Đặt và theo dõi đơn hàng thật                             |
+| 6     | Trang quản trị và quản lý kho              | 3, 4, 5           | Quản trị vận hành được luồng bán hàng                     |
+| 7     | Vận chuyển, đổi trả và bảo hành            | 3–6               | Luồng giao nhận và hậu mãi có quản trị                    |
+| 8     | Thanh toán trực tuyến và khuyến mãi        | 3–6; phối hợp 7   | Đối soát, hoàn tiền và ưu đãi                             |
+| 9     | Build PC, nội dung và trải nghiệm mua hàng | 3–6; phối hợp 7–8 | Các tính năng kinh doanh đã chốt hoạt động đầy đủ         |
+| 10    | Nghiệm thu, triển khai và vận hành         | 1–9               | Website production được nghiệm thu, có giám sát và hỗ trợ |
 
 Phase 1 và 2 có thể triển khai song song sau khi chốt hợp đồng API. Kiểm thử thực hiện trong từng phase; phase 10 là vòng nghiệm thu tổng thể trước khi ra mắt. Có thể dựng staging từ phase 2 để kiểm tra tích hợp liên tục.
 
@@ -72,7 +72,6 @@ Xem [bộ tài liệu Phase 0](docs/phase-0/README.md) gồm nghiệp vụ, ki�
 
 Có phạm vi kinh doanh thực tế được thống nhất, sơ đồ dữ liệu, luồng đơn hàng và đặc tả API đủ để frontend/backend triển khai thống nhất.
 
-
 **Trạng thái:** đã lập thiết kế nền tảng; phí giao, chính sách kinh doanh và thông tin thương hiệu chưa được chủ dự án cung cấp đầy đủ. Checkbox hợp đồng API đánh dấu phần cốt lõi đã đặc tả; payload tích hợp nhà cung cấp được hoàn thiện tại phase tương ứng. Chưa triển khai backend/database.
 
 ## 4. Phase 1 — Hoàn thiện nền tảng frontend
@@ -97,7 +96,6 @@ Có phạm vi kinh doanh thực tế được thống nhất, sơ đồ dữ li�
 
 Các màn hình chính dùng được ở màn hình điện thoại và desktop, không tràn ngang; có đầy đủ trạng thái khi chờ API hoặc API lỗi. Dữ liệu mock còn dùng trong phát triển được đánh dấu rõ.
 
-
 **Trạng thái: hoàn thành Phase 1 (frontend).** Đã chuẩn hóa UI/CSS/component, rà soát toàn bộ trang, bổ sung SKU, giỏ/checkout/tài khoản/đơn/tra cứu và hợp đồng dữ liệu cho backend. Build và **20 kiểm thử** đã qua; gồm 320/390/768/1440/1920px. Các API dùng response mô phỏng trong test; server/database và nghiệp vụ thật triển khai ở Phase 2 trở đi. Xem [nghiệm thu Phase 1](docs/phase-1/README.md) và [hợp đồng frontend](docs/phase-1/FRONTEND_CONTRACT.md).
 
 ## 5. Phase 2 — Dựng backend và database
@@ -115,24 +113,23 @@ Các màn hình chính dùng được ở màn hình điện thoại và desktop
 
 ### Các thực thể tối thiểu
 
-| Thực thể | Nội dung chính |
-| --- | --- |
-| User, Session | Tài khoản, mật khẩu băm, quyền, phiên đăng nhập và trạng thái |
-| Address | Địa chỉ giao hàng thuộc một người dùng |
-| Category, Brand | Danh mục, thương hiệu, slug |
-| Product/SKU | Tên, slug, SKU, giá, trạng thái bán, tồn kho |
-| ProductImage, ProductSpecification | Ảnh và thông số theo nhóm sản phẩm |
-| Cart, CartItem | Giỏ của tài khoản và số lượng từng SKU |
-| Order, OrderItem | Đơn, sản phẩm và giá được chụp lại tại thời điểm đặt |
-| OrderStatusHistory | Người thực hiện và thời điểm thay đổi trạng thái |
-| StockMovement | Lịch sử nhập, giữ, xuất, hoàn tồn kho |
+| Thực thể                           | Nội dung chính                                                |
+| ---------------------------------- | ------------------------------------------------------------- |
+| User, Session                      | Tài khoản, mật khẩu băm, quyền, phiên đăng nhập và trạng thái |
+| Address                            | Địa chỉ giao hàng thuộc một người dùng                        |
+| Category, Brand                    | Danh mục, thương hiệu, slug                                   |
+| Product/SKU                        | Tên, slug, SKU, giá, trạng thái bán, tồn kho                  |
+| ProductImage, ProductSpecification | Ảnh và thông số theo nhóm sản phẩm                            |
+| Cart, CartItem                     | Giỏ của tài khoản và số lượng từng SKU                        |
+| Order, OrderItem                   | Đơn, sản phẩm và giá được chụp lại tại thời điểm đặt          |
+| OrderStatusHistory                 | Người thực hiện và thời điểm thay đổi trạng thái              |
+| StockMovement                      | Lịch sử nhập, giữ, xuất, hoàn tồn kho                         |
 
 Tiền VND lưu theo số nguyên, không dùng số thực để tính tiền. Tạo unique constraint cho email, SKU, slug theo phạm vi đã chốt; thêm foreign key và index cho các truy vấn chính.
 
 ### Tiêu chí hoàn thành
 
 Có thể tạo database mới bằng migration và seed, chạy server bằng hướng dẫn trong README, gọi health check và nhận lỗi API theo một định dạng thống nhất.
-
 
 **Trạng thái: hoàn thành Phase 2.** Server Express và PostgreSQL thật đã chạy, migration/seed lặp lại an toàn; có config, log/lỗi, health/readiness, nền session/CSRF/quyền, rate limit, OpenAPI và proxy Vite. 8 unit backend + 12 integration PostgreSQL + 20 frontend test đã qua. Xem [nghiệm thu Phase 2](docs/phase-2/README.md), gồm giới hạn và các cảnh báo dependency còn cần xử lý trước production.
 
@@ -159,27 +156,28 @@ Có thể tạo database mới bằng migration và seed, chạy server bằng h
 
 Sửa sản phẩm trong database làm thay đổi dữ liệu hiển thị qua API. Tải lại URL tìm kiếm vẫn giữ bộ lọc. API lỗi phải có thông báo và retry, không âm thầm hiện dữ liệu mock.
 
-
 **Trạng thái: hoàn thành Phase 3.** Catalog, taxonomy, related và storefront dùng PostgreSQL; frontend dùng API mặc định, mock chỉ bật rõ ràng trong dev. Có migration CMS/search, fixture local tồn 0, kiểm tra giá theo SKU và tồn bundle. Build, 12 unit + 22 integration PostgreSQL + 20 frontend regression + 8 E2E API thật đã qua (**62 test**). Xem [nghiệm thu Phase 3](docs/phase-3/README.md) và [OpenAPI](docs/phase-3/openapi.json).
 
 ## 7. Phase 4 — Tài khoản và phân quyền
 
+Phần ứng dụng đã triển khai và kiểm thử; xem [nghiệm thu và giới hạn Phase 4](docs/phase-4/README.md). Email/SMS đang ở outbox mã hóa, cần cấu hình nhà cung cấp trước production. Kiểm tra sở hữu giỏ là helper dùng chung; transaction giỏ/checkout/COD và gộp giỏ thuộc Phase 5.
+
 ### Backend
 
-- [ ] Đăng ký, đăng nhập, đăng xuất, lấy hồ sơ và cập nhật thông tin.
-- [ ] Băm mật khẩu, kiểm tra email trùng và giới hạn thử đăng nhập.
-- [ ] Quản lý phiên: hết hạn, thu hồi khi đăng xuất và xử lý tài khoản bị khóa.
-- [ ] Chốt session hoặc token; nếu dùng cookie cần cấu hình HttpOnly/Secure/SameSite và bảo vệ CSRF phù hợp.
-- [ ] Phân quyền khách hàng/admin trên từng API; kiểm tra quyền sở hữu địa chỉ, giỏ và đơn hàng.
-- [ ] Thiết kế quên/đặt lại mật khẩu bằng token hết hạn, dùng một lần; thông báo không tiết lộ email có tồn tại.
+- [x] Đăng ký, đăng nhập, đăng xuất, lấy hồ sơ và cập nhật thông tin.
+- [x] Băm mật khẩu, kiểm tra email trùng và giới hạn thử đăng nhập.
+- [x] Quản lý phiên: hết hạn, thu hồi khi đăng xuất và xử lý tài khoản bị khóa.
+- [x] Chốt session hoặc token; nếu dùng cookie cần cấu hình HttpOnly/Secure/SameSite và bảo vệ CSRF phù hợp.
+- [x] Phân quyền khách hàng/admin trên từng API; kiểm tra quyền sở hữu địa chỉ, giỏ và đơn hàng.
+- [x] Thiết kế quên/đặt lại mật khẩu bằng token hết hạn, dùng một lần; thông báo không tiết lộ email có tồn tại.
 
 ### Frontend
 
-- [ ] Thay hộp thoại tài khoản mô phỏng bằng form gọi API thật.
-- [ ] Có trạng thái đang gửi, lỗi trường, lỗi đăng nhập, phiên hết hạn và đăng xuất.
-- [ ] Trang hồ sơ, địa chỉ; phục hồi trạng thái đăng nhập khi tải lại.
-- [ ] Checkout cho khách chưa đăng nhập; tra cứu đơn dùng xác minh phù hợp và tùy chọn liên kết đơn với tài khoản sau khi xác minh.
-- [ ] Chặn giao diện quản trị cho người không có quyền; server vẫn là nơi kiểm soát quyền quyết định.
+- [x] Thay hộp thoại tài khoản mô phỏng bằng form gọi API thật.
+- [x] Có trạng thái đang gửi, lỗi trường, lỗi đăng nhập, phiên hết hạn và đăng xuất.
+- [x] Trang hồ sơ, địa chỉ; phục hồi trạng thái đăng nhập khi tải lại.
+- [x] Checkout cho khách chưa đăng nhập; tra cứu đơn dùng xác minh phù hợp và tùy chọn liên kết đơn với tài khoản sau khi xác minh.
+- [x] Chặn giao diện quản trị cho người không có quyền; server vẫn là nơi kiểm soát quyền quyết định.
 
 ### Tiêu chí hoàn thành
 
@@ -349,7 +347,6 @@ Từng tính năng có phạm vi nghiệm thu riêng. Build PC không báo chắ
 
 ### Vận hành sau khi ra mắt
 
-
 - [ ] Theo dõi lỗi API, thời gian phản hồi, lỗi checkout, giao dịch bất thường và chênh lệch kho.
 - [ ] Theo dõi dung lượng database/ảnh, chất lượng backup và lịch phục hồi thử.
 - [ ] Thiết lập lịch cập nhật dependency và kiểm tra hồi quy các luồng quan trọng.
@@ -399,21 +396,21 @@ src/
 
 Đây là danh sách để thiết kế ở phase 0, chưa phải endpoint đã tồn tại.
 
-| Nhóm | Endpoint minh họa | Quyền |
-| --- | --- | --- |
-| Tình trạng server | `GET /api/v1/health` | Công khai, trả thông tin tối thiểu |
-| Tài khoản | `POST /api/v1/auth/register`, `/login`, `/logout`; `GET /api/v1/auth/me` | Theo thao tác |
-| Khôi phục mật khẩu | `POST /api/v1/auth/forgot-password`, `/reset-password` | Công khai, có giới hạn |
-| Danh mục/thương hiệu | `GET /api/v1/categories`, `/brands` | Công khai |
-| Sản phẩm | `GET /api/v1/products`, `/products/:slug` | Công khai |
-| Địa chỉ | `GET/POST /api/v1/addresses`; `PATCH/DELETE /api/v1/addresses/:id` | Chủ tài khoản |
-| Giỏ hàng | `GET /api/v1/cart`; `POST /api/v1/cart/items`; `PATCH/DELETE /api/v1/cart/items/:id` | Chủ giỏ |
-| Báo giá | `POST /api/v1/checkout/quote` | Chủ giỏ/phiên khách hợp lệ |
-| Đơn hàng | `POST/GET /api/v1/orders`; `GET /api/v1/orders/:id`; `POST /api/v1/orders/:id/cancel` | Chủ đơn hoặc khách đã xác minh theo thao tác |
-| Vận chuyển/hậu mãi | `/api/v1/shipments`, `/returns`, `/warranties` | Khách sở hữu hoặc nhân viên có quyền; webhook xác minh riêng |
-| Quản trị | `/api/v1/admin/products`, `/categories`, `/brands`, `/orders`, `/inventory` | Admin |
-| Thanh toán | `POST /api/v1/payments`; webhook theo nhà cung cấp | Chủ đơn; webhook xác minh riêng |
-| Build PC | `POST /api/v1/builds/validate` | Theo chính sách được chốt |
+| Nhóm                 | Endpoint minh họa                                                                     | Quyền                                                        |
+| -------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Tình trạng server    | `GET /api/v1/health`                                                                  | Công khai, trả thông tin tối thiểu                           |
+| Tài khoản            | `POST /api/v1/auth/register`, `/login`, `/logout`; `GET /api/v1/auth/me`              | Theo thao tác                                                |
+| Khôi phục mật khẩu   | `POST /api/v1/auth/forgot-password`, `/reset-password`                                | Công khai, có giới hạn                                       |
+| Danh mục/thương hiệu | `GET /api/v1/categories`, `/brands`                                                   | Công khai                                                    |
+| Sản phẩm             | `GET /api/v1/products`, `/products/:slug`                                             | Công khai                                                    |
+| Địa chỉ              | `GET/POST /api/v1/addresses`; `PATCH/DELETE /api/v1/addresses/:id`                    | Chủ tài khoản                                                |
+| Giỏ hàng             | `GET /api/v1/cart`; `POST /api/v1/cart/items`; `PATCH/DELETE /api/v1/cart/items/:id`  | Chủ giỏ                                                      |
+| Báo giá              | `POST /api/v1/checkout/quote`                                                         | Chủ giỏ/phiên khách hợp lệ                                   |
+| Đơn hàng             | `POST/GET /api/v1/orders`; `GET /api/v1/orders/:id`; `POST /api/v1/orders/:id/cancel` | Chủ đơn hoặc khách đã xác minh theo thao tác                 |
+| Vận chuyển/hậu mãi   | `/api/v1/shipments`, `/returns`, `/warranties`                                        | Khách sở hữu hoặc nhân viên có quyền; webhook xác minh riêng |
+| Quản trị             | `/api/v1/admin/products`, `/categories`, `/brands`, `/orders`, `/inventory`           | Admin                                                        |
+| Thanh toán           | `POST /api/v1/payments`; webhook theo nhà cung cấp                                    | Chủ đơn; webhook xác minh riêng                              |
+| Build PC             | `POST /api/v1/builds/validate`                                                        | Theo chính sách được chốt                                    |
 
 Backend kiểm tra mọi dữ liệu đầu vào và quyền truy cập; frontend validation chủ yếu giúp người dùng nhập đúng và hiểu lỗi.
 

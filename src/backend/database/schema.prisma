@@ -60,6 +60,7 @@ model User {
   status UserStatus @default(active)
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  authVersion Int @default(1)
   sessions Session[]
   roles UserRole[]
   addresses Address[]
@@ -96,6 +97,7 @@ model Session {
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tokenHash String @unique @db.Char(64)
   csrfHash String @db.Char(64)
+  authVersion Int @default(1)
   kind SessionKind
   userId String? @db.Uuid
   guestCartId String? @db.Uuid
@@ -477,4 +479,28 @@ model DealProduct {
  sortOrder Int @default(0)
  @@id([dealId,productId])
  @@index([productId])
+}
+
+model AccountToken {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ tokenHash String @unique @db.Char(64)
+ purpose String @db.VarChar(30)
+ subjectId String @db.Uuid
+ contact String @db.VarChar(254)
+ expiresAt DateTime @db.Timestamptz(3)
+ usedAt DateTime? @db.Timestamptz(3)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([purpose,subjectId])
+ @@index([expiresAt])
+}
+model OrderChallenge {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ orderId String? @db.Uuid
+ contact String @db.VarChar(254)
+ codeHash String @db.Char(64)
+ attempts Int @default(0)
+ expiresAt DateTime @db.Timestamptz(3)
+ usedAt DateTime? @db.Timestamptz(3)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([expiresAt])
 }

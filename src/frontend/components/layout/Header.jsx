@@ -1,3 +1,4 @@
+import { currentUser } from "../../services/account.js";
 import { useAsyncResource } from "../../hooks/useAsyncResource.js";
 import { getCategories } from "../../services/catalog.js";
 import { storeConfig } from "../../config/runtime.js";
@@ -20,6 +21,19 @@ import { useStore } from "../../context/StoreContext.jsx";
 
 function Header() {
   const menuRef = useRef(null);
+  const identity = useAsyncResource(currentUser, "header-user");
+  useEffect(() => {
+    window.addEventListener("pcshop:auth-changed", identity.retry);
+    window.addEventListener("pcshop:auth-expired", identity.retry);
+    window.addEventListener("pcshop:profile-changed", identity.retry);
+    window.addEventListener("focus", identity.retry);
+    return () => {
+      window.removeEventListener("pcshop:auth-changed", identity.retry);
+      window.removeEventListener("pcshop:auth-expired", identity.retry);
+      window.removeEventListener("pcshop:profile-changed", identity.retry);
+      window.removeEventListener("focus", identity.retry);
+    };
+  }, [identity.retry]);
   const navigation = useAsyncResource(getCategories, "navigation");
   const { cart, setModal } = useStore(),
     nav = useNavigate(),
@@ -68,9 +82,16 @@ function Header() {
             <Link to="/info/news">Trang tin công nghệ</Link>
             <Link to="/build">TƯ VẤN BUILD PC</Link>
             <Link to="/info/news">Phần mềm hay</Link>
-            <button onClick={() => setModal("Đăng ký")}>Đăng ký</button>
-            <Link to="/account">Tài khoản</Link>
-            <button onClick={() => setModal("Đăng nhập")}>Đăng nhập</button>
+            {!identity.data && (
+              <button onClick={() => setModal("Đăng ký")}>Đăng ký</button>
+            )}
+            <Link to="/account">{identity.data?.name || "Tài khoản"}</Link>
+            {identity.data?.permissions?.length > 0 && (
+              <Link to="/admin">Quản trị</Link>
+            )}
+            {!identity.data && (
+              <button onClick={() => setModal("Đăng nhập")}>Đăng nhập</button>
+            )}
           </div>
         </div>
       </div>

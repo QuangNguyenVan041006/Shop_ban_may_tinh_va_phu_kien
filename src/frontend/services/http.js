@@ -50,7 +50,13 @@ export async function request(
     if (response.status === 204) return null;
     const json = await response.json().catch(() => null);
     if (!response.ok) {
-      if (response.status === 403) csrfToken = undefined;
+      if (
+        response.status === 403 ||
+        (response.status === 401 && path !== "/auth/login")
+      )
+        resetCsrf();
+      if (response.status === 401 && !path.startsWith("/auth/"))
+        window.dispatchEvent(new Event("pcshop:auth-expired"));
       throw new ApiError(
         json?.error?.message || "Không thể xử lý yêu cầu. Vui lòng thử lại.",
         {

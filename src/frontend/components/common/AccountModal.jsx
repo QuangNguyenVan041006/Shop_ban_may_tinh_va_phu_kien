@@ -1,6 +1,6 @@
 import { Button } from "./Button.jsx";
 import { Alert } from "./Alert.jsx";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import { Modal } from "./Modal.jsx";
 import { FormField } from "./FormField.jsx";
@@ -46,7 +46,11 @@ export function AccountModal({ type, close }) {
         navigate("/account");
       }
     } catch (err) {
-      E(err.message);
+      E(
+        err.fields?.length
+          ? err.fields.map((f) => `${f.path}: ${f.message}`).join("; ")
+          : err.message,
+      );
     } finally {
       B(false);
     }
@@ -89,6 +93,11 @@ export function AccountModal({ type, close }) {
         <Button type="submit" busy={busy}>
           {type}
         </Button>
+        {!register && (
+          <Link to="/forgot-password" onClick={close}>
+            Quên mật khẩu?
+          </Link>
+        )}
       </form>
     </Modal>
   );

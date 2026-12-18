@@ -1,6 +1,6 @@
 ﻿# Website bán PC và phụ kiện — Hà Nội
 
-React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã hoàn thành Phase 0–3 về thiết kế, nền frontend/backend và catalog dùng database. Đây chưa phải bản ra mắt: tài khoản và xử lý đơn thực tế theo Phase 4–5.
+React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai Phase 0–4: nền frontend/backend, catalog, tài khoản, địa chỉ, phiên và phân quyền dùng PostgreSQL. Chưa phải bản ra mắt: giao dịch giỏ/đơn COD thuộc Phase 5; email/SMS hiện lưu outbox mã hóa và cần cấu hình kênh gửi thực tế.
 
 ## Chạy dự án
 
@@ -39,7 +39,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 - [Phase 1](docs/phase-1/README.md): nền frontend/UI.
 - [Phase 2](docs/phase-2/README.md): nền Express/PostgreSQL, tạo owner và cấu hình vận hành local.
 - [Phase 3](docs/phase-3/README.md): catalog, stock/price, CMS đọc và tích hợp API thật.
-- [OpenAPI hiện tại](docs/phase-3/openapi.json): 10 đường dẫn đã triển khai.
+- [Phase 4](docs/phase-4/README.md): tài khoản, phiên, địa chỉ, phân quyền và tra cứu đơn có xác minh.
+- [OpenAPI hiện tại](docs/phase-4/openapi.json): API tổng hợp qua Phase 4.
 
 ## Kiểm thử
 
@@ -50,7 +51,7 @@ npm run test:frontend
 npm run test:catalog:e2e
 ```
 
-Kết quả Phase 3: 12 unit + 22 integration PostgreSQL + 20 regression frontend + 8 E2E desktop/mobile với API thật = **62 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
+Kết quả Phase 4: 13 unit + 35 integration PostgreSQL + 20 regression frontend + 16 E2E desktop/mobile với API thật = **84 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
 
 Windows dùng Edge trong Playwright. Môi trường khác cần `npx playwright install chromium`. E2E thật dùng cổng 3103/5177; regression UI dùng 5175/4175 để không ảnh hưởng cổng phát triển 3001/5173.
 

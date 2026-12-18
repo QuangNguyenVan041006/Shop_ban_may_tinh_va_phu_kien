@@ -5,7 +5,12 @@ export async function currentUser(signal) {
     throw new ApiError("Đăng nhập để xem tài khoản khi máy chủ sẵn sàng.", {
       status: 401,
     });
-  return (await request("/auth/me", { signal })).data;
+  const data = (await request("/auth/me", { signal })).data;
+  if (!data || typeof data.id !== "string" || typeof data.email !== "string")
+    throw new ApiError("Phản hồi tài khoản không hợp lệ.", {
+      code: "INVALID_RESPONSE",
+    });
+  return data;
 }
 export async function saveProfile(body) {
   return (await request("/auth/me", { method: "PATCH", body })).data;
@@ -26,4 +31,5 @@ export async function getOrder(id, signal) {
 export async function logout() {
   await request("/auth/logout", { method: "POST" });
   resetCsrf();
+  window.dispatchEvent(new Event("pcshop:auth-changed"));
 }

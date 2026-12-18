@@ -1,3 +1,5 @@
+import { AddressBook } from "../components/account/AddressBook.jsx";
+import { SessionList } from "../components/account/SessionList.jsx";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
@@ -65,8 +67,11 @@ export function AccountPage() {
     [busy, B] = useState(false);
   useEffect(() => {
     window.addEventListener("pcshop:auth-changed", result.retry);
-    return () =>
+    window.addEventListener("pcshop:auth-expired", result.retry);
+    return () => {
       window.removeEventListener("pcshop:auth-changed", result.retry);
+      window.removeEventListener("pcshop:auth-expired", result.retry);
+    };
   }, [result.retry]);
   async function signOut() {
     B(true);
@@ -115,12 +120,21 @@ export function AccountPage() {
           </aside>
           <section className="panel formpanel account-form">
             <h2 className="heading">Thông tin cá nhân</h2>
+            {result.data.permissions?.length > 0 && (
+              <ButtonLink to="/admin">Quản trị cửa hàng</ButtonLink>
+            )}
             <ProfileForm
               key={result.data.id}
               user={result.data}
-              onSaved={() => {}}
+              onSaved={() =>
+                window.dispatchEvent(new Event("pcshop:profile-changed"))
+              }
             />
           </section>
+          <div className="account-extra">
+            <AddressBook key={result.data.id} />
+            <SessionList key={result.data.id} />
+          </div>
         </div>
       )}
     </>

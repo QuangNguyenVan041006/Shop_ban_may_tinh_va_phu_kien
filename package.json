@@ -24,7 +24,8 @@
     "test:backend": "node --test src/backend/tests/*.test.js",
     "test:backend:integration": "node scripts/test-backend-integration.js",
     "db:cleanup": "node scripts/cleanup-backend.js",
-    "test:catalog:e2e": "node scripts/test-catalog-e2e.js"
+    "test:catalog:e2e": "node scripts/test-catalog-e2e.js",
+    "notifications:preview": "node scripts/preview-notification.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

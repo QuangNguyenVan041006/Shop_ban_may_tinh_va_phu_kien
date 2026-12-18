@@ -1,4 +1,6 @@
-import React, { useEffect } from "react";
+import { request } from "../services/http.js";
+import { Alert } from "../components/common/Alert.jsx";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { listOrders, getOrder } from "../services/account.js";
@@ -19,6 +21,20 @@ export const orderStatus = {
   returned: "Đã hoàn hàng",
 };
 export function OrdersPage() {
+  const [claimMessage, setClaimMessage] = useState(""),
+    [claimBusy, setClaimBusy] = useState(false);
+  async function claim() {
+    setClaimBusy(true);
+    setClaimMessage("");
+    try {
+      await request("/orders/" + id + "/claim", { method: "POST" });
+      setClaimMessage("Đã liên kết đơn với tài khoản.");
+    } catch (e) {
+      setClaimMessage(e.message);
+    } finally {
+      setClaimBusy(false);
+    }
+  }
   const { id } = useParams(),
     { setModal } = useStore();
   const result = useAsyncResource(
@@ -56,6 +72,12 @@ export function OrdersPage() {
       ) : id ? (
         <section className="panel order-detail">
           <h2>Đơn {result.data.number}</h2>
+          {result.data.canLink && (
+            <Button variant="outline" busy={claimBusy} onClick={claim}>
+              Liên kết đơn với tài khoản
+            </Button>
+          )}
+          <Alert kind="info">{claimMessage}</Alert>
           <p>{orderStatus[result.data.status] || result.data.status}</p>
           {result.data.items?.map((item) => (
             <div className="order-item" key={item.id}>
