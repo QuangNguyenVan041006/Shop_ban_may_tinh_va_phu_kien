@@ -298,20 +298,24 @@ Giao dịch sandbox thành công/thất bại/timeout/callback trùng đều đ�
 
 ## 12. Phase 9 — Build PC, nội dung và trải nghiệm mua hàng
 
+Đã triển khai phần ứng dụng; xem [tài liệu và giới hạn Phase 9](docs/phase-9/README.md). Chưa có tài khoản Resend nên gửi email thật vẫn tắt; thông số linh kiện cần cửa hàng xác minh trước nghiệm thu lắp máy.
+
 ### Build PC
 
-- [ ] Chuẩn hóa thông số có cấu trúc: socket CPU/mainboard, chuẩn RAM, form factor, kích thước VGA/case, nguồn và đầu cấp điện.
-- [ ] Backend kiểm tra tương thích theo dữ liệu cấu trúc; không chỉ dựa vào tên sản phẩm.
-- [ ] Trả kết quả tương thích/không tương thích/chưa đủ dữ liệu, kèm lý do.
-- [ ] Frontend lọc lựa chọn, cảnh báo xung đột, hiển thị tổng và lưu/chia sẻ cấu hình.
-- [ ] Thêm cấu hình vào giỏ phải kiểm tra lại giá, tồn kho; lưu PDF có thể làm sau.
+- [x] Chuẩn hóa thông số có cấu trúc: socket CPU/mainboard, chuẩn RAM, form factor, kích thước VGA/case, nguồn và đầu cấp điện.
+- [x] Backend kiểm tra tương thích theo dữ liệu cấu trúc; không chỉ dựa vào tên sản phẩm.
+- [x] Trả kết quả tương thích/không tương thích/chưa đủ dữ liệu, kèm lý do.
+- [x] Frontend lọc lựa chọn, cảnh báo xung đột, hiển thị tổng và lưu/chia sẻ cấu hình có thu hồi link.
+- [x] Thêm cấu hình vào giỏ kiểm tra lại giá/tồn và chạy nguyên tử; PDF để sau theo phạm vi đã cho phép.
 
 ### Các chức năng kinh doanh và trải nghiệm mua hàng
 
-- [ ] So sánh sản phẩm, yêu thích và đánh giá gắn với đơn mua hợp lệ.
-- [ ] Quản trị bài viết, banner, deal và trang chính sách.
-- [ ] Email thông báo đơn, tra cứu bảo hành, yêu cầu hỗ trợ/đổi trả.
-- [ ] Cải tiến tìm kiếm và gợi ý sản phẩm dựa trên dữ liệu sử dụng thực tế.
+- [x] So sánh sản phẩm, yêu thích và đánh giá gắn với đơn mua hợp lệ, có duyệt trước công bố.
+- [x] Quản trị bài viết, banner, deal và trang chính sách có lịch, version, phân quyền và audit.
+- [x] Adapter/outbox email Resend, API key mã hóa và trang cấu hình; tích hợp thông báo đơn/hậu mãi, giữ luồng tra cứu bảo hành và hỗ trợ/đổi trả có xác minh từ Phase 7.
+- [x] Gợi ý tìm kiếm tiếng Việt/mã SKU và gợi ý sản phẩm theo đơn đã giao thành công trong 90 ngày.
+- [ ] Nghiệm thu gửi/nhận email thực tế sau khi có tài khoản Resend, tên miền đã xác thực và API key của cửa hàng.
+- [ ] Nghiệm thu cấu hình linh kiện thật theo thông số manufacturer, BIOS/QVL và lắp thử đại diện trước khi mở bán.
 
 ### Tiêu chí hoàn thành
 

@@ -16,6 +16,8 @@ import {
   X,
 } from "lucide-react";
 import { CategoryMenu } from "./CategoryMenu.jsx";
+import { SearchSuggestions } from "./SearchSuggestions.jsx";
+import { useMockData } from "../../config/runtime.js";
 import { url } from "../../utils/catalog.js";
 import { useStore } from "../../context/StoreContext.jsx";
 
@@ -39,6 +41,7 @@ function Header() {
     nav = useNavigate(),
     location = useLocation();
   const [q, Q] = useState(""),
+    [suggestions, A] = useState(false),
     [category, S] = useState(""),
     [menu, M] = useState(false);
   useEffect(() => {
@@ -108,6 +111,7 @@ function Header() {
             className="search"
             onSubmit={(e) => {
               e.preventDefault();
+              A(false);
               nav(
                 "/catalog?q=" +
                   encodeURIComponent(q) +
@@ -129,13 +133,22 @@ function Header() {
             </select>
             <input
               value={q}
-              onChange={(e) => Q(e.target.value)}
+              onChange={(e) => {
+                Q(e.target.value);
+                A(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") A(false);
+              }}
               aria-label="Từ khóa tìm kiếm"
               placeholder="Tìm kiếm sản phẩm..."
             />
             <button aria-label="Tìm kiếm">
               <Search size={20} />
             </button>
+            {!useMockData && suggestions && (
+              <SearchSuggestions query={q} onChoose={() => A(false)} />
+            )}
           </form>
           <div className="headerfeatures">
             <Link className="headitem" to="/info/support">

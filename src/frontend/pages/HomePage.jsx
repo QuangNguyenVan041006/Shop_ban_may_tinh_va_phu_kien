@@ -7,6 +7,8 @@ import { DealsSection } from "../components/home/DealsSection.jsx";
 import { QuickCategories } from "../components/home/QuickCategories.jsx";
 import { ServiceBar } from "../components/home/ServiceBar.jsx";
 import { ProductSection } from "../components/products/ProductSection.jsx";
+import { Recommendations } from "../components/home/Recommendations.jsx";
+import { useMockData } from "../config/runtime.js";
 export function HomePage() {
   const result = useAsyncResource(getStorefront, "storefront");
   if (result.loading) return <PageState kind="loading" />;
@@ -41,6 +43,7 @@ export function HomePage() {
         <PageState title="Chưa có sản phẩm mở bán" />
       )}
       <ServiceBar />
+      {!useMockData && <Recommendations />}
     </>
   );
 }

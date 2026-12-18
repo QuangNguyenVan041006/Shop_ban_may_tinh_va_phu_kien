@@ -52,6 +52,9 @@ enum JobStatus {
 }
 
 model User {
+  savedBuilds SavedBuild[]
+  favorites Favorite[]
+  reviews ProductReview[]
   promotionUses PromotionUse[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   emailNormalized String @unique @db.VarChar(254)
@@ -67,6 +70,76 @@ model User {
   addresses Address[]
   carts Cart[]
   orders Order[]
+}
+model SavedBuild {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ userId String @db.Uuid
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ name String @db.VarChar(150)
+ selection Json
+ shareToken String? @unique @db.VarChar(64)
+ version Int @default(1)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@index([userId,updatedAt])
+}
+model Favorite {
+ userId String @db.Uuid
+ productId String @db.Uuid
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@id([userId,productId])
+}
+model ProductReview {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ userId String @db.Uuid
+ productId String @db.Uuid
+ orderItemId String @unique @db.Uuid
+ user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+ product Product @relation(fields:[productId],references:[id],onDelete:Restrict)
+ orderItem OrderItem @relation(fields:[orderItemId],references:[id],onDelete:Restrict)
+ rating Int
+ body String @db.VarChar(3000)
+ status String @default("pending") @db.VarChar(20)
+ version Int @default(1)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([productId,status,createdAt])
+}
+model ContentPage {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ slug String @unique @db.VarChar(180)
+ title String @db.VarChar(200)
+ kind String @db.VarChar(20)
+ body String @db.Text
+ excerpt String @db.VarChar(500)
+ active Boolean @default(false)
+ version Int @default(1)
+ publishedAt DateTime? @db.Timestamptz(3)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@index([kind,active,publishedAt])
+}
+model EmailSettings {
+ code String @id @db.VarChar(40)
+ configuration Json
+ encryptedSecrets Json
+ version Int @default(1)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+model EmailDelivery {
+  envelope Json?
+ eventId String @id @db.Uuid
+ event OutboxEvent @relation(fields:[eventId],references:[id],onDelete:Restrict)
+ status String @default("pending") @db.VarChar(20)
+ attempts Int @default(0)
+ nextAttemptAt DateTime @default(now()) @db.Timestamptz(3)
+ leaseUntil DateTime? @db.Timestamptz(3)
+ firstAttemptAt DateTime? @db.Timestamptz(3)
+ providerId String? @db.VarChar(150)
+ lastError String? @db.VarChar(80)
+ sentAt DateTime? @db.Timestamptz(3)
+ @@index([status,nextAttemptAt])
 }
 model Role {
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -155,6 +228,8 @@ model Brand {
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }
 model Product {
+  favorites Favorite[]
+  reviews ProductReview[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   categoryId String @db.Uuid
   brandId String @db.Uuid
@@ -177,6 +252,7 @@ model Product {
   @@index([brandId])
 }
 model Sku {
+  compatibility Json?
   serials OrderSerial[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   productId String @db.Uuid
@@ -328,6 +404,7 @@ model Order {
   @@index([status,createdAt,id])
 }
 model OrderItem {
+  review ProductReview?
   warrantyMonthsSnapshot Int @default(0)
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   orderId String @db.Uuid
@@ -432,6 +509,7 @@ model IdempotencyRecord {
   @@index([expiresAt])
 }
 model OutboxEvent {
+  deliveries EmailDelivery[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   type String @db.VarChar(100)
   aggregateId String @db.VarChar(150)
@@ -468,6 +546,7 @@ enum BannerSlot {
  promo
 }
 model Banner {
+ version Int @default(1)
  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
  code String @unique @db.VarChar(80)
  title String @db.VarChar(200)
@@ -483,6 +562,7 @@ model Banner {
  @@index([active,slot,sortOrder])
 }
 model Deal {
+ version Int @default(1)
  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
  slug String @unique @db.VarChar(150)
  title String @db.VarChar(200)

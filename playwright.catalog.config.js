@@ -1,6 +1,7 @@
 ﻿import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/catalog",
+  outputDir: "./.backend-data/catalog-test-results",
   projects: [
     { name: "live-desktop", use: { viewport: { width: 1440, height: 1000 } } },
     { name: "live-mobile", use: { viewport: { width: 390, height: 844 } } },

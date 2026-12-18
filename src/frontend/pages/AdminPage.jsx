@@ -24,6 +24,11 @@ import { AdminPaymentSettingsPage } from "./admin/AdminPaymentSettingsPage.jsx";
 import { AdminPaymentsPage } from "./admin/AdminPaymentsPage.jsx";
 import { AdminBankTransfersPage } from "./admin/AdminBankTransfersPage.jsx";
 import { AdminPromotionsPage } from "./admin/AdminPromotionsPage.jsx";
+import {
+  AdminContentPage,
+  AdminReviewPage,
+} from "./admin/AdminContentPage.jsx";
+import { AdminEmailSettingsPage } from "./admin/AdminEmailSettingsPage.jsx";
 const access = async (signal) =>
   (await request("/admin/access", { signal })).data;
 export function AdminPage() {
@@ -69,6 +74,11 @@ export function AdminPage() {
   const user = r.data,
     menu = [
       ["Sản phẩm", "/admin/products", "catalog.read"],
+      ["Bài viết và chính sách", "/admin/content", "content.write"],
+      ["Banner", "/admin/banners", "content.write"],
+      ["Bộ sưu tập ưu đãi", "/admin/deals", "content.write"],
+      ["Duyệt đánh giá", "/admin/reviews", "content.write"],
+      ["Cài đặt email", "/admin/email-settings", "email.configure"],
       ["Danh mục", "/admin/categories", "catalog.read"],
       ["Thương hiệu", "/admin/brands", "catalog.read"],
       ["Thông số", "/admin/specifications", "catalog.read"],
@@ -107,6 +117,33 @@ export function AdminPage() {
         </nav>
         <div className="admin-content">
           <Routes>
+            {["content", "banners", "deals"].map((kind) => (
+              <Route
+                key={kind}
+                path={kind}
+                element={
+                  <AdminGate permission="content.write">
+                    <AdminContentPage key={kind} kind={kind} />
+                  </AdminGate>
+                }
+              />
+            ))}
+            <Route
+              path="reviews"
+              element={
+                <AdminGate permission="content.write">
+                  <AdminReviewPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="email-settings"
+              element={
+                <AdminGate permission="email.configure">
+                  <AdminEmailSettingsPage />
+                </AdminGate>
+              }
+            />
             <Route
               path="payments"
               element={

@@ -36,11 +36,14 @@ export function InfoPage() {
           </>
         ) : type === "news" ? (
           <>
-            <p>Nội dung tư vấn sản phẩm sẽ được cập nhật.</p>
+            <Link to="/articles">Đọc tin và tư vấn sản phẩm</Link>
             <Link to="/build">Xây dựng cấu hình PC</Link>
           </>
         ) : (
-          <FulfillmentPolicy />
+          <>
+            <FulfillmentPolicy />
+            <Link to="/articles?kind=policy">Các chính sách đã công bố</Link>
+          </>
         )}
       </section>
     </>

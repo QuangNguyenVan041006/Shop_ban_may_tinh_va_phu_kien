@@ -15,6 +15,7 @@ import { AdminLookup } from "../../components/admin/AdminLookup.jsx";
 import { SkuEditor } from "../../components/admin/SkuEditor.jsx";
 import { ProductImages } from "../../components/admin/ProductImages.jsx";
 import { money } from "../../utils/money.js";
+import { CompatibilityEditor } from "../../components/admin/CompatibilityEditor.jsx";
 export function AdminProductsPage() {
   const user = useAdmin(),
     [q, Q] = useState(""),
@@ -297,6 +298,15 @@ export function AdminProductEditor() {
             </div>
             {can(user, "catalog.write") && (
               <>
+                {r.data.skus
+                  .filter((s) => s.kind === "stocked")
+                  .map((s) => (
+                    <CompatibilityEditor
+                      key={s.id + ":" + s.version}
+                      sku={s}
+                      onSaved={r.retry}
+                    />
+                  ))}
                 <Button onClick={() => S({})}>Thêm SKU</Button>
                 {sku && (
                   <SkuEditor

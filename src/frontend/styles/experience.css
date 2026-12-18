@@ -1,0 +1,109 @@
+.experience-panel {
+  padding: 24px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.experience-panel h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 18px 0 10px;
+}
+.experience-panel p {
+  margin: 10px 0;
+}
+.experience-panel ul,
+.experience-panel ol {
+  padding-left: 22px;
+}
+.experience-panel article {
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.build-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.build-slot {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 0;
+}
+.build-slot select,
+.experience-panel select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+.compatibility-incompatible {
+  color: #b91c1c;
+}
+.compatibility-unknown {
+  color: #854d0e;
+}
+.compatibility-compatible {
+  color: #166534;
+}
+.content-prose {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.compatibility-editor {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 12px 0;
+  padding: 12px;
+}
+.compatibility-editor summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.comparison-table {
+  min-width: 650px;
+  width: 100%;
+  border-collapse: collapse;
+}
+.comparison-table td,
+.comparison-table th {
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  vertical-align: top;
+}
+.search {
+  position: relative;
+}
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: white;
+  color: #16343a;
+  box-shadow: 0 6px 20px #0002;
+  border-radius: 6px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.search-suggestions a {
+  display: block;
+  padding: 12px;
+  white-space: normal;
+}
+.search-suggestions a:hover,
+.search-suggestions a:focus {
+  background: #fff1e9;
+}
+@media (max-width: 640px) {
+  .build-grid {
+    grid-template-columns: 1fr;
+  }
+  .experience-panel {
+    padding: 16px;
+  }
+}

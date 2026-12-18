@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { BuildConfigurator } from "./BuildConfigurator.jsx";
 import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
 import { SelectField } from "../components/common/SelectField.jsx";
 import { Button } from "../components/common/Button.jsx";
@@ -31,12 +32,7 @@ export function BuildPCPage() {
       {preview.loading ? (
         <PageState kind="loading" />
       ) : !useMockData ? (
-        <PageState title="Công cụ cấu hình đang được kết nối">
-          <p>
-            Dữ liệu SKU và kiểm tra tương thích sẽ được cung cấp từ máy chủ. Bạn
-            có thể xem linh kiện trong danh mục.
-          </p>
-        </PageState>
+        <BuildConfigurator />
       ) : (
         <section className="panel">
           {slots.map((category) => (

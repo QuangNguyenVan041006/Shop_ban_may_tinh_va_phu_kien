@@ -3,6 +3,8 @@ import { AccountPage } from "./pages/AccountPage.jsx";
 import { OrdersPage } from "./pages/OrdersPage.jsx";
 import { TrackOrderPage } from "./pages/TrackOrderPage.jsx";
 import { PaymentPage } from "./pages/PaymentPage.jsx";
+import { ContentPage } from "./pages/ContentPage.jsx";
+import { ShoppingToolsPage } from "./pages/ShoppingToolsPage.jsx";
 import React, { useCallback, lazy, Suspense } from "react";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { useMockData } from "./config/runtime.js";
@@ -82,6 +84,16 @@ function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/build" element={<BuildPCPage />} />
+          <Route path="/articles" element={<ContentPage />} />
+          <Route path="/articles/:slug" element={<ContentPage />} />
+          <Route
+            path="/favorites"
+            element={<ShoppingToolsPage kind="favorites" />}
+          />
+          <Route
+            path="/compare"
+            element={<ShoppingToolsPage kind="compare" />}
+          />
           <Route path="/info/:type" element={<InfoPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

@@ -15,6 +15,7 @@ export function createLogger(config, stream) {
           "VTP_TOKEN",
           "VTP_WEBHOOK_SECRET",
           "apiToken",
+          "apiKey",
           "webhookSecret",
           "SEPAY_API_TOKEN",
           "SEPAY_WEBHOOK_SECRET",

@@ -1,5 +1,6 @@
 import { startOrderExpiryWorker } from "./services/order-expiry-worker.js";
 import { startPaymentWorker } from "./services/payment-worker.js";
+import { startEmailWorker } from './services/email-service.js';
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { createApp } from "./app.js";
@@ -42,6 +43,7 @@ export async function startServer({
   );
   const stopOrderExpiry = startOrderExpiryWorker({ db, logger });
   const stopPayments = startPaymentWorker({ db, config, logger });
+  const stopEmails = startEmailWorker({ db, config, logger });
   let shutdownPromise;
   const signal = () =>
     shutdown()
@@ -60,6 +62,7 @@ export async function startServer({
         await new Promise((resolve) => server.close(resolve));
         await stopOrderExpiry();
         await stopPayments();
+        await stopEmails();
         await db.$disconnect();
         logger.info("shutdown complete");
       } finally {

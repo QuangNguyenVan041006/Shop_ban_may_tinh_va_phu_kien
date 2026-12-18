@@ -1,6 +1,6 @@
 ﻿# Website bán PC và phụ kiện — Hà Nội
 
-React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai ứng dụng qua Phase 8: catalog, tài khoản, COD, QR SePay tự xác nhận, ưu đãi, quản trị, vận chuyển và hậu mãi. Có mục Cài đặt thanh toán để owner nhập token/secret mã hóa. Chưa mở bán: cần chính sách thực tế, tài khoản/nghiệm thu SePay và Viettel Post, kênh gửi email/SMS. Thanh toán và kết nối hãng thật chưa bật mặc định.
+React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai ứng dụng qua Phase 9: catalog, tài khoản, COD, QR SePay, ưu đãi, quản trị, vận chuyển/hậu mãi, Build PC, so sánh/yêu thích/đánh giá và nội dung. Owner có trang cài đặt API thanh toán và email Resend mã hóa. Chưa mở bán: cần dữ liệu/chính sách thực tế, nghiệm thu SePay, Viettel Post, Resend và thông số linh kiện. Các dịch vụ thật chưa bật mặc định; SMS chưa chọn nhà cung cấp.
 
 ## Chạy dự án
 
@@ -46,7 +46,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 - [Phase 6](docs/phase-6/README.md): quản trị catalog/ảnh/kho, xử lý đơn và chứng từ/báo cáo theo quyền.
 - [Phase 7](docs/phase-7/README.md): vận chuyển Viettel Post, kho hoàn, đổi trả/bảo hành, serial và chứng từ hoàn/COD.
 - [Phase 8](docs/phase-8/README.md): cài đặt API SePay, QR, webhook/đối soát, hoàn tiền và ưu đãi.
-- [OpenAPI hiện tại](docs/phase-8/openapi.json): API tổng hợp qua Phase 8.
+- [Phase 9](docs/phase-9/README.md): Build PC có kiểm tra tương thích, so sánh/yêu thích/đánh giá, quản trị nội dung và cài đặt email Resend.
+- [OpenAPI hiện tại](docs/phase-9/openapi.json): API tổng hợp qua Phase 9.
 
 ## Kiểm thử
 
@@ -57,7 +58,7 @@ npm run test:frontend
 npm run test:catalog:e2e
 ```
 
-Kết quả qua Phase 8: 27 unit + 96 integration PostgreSQL + 20 regression frontend + 32 E2E desktop/mobile = **175 test qua**; build thành công. SePay kiểm thử bằng webhook xác thực/response API giả lập, vận đơn Viettel Post E2E dùng luồng thủ công; chưa nghiệm thu tiền hoặc hãng thật. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
+Kết quả qua Phase 9: 34 unit + 108 integration PostgreSQL + 20 regression frontend + 40 E2E desktop/mobile = **202 test qua**; build thành công. Regression frontend chốt bằng `npx playwright test --workers=1` để tránh tranh focus giữa các trình duyệt Windows. Resend/SePay dùng adapter/webhook giả lập trong test; vận đơn Viettel Post E2E dùng luồng thủ công, chưa nghiệm thu email/tiền/hãng thật. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev. Chạy integration backend và E2E catalog tuần tự vì dùng chung database test.
 
 Windows dùng Edge trong Playwright. Môi trường khác cần `npx playwright install chromium`. E2E thật dùng cổng 3103/5177; regression UI dùng 5175/4175 để không ảnh hưởng cổng phát triển 3001/5173.
 

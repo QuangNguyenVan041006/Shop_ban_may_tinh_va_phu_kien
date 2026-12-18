@@ -13,6 +13,7 @@ import { ProductSection } from "../components/products/ProductSection.jsx";
 import { useStore } from "../context/StoreContext.jsx";
 import { money } from "../utils/money.js";
 import { useMockData } from "../config/runtime.js";
+import { ProductEngagement } from "../components/products/ProductEngagement.jsx";
 export function ProductDetailPage() {
   const { id } = useParams(),
     navigate = useNavigate();
@@ -157,6 +158,9 @@ export function ProductDetailPage() {
           </p>
         </aside>
       </section>
+      {!useMockData && (
+        <ProductEngagement key={product.productId} product={product} />
+      )}
       <section className="panel mt-4">
         <div
           className="action-row"
