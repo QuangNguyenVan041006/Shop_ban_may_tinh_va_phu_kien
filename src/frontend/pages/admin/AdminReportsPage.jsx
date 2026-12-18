@@ -103,6 +103,14 @@ export function AdminReportsPage() {
                 ["Đã thu theo chứng từ", money(r.data.cash.collected)],
                 ["Đã hoàn theo chứng từ", money(r.data.cash.refunded)],
                 ["Thu trừ hoàn trong kỳ", money(r.data.cash.netCash)],
+                [
+                  "Hãng thực chuyển (bảng kê đã đối chiếu)",
+                  money(r.data.carrierRemittances?.netRemitted || 0),
+                ],
+                [
+                  "Phí hãng khấu trừ trên bảng kê",
+                  money(r.data.carrierRemittances?.carrierFees || 0),
+                ],
                 ["Đơn hủy / hết hạn", r.data.cancelled.count],
                 [
                   "Giá trị đơn hủy / hết hạn",
@@ -120,6 +128,11 @@ export function AdminReportsPage() {
                 </article>
               ))}
             </div>
+            <p>
+              Thu COD là số khách trả trước phí hãng. Hai chỉ tiêu bảng kê chỉ
+              gồm chứng từ có dữ liệu đối soát; không đại diện tổng số dư ngân
+              hàng hoặc lợi nhuận.
+            </p>
             {r.data.legacyCompletedWithoutDate > 0 && (
               <p role="status">
                 Có {r.data.legacyCompletedWithoutDate} đơn hoàn tất cũ chưa có

@@ -1,4 +1,5 @@
 import { serveMedia } from "./services/upload-service.js";
+import { carrierWebhookRoutes } from "./routes/carrier-webhook.js";
 import { rateLimit } from "./middlewares/rate-limit.js";
 import express from "express";
 import cors from "cors";
@@ -15,6 +16,8 @@ export function createApp({ db, config, logger, state = { stopping: false } }) {
   app.set("trust proxy", config.TRUST_PROXY_HOPS);
   app.use(requestContext(logger));
   app.use(helmet());
+  // Carrier authentication is independent from browser Origin/CSRF/session cookies.
+  app.use("/api/v1/webhooks", carrierWebhookRoutes(db, config));
   app.use(originGuard(config));
   app.use(
     cors({
@@ -22,8 +25,8 @@ export function createApp({ db, config, logger, state = { stopping: false } }) {
         cb(null, origin ? config.allowedOrigins.includes(origin) : false),
       credentials: true,
       exposedHeaders: ["X-Request-Id"],
-      allowedHeaders: ["Content-Type", "X-CSRF-Token", "Idempotency-Key"],
-      methods: ["GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "X-CSRF-Token", "Idempotency-Key", "If-Match"],
+      methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     }),
   );
   app.use(express.json({ limit: config.BODY_LIMIT, strict: true }));

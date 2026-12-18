@@ -179,3 +179,28 @@
     font-size: 13px;
   }
 }
+.admin-form fieldset {
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px;
+}
+.admin-form fieldset legend {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.admin-content p,
+.after-sales p {
+  overflow-wrap: anywhere;
+}
+.admin-form textarea,
+.after-sales textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+}
+.after-sales {
+  margin-top: 24px;
+}

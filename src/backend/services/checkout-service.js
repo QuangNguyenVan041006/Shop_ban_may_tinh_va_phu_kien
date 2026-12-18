@@ -184,6 +184,18 @@ export async function createCodOrder(db, config, session, input, key) {
       return { changed: true, quote: replacement };
     }
     const expiresAt = new Date(Date.now() + policy.codHoldSeconds * 1000);
+    const fulfillment = await tx.fulfillmentPolicy.findUnique({
+      where: { code: "current" },
+    });
+    const afterSalesPolicy =
+      fulfillment && (!fulfillment.testOnly || config.NODE_ENV === "test")
+        ? {
+            returnDays: fulfillment.configuration.returnDays,
+            terms: fulfillment.configuration.terms,
+            handlingDays: fulfillment.configuration.handlingDays,
+            version: fulfillment.version,
+          }
+        : undefined;
     const order = await tx.order.create({
       data: {
         number:
@@ -200,6 +212,7 @@ export async function createCodOrder(db, config, session, input, key) {
         assemblyFee: BigInt(amounts.assemblyFee),
         grandTotal: BigInt(amounts.grandTotal),
         contactSnapshot: input.contact,
+        ...(afterSalesPolicy ? { afterSalesPolicy } : {}),
         addressSnapshot: quote.addressSnapshot,
         policyVersion: quote.policyVersion,
         note: input.note,
@@ -214,6 +227,7 @@ export async function createCodOrder(db, config, session, input, key) {
           skuCodeSnapshot: line.skuCode,
           nameSnapshot: line.name,
           quantity: line.quantity,
+          warrantyMonthsSnapshot: line.warrantyMonths,
           unitPrice: BigInt(line.unitPrice),
           lineTotal: BigInt(line.lineTotal),
           components: {

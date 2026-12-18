@@ -31,6 +31,7 @@ export async function saleSnapshot(tx, cart) {
       skuCode: s.code,
       name: s.product.name + " — " + s.name,
       quantity: line.quantity,
+      warrantyMonths: s.warrantyMonths,
       unitPrice: checkedMoney(Number(s.price)),
       lineTotal: checkedMoney(Number(s.price) * line.quantity),
       components:

@@ -1,4 +1,5 @@
 import React from "react";
+import { FulfillmentPolicy } from "../components/orders/FulfillmentPolicy.jsx";
 import { Link, useParams } from "react-router-dom";
 import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
 import { storeConfig } from "../config/runtime.js";
@@ -39,11 +40,7 @@ export function InfoPage() {
             <Link to="/build">Xây dựng cấu hình PC</Link>
           </>
         ) : (
-          <p>
-            Chính sách vận chuyển, thanh toán, đổi trả và bảo hành sẽ được công
-            bố sau khi cửa hàng xác nhận. Chưa có điều kiện kinh doanh được áp
-            dụng từ trang tham khảo.
-          </p>
+          <FulfillmentPolicy />
         )}
       </section>
     </>

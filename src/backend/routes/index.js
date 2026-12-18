@@ -1,4 +1,5 @@
 import { adminCatalogRoutes } from "./admin-catalog.js";
+import { fulfillmentRoutes } from "./fulfillment.js";
 import { adminOperationsRoutes } from "./admin-operations.js";
 import { adminReportRoutes } from "./admin-reports.js";
 import { adminMediaRoutes } from "./admin-media.js";
@@ -17,6 +18,7 @@ export function createRoutes({ db, sessions, state }) {
     sendData(res, { csrfToken: await sessions.csrf(req, res) }),
   );
   accountRoutes(router, db, sessions);
+  fulfillmentRoutes(router, db, sessions);
   commerceRoutes(router, db, sessions);
   adminCatalogRoutes(router, db, sessions);
   adminOperationsRoutes(router, db, sessions);

@@ -1,4 +1,5 @@
 import { OrderSummary } from "../components/orders/OrderSummary.jsx";
+import { AfterSales } from "../components/orders/AfterSales.jsx";
 import { request } from "../services/http.js";
 import { Alert } from "../components/common/Alert.jsx";
 import React, { useEffect, useState } from "react";
@@ -123,6 +124,7 @@ export function OrdersPage() {
           <Alert kind="info">{claimMessage}</Alert>
           <p>{orderStatus[result.data.status] || result.data.status}</p>
           <OrderSummary order={result.data} />
+          <AfterSales order={result.data} />
           {result.data.items?.map((item) => (
             <div className="order-item" key={item.id}>
               <span>

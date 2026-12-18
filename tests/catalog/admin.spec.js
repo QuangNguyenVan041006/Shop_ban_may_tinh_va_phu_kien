@@ -320,7 +320,7 @@ test("owner creates saleable product, uploads image, stocks warehouse and comple
   await expect(
     page.getByRole("heading", { name: "Báo cáo cửa hàng", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".admin-metrics article")).toHaveCount(15);
+  await expect(page.locator(".admin-metrics article")).toHaveCount(17);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize().width);

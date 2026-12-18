@@ -12,6 +12,8 @@ export function createLogger(config, stream) {
           "csrfToken",
           "DATABASE_URL",
           "SESSION_SECRET",
+          "VTP_TOKEN",
+          "VTP_WEBHOOK_SECRET",
           "req.headers.cookie",
           "req.headers.authorization",
           "req.body",

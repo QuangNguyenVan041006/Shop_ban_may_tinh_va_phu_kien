@@ -12,6 +12,13 @@ const origin = z
     }
   }, "Must be an HTTP(S) origin without path/trailing slash");
 const schema = z.object({
+  VTP_ENABLED: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
+  VTP_ENV: z.enum(["sandbox", "production"]).default("sandbox"),
+  VTP_TOKEN: z.string().min(20).optional(),
+  VTP_WEBHOOK_SECRET: z.string().min(32).optional(),
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
@@ -62,6 +69,8 @@ export function parseEnvironment(input) {
           .join("; "),
     );
   const config = result.data;
+  if (config.VTP_ENABLED && (!config.VTP_TOKEN || !config.VTP_WEBHOOK_SECRET))
+    throw Error("VTP_ENABLED requires VTP_TOKEN and VTP_WEBHOOK_SECRET");
   config.allowedOrigins = [
     ...new Set([
       config.APP_ORIGIN,

@@ -141,6 +141,15 @@ export const cashInput = z
   .object({
     expectedVersion: version,
     kind: z.enum(["cod_collection", "refund"]),
+    serviceCaseId: z.string().uuid().optional(),
+    remittance: z
+      .object({
+        carrierFee: money,
+        netRemitted: money,
+        shipmentId: z.string().uuid(),
+      })
+      .strict()
+      .optional(),
     amount: money.refine((n) => n > 0),
     reference: z.string().trim().min(3).max(150),
     reason,

@@ -10,7 +10,7 @@ export function adminReportRoutes(router, db, sessions) {
     async (req, res) => {
       const { from, to } = validate(dateRange, req.query),
         range = { gte: new Date(from), lt: new Date(to) };
-      const [orders, cancelled, cash, movements, legacy] =
+      const [orders, cancelled, cash, movements, legacy, remittances] =
         await db.$transaction([
           db.order.aggregate({
             where: { status: "completed", completedAt: range },
@@ -44,6 +44,7 @@ export function adminReportRoutes(router, db, sessions) {
             _sum: { quantityDelta: true, reservedDelta: true },
           }),
           db.order.count({ where: { status: "completed", completedAt: null } }),
+          db.$queryRaw`SELECT COUNT(*)::int AS count, COALESCE(SUM((remittance->>'netRemitted')::bigint),0)::bigint AS "netRemitted", COALESCE(SUM((remittance->>'carrierFee')::bigint),0)::bigint AS "carrierFees" FROM "CashEvent" WHERE kind='cod_collection' AND remittance IS NOT NULL AND "occurredAt">=${new Date(from)} AND "occurredAt"<${new Date(to)}`,
         ]);
       const value = (key) => orders._sum[key] || 0n,
         collected =
@@ -70,6 +71,7 @@ export function adminReportRoutes(router, db, sessions) {
           orderValue: cancelled._sum.grandTotal || 0n,
         },
         cash: { collected, refunded, netCash: collected - refunded },
+        carrierRemittances: remittances[0],
         inventory: {
           movementCount: movements._count.id,
           onHandNetChange: movements._sum.quantityDelta || 0,

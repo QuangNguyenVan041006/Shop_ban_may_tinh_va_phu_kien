@@ -1,5 +1,8 @@
 export const rolePermissions = {
   owner: [
+    "shipping.configure",
+    "shipping.write",
+    "returns.approve",
     "reports.read",
     "payments.reconcile",
     "catalog.read",
@@ -14,6 +17,9 @@ export const rolePermissions = {
     "users.manage",
   ],
   admin: [
+    "shipping.configure",
+    "shipping.write",
+    "returns.approve",
     "reports.read",
     "payments.reconcile",
     "catalog.read",
@@ -27,7 +33,13 @@ export const rolePermissions = {
     "support.write",
   ],
   sales: ["catalog.read", "orders.read", "orders.transition"],
-  warehouse: ["inventory.read", "inventory.adjust", "orders.read"],
+  warehouse: [
+    "inventory.read",
+    "inventory.adjust",
+    "orders.read",
+    "shipping.write",
+    "support.read",
+  ],
   support: ["support.read", "support.write", "orders.read"],
 };
 export async function bootstrapRoles(tx) {

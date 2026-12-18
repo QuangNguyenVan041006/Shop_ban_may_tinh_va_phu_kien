@@ -1,6 +1,6 @@
 ﻿# Website bán PC và phụ kiện — Hà Nội
 
-React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai Phase 0–6: catalog, tài khoản, giỏ/COD và quản trị sản phẩm, ảnh, kho, xử lý đơn, chứng từ và báo cáo trên PostgreSQL. Chưa mở bán: checkout cần chính sách phí/hạn mức/thời hạn được chủ cửa hàng duyệt; email/SMS vẫn cần cấu hình kênh gửi thực tế.
+React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai ứng dụng qua Phase 7: catalog, tài khoản, giỏ/COD, quản trị, vận đơn Viettel Post, đổi trả/bảo hành và đối soát chứng từ. Chưa mở bán: cần chính sách thực tế được cửa hàng duyệt, credential/nghiệm thu Viettel Post và kênh gửi email/SMS. Kết nối hãng tắt mặc định; đã có luồng vận chuyển thủ công.
 
 ## Chạy dự án
 
@@ -44,7 +44,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 - [Phase 4](docs/phase-4/README.md): tài khoản, phiên, địa chỉ, phân quyền và tra cứu đơn có xác minh.
 - [Phase 5](docs/phase-5/README.md): giỏ/checkout/COD, giữ tồn, retry/idempotency, hủy và hết hạn.
 - [Phase 6](docs/phase-6/README.md): quản trị catalog/ảnh/kho, xử lý đơn và chứng từ/báo cáo theo quyền.
-- [OpenAPI hiện tại](docs/phase-6/openapi.json): API tổng hợp qua Phase 6.
+- [Phase 7](docs/phase-7/README.md): vận chuyển Viettel Post, kho hoàn, đổi trả/bảo hành, serial và chứng từ hoàn/COD.
+- [OpenAPI hiện tại](docs/phase-7/openapi.json): API tổng hợp qua Phase 7.
 
 ## Kiểm thử
 
@@ -55,7 +56,7 @@ npm run test:frontend
 npm run test:catalog:e2e
 ```
 
-Kết quả Phase 6: 18 unit + 65 integration PostgreSQL + 20 regression frontend + 26 E2E desktop/mobile với API thật = **129 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
+Kết quả qua Phase 7: 21 unit + 80 integration PostgreSQL + 20 regression frontend + 28 E2E desktop/mobile với API thật = **149 test qua**; build thành công. Adapter Viettel Post kiểm thử bằng response giả lập, vận đơn E2E dùng luồng thủ công; chưa nghiệm thu hãng thật. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
 
 Windows dùng Edge trong Playwright. Môi trường khác cần `npx playwright install chromium`. E2E thật dùng cổng 3103/5177; regression UI dùng 5175/4175 để không ảnh hưởng cổng phát triển 3001/5173.
 
@@ -95,4 +96,4 @@ scripts/                  # Setup, owner bootstrap, runner test
 
 Giữ thứ tự CSS: Tailwind → base → storefront → responsive. `node_modules`, dist, log, .env và kết quả kiểm thử đã có trong .gitignore.
 
-Đăng nhập/OTP, giỏ server, quote/đơn và giữ kho nghiệp vụ vẫn chưa triển khai. API catalog đã lấy giá/tồn từ database; các nghiệp vụ mua hàng phải được server kiểm tra lại ở phase tương ứng. CMS hiện có schema và API hiển thị theo lịch; CRUD quản trị nằm ở Phase 6.
+Đăng nhập/OTP, giỏ server, báo giá/đơn, giữ/xuất kho và hậu mãi đã dùng PostgreSQL. Email/SMS hiện mới có outbox; thanh toán online, ưu đãi và các phần còn lại theo lộ trình chưa được bật. CMS có schema/API đọc theo lịch; quản trị banner/bài viết thuộc Phase 9.

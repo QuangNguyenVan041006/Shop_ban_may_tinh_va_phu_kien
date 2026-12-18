@@ -14,6 +14,12 @@ import { AdminTaxonomyPage } from "./admin/AdminTaxonomyPage.jsx";
 import { AdminInventoryPage } from "./admin/AdminInventoryPage.jsx";
 import { AdminOrdersPage, AdminOrderDetail } from "./admin/AdminOrdersPage.jsx";
 import { AdminReportsPage } from "./admin/AdminReportsPage.jsx";
+import {
+  AdminFulfillmentPage,
+  AdminShipmentsPage,
+} from "./admin/AdminFulfillmentPage.jsx";
+import { AdminAfterSalesPage } from "./admin/AdminAfterSalesPage.jsx";
+import { AdminShippingPolicyPage } from "./admin/AdminShippingPolicyPage.jsx";
 const access = async (signal) =>
   (await request("/admin/access", { signal })).data;
 export function AdminPage() {
@@ -64,6 +70,13 @@ export function AdminPage() {
       ["Thông số", "/admin/specifications", "catalog.read"],
       ["Kho hàng", "/admin/inventory", "inventory.read"],
       ["Đơn hàng", "/admin/orders", "orders.read"],
+      ["Vận đơn", "/admin/shipments", "orders.read"],
+      ["Hậu mãi", "/admin/after-sales", "support.read"],
+      [
+        "Giao hàng & chính sách",
+        "/admin/shipping-policy",
+        "shipping.configure",
+      ],
       ["Báo cáo", "/admin/reports", "reports.read"],
       ["Tài khoản", "/admin/users", "users.manage"],
     ];
@@ -87,6 +100,46 @@ export function AdminPage() {
         </nav>
         <div className="admin-content">
           <Routes>
+            <Route
+              path="shipments"
+              element={
+                <AdminGate permission="orders.read">
+                  <AdminShipmentsPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="orders/:id/fulfillment"
+              element={
+                <AdminGate permission="orders.read">
+                  <AdminFulfillmentPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="after-sales"
+              element={
+                <AdminGate permission="support.read">
+                  <AdminAfterSalesPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="after-sales/:id"
+              element={
+                <AdminGate permission="support.read">
+                  <AdminAfterSalesPage />
+                </AdminGate>
+              }
+            />
+            <Route
+              path="shipping-policy"
+              element={
+                <AdminGate permission="shipping.configure">
+                  <AdminShippingPolicyPage />
+                </AdminGate>
+              }
+            />
             <Route
               index
               element={

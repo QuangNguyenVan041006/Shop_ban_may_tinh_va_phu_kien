@@ -4,7 +4,7 @@
 
 ## 1. Hiện trạng và mục tiêu
 
-### Hiện trạng
+### Hiện trạng ban đầu khi lập kế hoạch
 
 - Frontend dùng React, Vite, Tailwind CSS, React Router và Lucide.
 - Mã giao diện đã chia vào `src/frontend/`, gồm component, page, context, utils và styles.
@@ -29,7 +29,7 @@ Các phase chia nhỏ công việc để triển khai và kiểm tra; không ph�
 - Build PC có kiểm tra tương thích, so sánh, yêu thích, đánh giá và thông báo giao dịch.
 - Bảo mật, hiệu năng, khả năng truy cập, SEO, sao lưu, giám sát và quy trình xử lý sự cố.
 
-Phần mềm hiện tại vẫn chỉ có frontend và các thao tác mô phỏng như mô tả ở hiện trạng. Mục tiêu của kế hoạch là thay chúng bằng hệ thống hoạt động thực tế; tài liệu không xem các chức năng chưa triển khai là đã sẵn sàng.
+Mô tả ban đầu ở trên được giữ làm mốc so sánh. Trạng thái triển khai mới nhất nằm trong từng phase và README; chức năng chưa triển khai hoặc chưa nghiệm thu dịch vụ thật không được xem là đã sẵn sàng.
 
 ## 2. Bảng các phase
 
@@ -245,23 +245,27 @@ Admin có thể đưa một sản phẩm mới lên trang, nhập tồn, nhận 
 
 ## 10. Phase 7 — Vận chuyển, đổi trả và bảo hành
 
+Đã triển khai phần ứng dụng; xem [Phase 7](docs/phase-7/README.md). Chủ dự án chọn **Viettel Post**. Adapter được kiểm thử bằng response giả lập; còn nghiệm thu sandbox/staging với credential của cửa hàng. Không bật tích hợp thật hoặc chính sách mẫu cho khách. Hành trình và hồ sơ hiển thị trong UI; email/SMS vẫn cần dispatcher.
+
 ### Backend
 
-- [ ] Quản lý vùng giao, phí giao, địa chỉ lấy hàng và thời gian xử lý dự kiến.
-- [ ] Tích hợp đơn vị vận chuyển được chọn: tạo/hủy vận đơn, tra cứu trạng thái, webhook có xác minh và chống xử lý trùng.
-- [ ] Có phương án quản trị thủ công khi nhà vận chuyển lỗi; không tạo trùng vận đơn khi retry.
-- [ ] Theo dõi giao thất bại, giao lại, hoàn hàng và đối soát tiền COD.
-- [ ] Quản lý yêu cầu đổi trả: lý do, bằng chứng, duyệt, nhận hàng, kiểm tra và kết quả xử lý.
-- [ ] Chỉ hoàn tồn sau khi xác nhận hàng đủ điều kiện nhập lại; tách tồn bán được, đang kiểm tra và hỏng nếu nghiệp vụ cần.
-- [ ] Quản lý serial khi áp dụng, thời hạn bảo hành, phiếu tiếp nhận, lịch sử sửa/đổi và bàn giao.
-- [ ] Liên kết yêu cầu hoàn tiền với đơn, giao dịch và kết quả duyệt; phân quyền người duyệt.
+- [x] Quản lý vùng giao, phí giao, địa chỉ lấy hàng và thời gian xử lý dự kiến.
+- [x] Triển khai adapter Viettel Post tạo/hủy, theo dõi trạng thái từ webhook đã xác minh, inbox và xử lý trùng.
+- [ ] Nghiệm thu API Viettel Post trên sandbox/staging bằng tài khoản cửa hàng trước khi bật thật.
+- [x] Có phương án quản trị thủ công khi nhà vận chuyển lỗi; không tạo trùng vận đơn khi retry.
+- [x] Theo dõi giao thất bại, giao lại, hoàn hàng và đối soát tiền COD theo chứng từ.
+- [x] Quản lý yêu cầu đổi trả: lý do, bằng chứng, duyệt, nhận hàng, kiểm tra và kết quả xử lý.
+- [x] Chỉ hoàn tồn sau khi xác nhận hàng đủ điều kiện nhập lại; tách tồn bán được, đang kiểm tra và hỏng.
+- [x] Quản lý serial khi áp dụng, thời hạn bảo hành, phiếu tiếp nhận, lịch sử sửa/đổi và bàn giao.
+- [x] Liên kết yêu cầu hoàn tiền với đơn, chứng từ thu/hoàn và kết quả duyệt; phân quyền người duyệt.
 
 ### Frontend và quản trị
 
-- [ ] Hiển thị phí giao trước khi xác nhận đơn và trạng thái vận chuyển từ dữ liệu hệ thống.
-- [ ] Khách gửi và theo dõi yêu cầu đổi trả/bảo hành; tra cứu có xác minh quyền truy cập.
-- [ ] Nhân viên tạo vận đơn, xử lý ngoại lệ giao nhận và theo dõi hồ sơ hậu mãi.
-- [ ] Thông báo khi tiếp nhận, duyệt hoặc thay đổi kết quả xử lý.
+- [x] Hiển thị phí giao trước khi xác nhận đơn và trạng thái vận chuyển từ dữ liệu hệ thống.
+- [x] Khách gửi và theo dõi yêu cầu đổi trả/bảo hành; tra cứu có xác minh quyền truy cập.
+- [x] Nhân viên tạo vận đơn, xử lý ngoại lệ giao nhận và theo dõi hồ sơ hậu mãi.
+- [x] Hiển thị lịch sử tiếp nhận, duyệt, kết quả xử lý và ghi outbox thông báo.
+- [ ] Nghiệm thu gửi email/SMS qua nhà cung cấp thực tế sau khi có dispatcher/cấu hình gửi.
 
 ### Tiêu chí hoàn thành
 

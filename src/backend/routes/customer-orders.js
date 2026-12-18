@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { warrantyEnd } from "../services/aftersales-service.js";
 import { randomBytes, randomInt } from "node:crypto";
 import { AppError } from "../utils/app-error.js";
 import { sendData } from "../utils/response.js";
@@ -38,6 +39,11 @@ export function customerOrderRoutes(router, db, sessions, context) {
       name: i.nameSnapshot,
       quantity: i.quantity,
       lineTotal: i.lineTotal,
+      warrantyMonths: i.warrantyMonthsSnapshot,
+      warrantyExpiresAt:
+        o.completedAt && i.warrantyMonthsSnapshot
+          ? warrantyEnd(o.completedAt, i.warrantyMonthsSnapshot)
+          : null,
     })),
     totals: {
       subtotal: o.subtotal,

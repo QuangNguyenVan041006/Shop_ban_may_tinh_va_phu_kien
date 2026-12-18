@@ -238,6 +238,15 @@ function CashForm({ order, onSaved }) {
         reference: f.get("reference"),
         reason: f.get("reason"),
         occurredAt: new Date(f.get("occurredAt")).toISOString(),
+        ...(kind === "cod_collection" && f.get("shipmentId")
+          ? {
+              remittance: {
+                shipmentId: f.get("shipmentId"),
+                carrierFee: Number(f.get("carrierFee")),
+                netRemitted: Number(f.get("netRemitted")),
+              },
+            }
+          : {}),
       },
       signature = JSON.stringify(body);
     if (key.current?.body !== signature)
@@ -302,6 +311,43 @@ function CashForm({ order, onSaved }) {
         minLength={3}
         maxLength={150}
       />
+      {kind === "cod_collection" &&
+        order.shipments?.some((s) => s.status === "delivered") && (
+          <fieldset>
+            <legend>Đối chiếu COD Viettel Post (nếu đã có bảng kê)</legend>
+            <label>
+              Vận đơn đối soát
+              <select name="shipmentId" aria-label="Vận đơn đối soát">
+                <option value="">Chưa ghi nhận bảng kê hãng</option>
+                {order.shipments
+                  .filter((s) => s.status === "delivered")
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.trackingNumber}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <FormField
+              name="carrierFee"
+              label="Phí hãng khấu trừ (VND)"
+              type="number"
+              min="0"
+              max="1000000000"
+            />
+            <FormField
+              name="netRemitted"
+              label="Tiền hãng thực chuyển (VND)"
+              type="number"
+              min="0"
+              max="1000000000"
+            />
+            <p>
+              Tiền thực chuyển + phí khấu trừ phải bằng số COD đã thu. Chứng từ
+              thu COD lưu số gộp; số thực chuyển được lưu riêng.
+            </p>
+          </fieldset>
+        )}
       <FormField
         label="Lý do chứng từ"
         name="reason"
@@ -338,6 +384,9 @@ export function AdminOrderDetail() {
   return (
     <section className="panel admin-panel">
       <h2>Chi tiết và xử lý đơn</h2>
+      <ButtonLink variant="outline" to={"/admin/orders/" + id + "/fulfillment"}>
+        Vận chuyển và serial
+      </ButtonLink>
       <ButtonLink variant="outline" to="/admin/orders">
         Danh sách đơn
       </ButtonLink>
@@ -397,6 +446,13 @@ export function AdminOrderDetail() {
                     {new Date(c.occurredAt).toLocaleString("vi-VN")} ·{" "}
                     {c.kind === "refund" ? "Hoàn tiền" : "Thu COD"} ·{" "}
                     {money(c.amount)} · {c.reference}
+                    {c.remittance && (
+                      <>
+                        {" "}
+                        · Thực chuyển: {money(c.remittance.netRemitted)} · Phí
+                        hãng: {money(c.remittance.carrierFee)}
+                      </>
+                    )}
                   </p>
                 ))}
               </>

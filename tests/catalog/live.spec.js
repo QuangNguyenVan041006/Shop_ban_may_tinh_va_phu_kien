@@ -26,8 +26,15 @@ test("homepage, navigation, search and filters read the real API", async ({
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize().width);
+  const storefront = (
+    await (await page.request.get("/api/v1/storefront")).json()
+  ).data;
+  expect(storefront.sections.length).toBeGreaterThan(0);
   await expect(
-    page.getByRole("heading", { name: "PC GAMING", exact: true }),
+    page.getByRole("heading", {
+      name: storefront.sections[0].category.name.toUpperCase(),
+      exact: true,
+    }),
   ).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath("home-api.png"),

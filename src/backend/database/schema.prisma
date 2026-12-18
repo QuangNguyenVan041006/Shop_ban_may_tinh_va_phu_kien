@@ -176,6 +176,7 @@ model Product {
   @@index([brandId])
 }
 model Sku {
+  serials OrderSerial[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   productId String @db.Uuid
   product Product @relation(fields:[productId],references:[id],onDelete:Restrict)
@@ -282,6 +283,10 @@ model Quote {
   @@index([cartId,expiresAt])
 }
 model Order {
+  afterSalesPolicy Json?
+  shipments Shipment[]
+  serviceCases ServiceCase[]
+  serials OrderSerial[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   number String @unique @db.VarChar(40)
   userId String? @db.Uuid
@@ -318,6 +323,7 @@ model Order {
   @@index([status,createdAt,id])
 }
 model OrderItem {
+  warrantyMonthsSnapshot Int @default(0)
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   orderId String @db.Uuid
   skuId String @db.Uuid
@@ -365,6 +371,7 @@ model Warehouse {
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }
 model InventoryBalance {
+  returnReceipts ReturnReceipt[]
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   warehouseId String @db.Uuid
   skuId String @db.Uuid
@@ -536,6 +543,9 @@ model MediaAsset {
  createdAt DateTime @default(now()) @db.Timestamptz(3)
 }
 model CashEvent {
+ remittance Json?
+ serviceCaseId String? @unique @db.Uuid
+ serviceCase ServiceCase? @relation(fields:[serviceCaseId],references:[id],onDelete:Restrict)
  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
  orderId String @db.Uuid
  order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
@@ -549,4 +559,117 @@ model CashEvent {
  createdAt DateTime @default(now()) @db.Timestamptz(3)
  @@unique([orderId,kind,reference])
  @@index([occurredAt,kind])
+}
+
+model FulfillmentPolicy {
+ code String @id @db.VarChar(40)
+ version Int @default(1)
+ configuration Json
+ testOnly Boolean @default(false)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+model Shipment {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ orderId String @db.Uuid
+ order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
+ reference String @unique @db.VarChar(80)
+ trackingNumber String? @unique @db.VarChar(100)
+ mode String @db.VarChar(20)
+ status String @default("prepared") @db.VarChar(30)
+ version Int @default(1)
+ requestSnapshot Json
+ carrierFee BigInt?
+ expectedCod BigInt
+ lastCarrierAt DateTime? @db.Timestamptz(3)
+ exception String? @db.VarChar(300)
+ events ShipmentEvent[]
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@index([orderId,createdAt])
+ @@index([status,updatedAt])
+}
+model ShipmentEvent {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ shipmentId String @db.Uuid
+ shipment Shipment @relation(fields:[shipmentId],references:[id],onDelete:Restrict)
+ eventKey String @unique @db.VarChar(150)
+ status String @db.VarChar(30)
+ source String @db.VarChar(20)
+ note String @db.VarChar(1000)
+ occurredAt DateTime @db.Timestamptz(3)
+ actorId String? @db.Uuid
+ applied Boolean @default(false)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([shipmentId,occurredAt])
+}
+model CarrierWebhook {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ digest String @unique @db.Char(64)
+ payload Json
+ state String @default("pending") @db.VarChar(20)
+ attempts Int @default(0)
+ error String? @db.VarChar(100)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ processedAt DateTime? @db.Timestamptz(3)
+ @@index([state,createdAt])
+}
+model ServiceCase {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ orderId String @db.Uuid
+ order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
+ kind String @db.VarChar(30)
+ status String @default("requested") @db.VarChar(30)
+ version Int @default(1)
+ reason String @db.VarChar(1000)
+ evidence Json
+ policySnapshot Json
+ items Json
+ resolution String? @db.VarChar(30)
+ resolutionNote String? @db.VarChar(1000)
+ refundAmount BigInt @default(0)
+ approvedBy String? @db.Uuid
+ approvedAt DateTime? @db.Timestamptz(3)
+ receiptReference String? @db.VarChar(150)
+ history ServiceCaseHistory[]
+ receipts ReturnReceipt[]
+ refund CashEvent?
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@index([orderId,createdAt])
+ @@index([status,createdAt])
+}
+model ServiceCaseHistory {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ caseId String @db.Uuid
+ serviceCase ServiceCase @relation(fields:[caseId],references:[id],onDelete:Restrict)
+ status String @db.VarChar(30)
+ note String @db.VarChar(1000)
+ actorId String? @db.Uuid
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([caseId,createdAt])
+}
+model ReturnReceipt {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ caseId String @db.Uuid
+ serviceCase ServiceCase @relation(fields:[caseId],references:[id],onDelete:Restrict)
+ balanceId String @db.Uuid
+ balance InventoryBalance @relation(fields:[balanceId],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ quantity Int
+ disposition String @default("inspection") @db.VarChar(20)
+ actorId String @db.Uuid
+ inspectionNote String? @db.VarChar(1000)
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ updatedAt DateTime @updatedAt @db.Timestamptz(3)
+ @@unique([caseId,balanceId])
+}
+model OrderSerial {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ orderId String @db.Uuid
+ order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)
+ skuId String @db.Uuid
+ sku Sku @relation(fields:[skuId],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ serial String @unique @db.VarChar(150)
+ warrantyMonths Int
+ createdAt DateTime @default(now()) @db.Timestamptz(3)
+ @@index([orderId,skuId])
 }

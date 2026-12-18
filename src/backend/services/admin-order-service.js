@@ -8,6 +8,7 @@ import {
 import { dispatchStock } from "./admin-inventory-service.js";
 import { releaseStock } from "./order-stock-service.js";
 export const adminOrderInclude = {
+  shipments: { select: { id: true, trackingNumber: true, status: true } },
   items: { include: { components: true } },
   history: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] },
   reservations: {
@@ -58,6 +59,16 @@ export async function transitionOrder(db, actor, id, input, key) {
           "Đơn đã hết thời hạn xác nhận.",
         );
       if (input.status === "cancelled") {
+        if (
+          await tx.shipment.count({
+            where: { orderId: id, status: { not: "cancelled" } },
+          })
+        )
+          throw new AppError(
+            409,
+            "SHIPMENT_ACTIVE",
+            "Cần hủy/đối chiếu vận đơn trước khi hủy đơn.",
+          );
         if (order.status === "packing")
           await assertPermission(tx, actor, "inventory.adjust");
         if (order.paymentStatus !== "pending")
@@ -73,6 +84,29 @@ export async function transitionOrder(db, actor, id, input, key) {
           422,
           "EVIDENCE_REQUIRED",
           "Cần mã bàn giao hoặc tham chiếu xác nhận giao hàng.",
+        );
+      if (input.status === "shipping")
+        if (
+          (await tx.shipment.count({ where: { orderId: id } })) &&
+          !(await tx.shipment.count({
+            where: { orderId: id, status: "accepted" },
+          }))
+        )
+          throw new AppError(
+            409,
+            "SHIPMENT_NOT_READY",
+            "Vận đơn chưa được xác nhận. Cần đối chiếu trước bàn giao.",
+          );
+      if (
+        input.status === "completed" &&
+        (await tx.shipment.count({
+          where: { orderId: id, status: { not: "cancelled" } },
+        }))
+      )
+        throw new AppError(
+          409,
+          "SHIPMENT_MANAGED",
+          "Hãy xác nhận giao hàng trong mục vận chuyển để đồng bộ vận đơn.",
         );
       if (input.status === "shipping")
         await dispatchStock(tx, order, actor, input.reason);
@@ -162,6 +196,62 @@ export async function recordCash(db, actor, id, input, key) {
           totals.find((r) => r.kind === "cod_collection")?._sum.amount || 0n,
         refunded = totals.find((r) => r.kind === "refund")?._sum.amount || 0n,
         amount = BigInt(input.amount);
+      let serviceCase = null;
+      if (input.remittance) {
+        const shipment = await tx.shipment.findUnique({
+          where: { id: input.remittance.shipmentId },
+        });
+        if (
+          input.kind !== "cod_collection" ||
+          !shipment ||
+          shipment.orderId !== id ||
+          shipment.status !== "delivered" ||
+          input.remittance.carrierFee + input.remittance.netRemitted !==
+            input.amount
+        )
+          throw new AppError(
+            422,
+            "REMITTANCE_INVALID",
+            "Vận đơn đã giao và tổng tiền hãng chuyển + phí khấu trừ phải đúng COD đã thu.",
+          );
+        await tx.shipment.update({
+          where: { id: shipment.id },
+          data: { exception: null, version: { increment: 1 } },
+        });
+      }
+      if (input.kind === "refund" && input.serviceCaseId) {
+        serviceCase = await tx.serviceCase.findUnique({
+          where: { id: input.serviceCaseId },
+        });
+        if (
+          !serviceCase ||
+          serviceCase.orderId !== id ||
+          serviceCase.status !== "refund_approved" ||
+          serviceCase.refundAmount !== amount
+        )
+          throw new AppError(
+            409,
+            "REFUND_APPROVAL_REQUIRED",
+            "Phiếu duyệt hoàn chưa hợp lệ hoặc số tiền không khớp.",
+          );
+      }
+      const approvals = await tx.serviceCase.aggregate({
+        where: {
+          orderId: id,
+          status: "refund_approved",
+          ...(serviceCase ? { id: { not: serviceCase.id } } : {}),
+        },
+        _sum: { refundAmount: true },
+      });
+      if (
+        input.kind === "refund" &&
+        amount > collected - refunded - (approvals._sum.refundAmount || 0n)
+      )
+        throw new AppError(
+          409,
+          "REFUND_LIMIT",
+          "Số tiền còn lại đã được giữ cho các phiếu hoàn được duyệt.",
+        );
       if (
         input.kind === "cod_collection" &&
         (collected !== 0n ||
@@ -186,6 +276,8 @@ export async function recordCash(db, actor, id, input, key) {
         data: {
           orderId: id,
           kind: input.kind,
+          ...(serviceCase ? { serviceCaseId: serviceCase.id } : {}),
+          ...(input.remittance ? { remittance: input.remittance } : {}),
           amount,
           reference: input.reference,
           reason: input.reason,
@@ -194,6 +286,21 @@ export async function recordCash(db, actor, id, input, key) {
           occurredAt,
         },
       });
+      if (serviceCase)
+        await tx.serviceCase.update({
+          where: { id: serviceCase.id },
+          data: {
+            status: "refunded",
+            version: { increment: 1 },
+            history: {
+              create: {
+                status: "refunded",
+                actorId: actor.id,
+                note: input.reason + " · " + input.reference,
+              },
+            },
+          },
+        });
       const paymentStatus =
         input.kind === "cod_collection"
           ? "paid"
