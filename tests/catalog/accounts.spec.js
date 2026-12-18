@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { createDatabase } from "../../src/backend/database/client.js";
 import { openNotification } from "../../src/backend/services/notification-service.js";
 const db = createDatabase(process.env.DATABASE_URL),
-  password = "Browser secure password 2026!";
+  password = "abc123";
 test.beforeAll(() =>
   expect(new URL(process.env.DATABASE_URL).pathname).toMatch(/_test$/),
 );

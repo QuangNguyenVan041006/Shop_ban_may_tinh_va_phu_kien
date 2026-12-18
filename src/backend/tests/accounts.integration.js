@@ -105,6 +105,32 @@ test("registration validates fields, forbids role injection, normalizes duplicat
   assert.match(record.passwordHash, /^scrypt\$/);
   assert.notEqual(record.passwordHash, password);
   assert.equal(await db.userRole.count({ where: { userId: u.id } }), 0);
+  const shortEmail = "six-" + randomBytes(6).toString("hex") + "@example.test";
+  assert.equal(
+    (
+      await post(a, "/auth/register", {
+        name: "Six",
+        email: shortEmail,
+        password: "abc12",
+      })
+    ).status,
+    422,
+  );
+  assert.equal(
+    (
+      await post(a, "/auth/register", {
+        name: "Six",
+        email: shortEmail,
+        password: "abc123",
+      })
+    ).status,
+    201,
+  );
+  assert.equal(
+    (await post(a, "/auth/login", { email: shortEmail, password: "abc123" }))
+      .status,
+    200,
+  );
 });
 test("login rotates guest session, refresh preserves identity, profile saves, logout invalidates copied cookies", async () => {
   const a = await client(),

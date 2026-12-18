@@ -4,6 +4,7 @@ import * as v from "../src/backend/validators/fulfillment.js";
 import { cashInput } from "../src/backend/validators/admin.js";
 const spec = JSON.parse(fs.readFileSync("docs/phase-6/openapi.json", "utf8"));
 spec.info.version = "0.6.0";
+spec.paths["/auth/register"].post.requestBody.content["application/json"].schema.properties.password.minLength = 6;
 spec.info.description =
   "Implemented through Phase 7. Viettel Post adapter is disabled until merchant credentials and sandbox/staging verification. Manual shipments, verified webhook inbox, returns, warranty, inspection, refund approvals and COD remittance evidence are implemented. Cash APIs record already executed payments; they do not transfer money. Email/SMS delivery still requires a configured dispatcher.";
 for (const [name, schema] of Object.entries({

@@ -87,7 +87,7 @@ export function AccountModal({ type, close }) {
           name="password"
           type="password"
           required
-          minLength={register ? 12 : 1}
+          minLength={register ? 6 : 1}
           autoComplete={register ? "new-password" : "current-password"}
           maxLength={128}
         />

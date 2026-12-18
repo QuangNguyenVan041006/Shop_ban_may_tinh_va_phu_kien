@@ -4,7 +4,13 @@ import { setTimeout as delay } from "node:timers/promises";
 import { AppError } from "../utils/app-error.js";
 import { sendData } from "../utils/response.js";
 import { validate, uuidSchema } from "../validators/common.js";
-import { email, password, name, phone } from "../validators/account.js";
+import {
+  email,
+  password,
+  registrationPassword,
+  name,
+  phone,
+} from "../validators/account.js";
 import { hashPassword, verifyPassword } from "../services/password-service.js";
 import { cookieOptions } from "../services/session-service.js";
 import { publicUser } from "../services/account-service.js";
@@ -15,7 +21,7 @@ export function authenticationRoutes(router, db, sessions, context) {
     context;
   router.post("/auth/register", csrf, async (req, res) => {
     const data = validate(
-      z.object({ name, email, password }).strict(),
+      z.object({ name, email, password: registrationPassword }).strict(),
       req.body,
     );
     await limit("register:" + req.ip, 10, 3600);

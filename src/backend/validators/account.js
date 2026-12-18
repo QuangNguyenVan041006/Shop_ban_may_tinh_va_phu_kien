@@ -1,5 +1,9 @@
 import { z } from "zod";
 export const email = z.string().trim().toLowerCase().email().max(254);
+export const registrationPassword = z
+  .string()
+  .min(6, "Mật khẩu cần ít nhất 6 ký tự.")
+  .max(128);
 export const password = z
   .string()
   .min(12, "Mật khẩu cần ít nhất 12 ký tự.")
