@@ -2,6 +2,12 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import pg from "pg";
 import { loadEnvironment } from "../src/backend/config/load-environment.js";
+const selectedTests = process.argv.slice(2);
+const availableTests = fs
+  .readdirSync("src/backend/tests")
+  .filter((name) => name.endsWith(".integration.js"));
+if (selectedTests.some((name) => !availableTests.includes(name)))
+  throw Error("Unknown integration test filename");
 loadEnvironment();
 const value = process.env.TEST_DATABASE_URL;
 if (!value) throw Error("TEST_DATABASE_URL is required");
@@ -45,7 +51,11 @@ result = spawnSync(
     "--test-concurrency=1",
     ...fs
       .readdirSync("src/backend/tests")
-      .filter((name) => name.endsWith(".integration.js"))
+      .filter(
+        (name) =>
+          name.endsWith(".integration.js") &&
+          (!selectedTests.length || selectedTests.includes(name)),
+      )
       .sort()
       .map((name) => "src/backend/tests/" + name),
   ],

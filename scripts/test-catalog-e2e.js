@@ -46,6 +46,7 @@ async function main() {
     LOG_LEVEL: "error",
     BACKEND_PROXY_TARGET: "http://127.0.0.1:3103",
     VITE_DATA_SOURCE: "api",
+    MEDIA_ROOT: ".backend-data/test-media",
   };
   for (const args of [
     ["node_modules/prisma/build/index.js", "migrate", "deploy"],

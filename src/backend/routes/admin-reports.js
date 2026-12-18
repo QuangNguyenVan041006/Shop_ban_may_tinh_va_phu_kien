@@ -1,0 +1,82 @@
+﻿import { sendData } from "../utils/response.js";
+import { validate } from "../validators/common.js";
+import { dateRange } from "../validators/admin.js";
+import { requireUser, requirePermission } from "../middlewares/security.js";
+export function adminReportRoutes(router, db, sessions) {
+  router.get(
+    "/admin/reports/summary",
+    requireUser(sessions),
+    requirePermission(db, "reports.read"),
+    async (req, res) => {
+      const { from, to } = validate(dateRange, req.query),
+        range = { gte: new Date(from), lt: new Date(to) };
+      const [orders, cancelled, cash, movements, legacy] =
+        await db.$transaction([
+          db.order.aggregate({
+            where: { status: "completed", completedAt: range },
+            _count: { id: true },
+            _sum: {
+              subtotal: true,
+              discountTotal: true,
+              shippingFee: true,
+              assemblyFee: true,
+              taxTotal: true,
+              grandTotal: true,
+            },
+          }),
+          db.order.aggregate({
+            where: {
+              status: { in: ["cancelled", "expired"] },
+              updatedAt: range,
+            },
+            _count: { id: true },
+            _sum: { grandTotal: true },
+          }),
+          db.cashEvent.groupBy({
+            by: ["kind"],
+            where: { occurredAt: range },
+            _sum: { amount: true },
+            _count: { id: true },
+          }),
+          db.stockMovement.aggregate({
+            where: { createdAt: range },
+            _count: { id: true },
+            _sum: { quantityDelta: true, reservedDelta: true },
+          }),
+          db.order.count({ where: { status: "completed", completedAt: null } }),
+        ]);
+      const value = (key) => orders._sum[key] || 0n,
+        collected =
+          cash.find((r) => r.kind === "cod_collection")?._sum.amount || 0n,
+        refunded = cash.find((r) => r.kind === "refund")?._sum.amount || 0n;
+      sendData(res, {
+        from,
+        to,
+        currency: "VND",
+        basis:
+          "completedAt for completed order value; occurredAt for recorded cash; [from,to)",
+        completed: {
+          count: orders._count.id,
+          subtotal: value("subtotal"),
+          discountTotal: value("discountTotal"),
+          merchandiseAfterDiscount: value("subtotal") - value("discountTotal"),
+          shippingFee: value("shippingFee"),
+          assemblyFee: value("assemblyFee"),
+          taxTotal: value("taxTotal"),
+          orderValue: value("grandTotal"),
+        },
+        cancelled: {
+          count: cancelled._count.id,
+          orderValue: cancelled._sum.grandTotal || 0n,
+        },
+        cash: { collected, refunded, netCash: collected - refunded },
+        inventory: {
+          movementCount: movements._count.id,
+          onHandNetChange: movements._sum.quantityDelta || 0,
+          reservedNetChange: movements._sum.reservedDelta || 0,
+        },
+        legacyCompletedWithoutDate: legacy,
+      });
+    },
+  );
+}

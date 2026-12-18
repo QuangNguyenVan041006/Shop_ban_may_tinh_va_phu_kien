@@ -206,12 +206,14 @@ export function catalogService(db) {
               warrantyMonths: s.warrantyMonths,
               image: s.images.map(image).find(Boolean) || null,
               ...skuAvailability(s),
-              specifications: s.specifications.map((v) => ({
-                code: v.definition.code,
-                label: v.definition.label,
-                value: v.value,
-                unit: v.definition.unit,
-              })),
+              specifications: s.specifications
+                .filter((v) => v.definition.active)
+                .map((v) => ({
+                  code: v.definition.code,
+                  label: v.definition.label,
+                  value: v.value,
+                  unit: v.definition.unit,
+                })),
             })),
           };
         },

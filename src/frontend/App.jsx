@@ -1,9 +1,8 @@
 import { PasswordPage } from "./pages/PasswordPage.jsx";
-import { AdminPage } from "./pages/AdminPage.jsx";
 import { AccountPage } from "./pages/AccountPage.jsx";
 import { OrdersPage } from "./pages/OrdersPage.jsx";
 import { TrackOrderPage } from "./pages/TrackOrderPage.jsx";
-import React, { useCallback } from "react";
+import React, { useCallback, lazy, Suspense } from "react";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { useMockData } from "./config/runtime.js";
 import { Routes, Route } from "react-router-dom";
@@ -19,6 +18,12 @@ import { InfoPage } from "./pages/InfoPage.jsx";
 import { AccountModal } from "./components/common/AccountModal.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { useStore } from "./context/StoreContext.jsx";
+
+const AdminPage = lazy(() =>
+  import("./pages/AdminPage.jsx").then((module) => ({
+    default: module.AdminPage,
+  })),
+);
 
 function App() {
   const { notice, modal, setModal } = useStore();
@@ -58,7 +63,16 @@ function App() {
             path="/reset-password"
             element={<PasswordPage key="reset" reset />}
           />
-          <Route path="/admin/*" element={<AdminPage />} />
+          <Route
+            path="/admin/*"
+            element={
+              <Suspense
+                fallback={<div role="status">Đang tải trang quản trị…</div>}
+              >
+                <AdminPage />
+              </Suspense>
+            }
+          />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrdersPage />} />

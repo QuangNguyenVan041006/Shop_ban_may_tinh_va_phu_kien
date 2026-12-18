@@ -4,6 +4,10 @@ export default defineConfig(({ mode }) => {
   return {
     server: {
       proxy: {
+        "/media": {
+          target: env.BACKEND_PROXY_TARGET || "http://127.0.0.1:3001",
+          changeOrigin: false,
+        },
         "/api": {
           target: env.BACKEND_PROXY_TARGET || "http://127.0.0.1:3001",
           changeOrigin: false,
@@ -12,6 +16,10 @@ export default defineConfig(({ mode }) => {
     },
     preview: {
       proxy: {
+        "/media": {
+          target: env.BACKEND_PROXY_TARGET || "http://127.0.0.1:3001",
+          changeOrigin: false,
+        },
         "/api": {
           target: env.BACKEND_PROXY_TARGET || "http://127.0.0.1:3001",
           changeOrigin: false,

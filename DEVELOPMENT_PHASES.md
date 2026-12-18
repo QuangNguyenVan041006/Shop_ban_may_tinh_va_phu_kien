@@ -218,24 +218,26 @@ Hoàn thành được luồng đặt COD từ UI đến database. Sửa giá tro
 
 ## 9. Phase 6 — Quản trị sản phẩm, kho và đơn hàng
 
+Đã triển khai phần ứng dụng và kiểm thử; xem [Phase 6](docs/phase-6/README.md). Chứng từ thu/hoàn là ghi nhận thủ công sau đối chiếu, chưa gọi ngân hàng/đơn vị vận chuyển.
+
 ### Backend
 
-- [ ] API admin CRUD danh mục, thương hiệu, sản phẩm, thông số và ảnh.
-- [ ] Ẩn/ngừng bán sản phẩm đã có trong đơn thay vì xóa làm hỏng lịch sử.
-- [ ] Quản lý nhập/điều chỉnh kho kèm lý do và người thực hiện.
-- [ ] API danh sách/chi tiết đơn, lọc và chuyển trạng thái theo quy tắc.
-- [ ] Ghi audit log cho đổi giá, điều chỉnh kho, khóa tài khoản và thay đổi đơn.
-- [ ] Kiểm tra quyền admin ở middleware và service nhạy cảm.
-- [ ] Upload ảnh kiểm tra dung lượng, định dạng/nội dung, tên lưu an toàn và quyền truy cập.
+- [x] API admin CRUD danh mục, thương hiệu, sản phẩm, thông số và ảnh.
+- [x] Ẩn/ngừng bán sản phẩm đã có trong đơn thay vì xóa làm hỏng lịch sử.
+- [x] Quản lý nhập/điều chỉnh kho kèm lý do và người thực hiện.
+- [x] API danh sách/chi tiết đơn, lọc và chuyển trạng thái theo quy tắc.
+- [x] Ghi audit log cho đổi giá, điều chỉnh kho, khóa tài khoản và thay đổi đơn.
+- [x] Kiểm tra quyền admin ở middleware và service nhạy cảm.
+- [x] Upload ảnh kiểm tra dung lượng, định dạng/nội dung, tên lưu an toàn và quyền truy cập.
 
 ### Frontend
 
-- [ ] Tạo layout `/admin` và điều hướng riêng.
-- [ ] Bảng sản phẩm với tìm kiếm, lọc, phân trang; form thêm/sửa, xem trước ảnh.
-- [ ] Quản lý danh mục, thương hiệu, thông số và tồn kho.
-- [ ] Bảng đơn, chi tiết đơn, lịch sử trạng thái và thao tác xử lý đơn.
-- [ ] Có xác nhận cho thao tác xóa/khóa và hiển thị lỗi quyền hoặc dữ liệu đã thay đổi.
-- [ ] Báo cáo doanh thu, giảm giá, phí giao hàng, hoàn tiền và biến động kho theo khoảng thời gian; định nghĩa rõ doanh thu ghi nhận và cách xử lý đơn hoàn/hủy.
+- [x] Tạo layout `/admin` và điều hướng riêng.
+- [x] Bảng sản phẩm với tìm kiếm, lọc, phân trang; form thêm/sửa, xem trước ảnh.
+- [x] Quản lý danh mục, thương hiệu, thông số và tồn kho.
+- [x] Bảng đơn, chi tiết đơn, lịch sử trạng thái và thao tác xử lý đơn.
+- [x] Có xác nhận cho thao tác xóa/khóa và hiển thị lỗi quyền hoặc dữ liệu đã thay đổi.
+- [x] Báo cáo doanh thu, giảm giá, phí giao hàng, hoàn tiền và biến động kho theo khoảng thời gian; định nghĩa rõ doanh thu ghi nhận và cách xử lý đơn hoàn/hủy.
 
 ### Tiêu chí hoàn thành
 

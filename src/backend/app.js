@@ -1,3 +1,4 @@
+import { serveMedia } from "./services/upload-service.js";
 import { rateLimit } from "./middlewares/rate-limit.js";
 import express from "express";
 import cors from "cors";
@@ -32,6 +33,7 @@ export function createApp({ db, config, logger, state = { stopping: false } }) {
     res.set("Cache-Control", "no-store");
     next();
   });
+  app.get("/media/:filename", serveMedia(db, config));
   const sessions = sessionService(db, config);
   app.use("/api/v1", createRoutes({ db, sessions, state }));
   app.use(notFound);

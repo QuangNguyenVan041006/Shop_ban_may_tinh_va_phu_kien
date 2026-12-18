@@ -1,5 +1,7 @@
 export const rolePermissions = {
   owner: [
+    "reports.read",
+    "payments.reconcile",
     "catalog.read",
     "catalog.write",
     "media.write",
@@ -12,6 +14,8 @@ export const rolePermissions = {
     "users.manage",
   ],
   admin: [
+    "reports.read",
+    "payments.reconcile",
     "catalog.read",
     "catalog.write",
     "media.write",

@@ -1,6 +1,6 @@
 ﻿# Website bán PC và phụ kiện — Hà Nội
 
-React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai Phase 0–5: catalog, tài khoản, phân quyền, giỏ, báo giá, đặt/hủy COD và giữ/hoàn tồn trên PostgreSQL. Chưa mở bán: checkout cần chính sách phí/hạn mức/thời hạn được chủ cửa hàng duyệt; email/SMS vẫn cần cấu hình kênh gửi thực tế.
+React/Vite/Tailwind ở frontend; Express + Prisma + PostgreSQL ở backend. Đã triển khai Phase 0–6: catalog, tài khoản, giỏ/COD và quản trị sản phẩm, ảnh, kho, xử lý đơn, chứng từ và báo cáo trên PostgreSQL. Chưa mở bán: checkout cần chính sách phí/hạn mức/thời hạn được chủ cửa hàng duyệt; email/SMS vẫn cần cấu hình kênh gửi thực tế.
 
 ## Chạy dự án
 
@@ -43,7 +43,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 - [Phase 3](docs/phase-3/README.md): catalog, stock/price, CMS đọc và tích hợp API thật.
 - [Phase 4](docs/phase-4/README.md): tài khoản, phiên, địa chỉ, phân quyền và tra cứu đơn có xác minh.
 - [Phase 5](docs/phase-5/README.md): giỏ/checkout/COD, giữ tồn, retry/idempotency, hủy và hết hạn.
-- [OpenAPI hiện tại](docs/phase-5/openapi.json): API tổng hợp qua Phase 5.
+- [Phase 6](docs/phase-6/README.md): quản trị catalog/ảnh/kho, xử lý đơn và chứng từ/báo cáo theo quyền.
+- [OpenAPI hiện tại](docs/phase-6/openapi.json): API tổng hợp qua Phase 6.
 
 ## Kiểm thử
 
@@ -54,7 +55,7 @@ npm run test:frontend
 npm run test:catalog:e2e
 ```
 
-Kết quả Phase 5: 16 unit + 53 integration PostgreSQL + 20 regression frontend + 22 E2E desktop/mobile với API thật = **111 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
+Kết quả Phase 6: 18 unit + 65 integration PostgreSQL + 20 regression frontend + 26 E2E desktop/mobile với API thật = **129 test qua**. Test database local có tên kết thúc `_test`, tách khỏi database dev; không reset/drop database dev.
 
 Windows dùng Edge trong Playwright. Môi trường khác cần `npx playwright install chromium`. E2E thật dùng cổng 3103/5177; regression UI dùng 5175/4175 để không ảnh hưởng cổng phát triển 3001/5173.
 

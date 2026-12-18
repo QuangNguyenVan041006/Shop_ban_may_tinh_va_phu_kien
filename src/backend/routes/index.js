@@ -1,3 +1,7 @@
+import { adminCatalogRoutes } from "./admin-catalog.js";
+import { adminOperationsRoutes } from "./admin-operations.js";
+import { adminReportRoutes } from "./admin-reports.js";
+import { adminMediaRoutes } from "./admin-media.js";
 import { commerceRoutes } from "./commerce.js";
 import { accountRoutes } from "./accounts.js";
 import { catalogController } from "../controllers/catalog-controller.js";
@@ -14,6 +18,10 @@ export function createRoutes({ db, sessions, state }) {
   );
   accountRoutes(router, db, sessions);
   commerceRoutes(router, db, sessions);
+  adminCatalogRoutes(router, db, sessions);
+  adminOperationsRoutes(router, db, sessions);
+  adminReportRoutes(router, db, sessions);
+  adminMediaRoutes(router, db, sessions);
   const catalog = catalogController(db);
   router.get("/categories", catalog.categories);
   router.get("/brands", catalog.brands);
