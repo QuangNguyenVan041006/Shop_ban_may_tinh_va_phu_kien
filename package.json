@@ -42,7 +42,8 @@
     "test:catalog:e2e": "node scripts/test-catalog-e2e.js",
     "notifications:preview": "node scripts/preview-notification.js",
     "orders:expire": "node scripts/expire-orders.js",
-    "checkout:configure": "node scripts/configure-checkout.js"
+    "checkout:configure": "node scripts/configure-checkout.js",
+    "checkout:local-demo": "node scripts/configure-local-checkout.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

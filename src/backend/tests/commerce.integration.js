@@ -270,9 +270,14 @@ test("quote refuses missing configuration, unconfigured zones, guest contact and
   await add(a, sku);
   await db.checkoutPolicy.deleteMany();
   assert.equal((await quote(a)).status, 503);
+  const unavailable = (await a.get("/api/v1/payment-methods")).body.data;
+  assert.equal(unavailable.cod, false);
+  assert.equal(unavailable.bank_qr, false);
+  assert.equal(unavailable.checkoutConfigured, false);
   await db.checkoutPolicy.create({
     data: { code: "current", configuration: policy, testOnly: true },
   });
+  assert.equal((await a.get("/api/v1/payment-methods")).body.data.cod, true);
   assert.equal(
     (await quote(a, { address: { ...address, provinceName: "Unknown" } }))
       .status,
@@ -631,11 +636,22 @@ test("policy changes invalidate existing quote even when item prices stay unchan
   assert.equal(result.body.error.details.quote.totals.grandTotal, 140000);
   assert.equal((await balance(sku)).reserved, 0);
 });
-test("test policy cannot run in development, and creator grant does not count as email verification for account claim", async () => {
+test("test policy requires a verified local database in development, and creator grant does not count as email verification for account claim", async () => {
   const { checkoutPolicy: readPolicy } =
     await import("../services/checkout-policy-service.js");
   await assert.rejects(
     () => db.$transaction((tx) => readPolicy(tx, { NODE_ENV: "development" })),
+    (e) => e.code === "CHECKOUT_NOT_CONFIGURED",
+  );
+  const local = await db.$transaction((tx) =>
+    readPolicy(tx, { ...config, NODE_ENV: "development" }),
+  );
+  assert.equal(local.version, policy.version);
+  await assert.rejects(
+    () =>
+      db.$transaction((tx) =>
+        readPolicy(tx, { ...config, NODE_ENV: "production" }),
+      ),
     (e) => e.code === "CHECKOUT_NOT_CONFIGURED",
   );
   const a = await client(),

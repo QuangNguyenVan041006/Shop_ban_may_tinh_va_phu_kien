@@ -22,6 +22,26 @@ export const normalizeRegion = (v) =>
     .replace(/đ/g, "d")
     .replace(/^(tinh|thanh pho|tp\.?)[ ]+/, "")
     .trim();
+export function allowsTestCheckoutPolicy(config) {
+  if (config.NODE_ENV === "test") return true;
+  if (config.NODE_ENV !== "development") return false;
+  try {
+    const url = new URL(config.DATABASE_URL);
+    return (
+      ["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) &&
+      /^\/[^/]+_(dev|test)$/.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
+export function checkoutPolicyReady(record, config) {
+  return Boolean(
+    record &&
+    (!record.testOnly || allowsTestCheckoutPolicy(config)) &&
+    checkoutPolicySchema.safeParse(record.configuration).success,
+  );
+}
 export async function checkoutPolicy(tx, config) {
   await tx.$queryRawUnsafe(
     'SELECT code FROM "CheckoutPolicy" WHERE code=$1 FOR SHARE',
@@ -30,11 +50,11 @@ export async function checkoutPolicy(tx, config) {
   const record = await tx.checkoutPolicy.findUnique({
     where: { code: "current" },
   });
-  if (!record || (record.testOnly && config.NODE_ENV !== "test"))
+  if (!record || (record.testOnly && !allowsTestCheckoutPolicy(config)))
     throw new AppError(
       503,
       "CHECKOUT_NOT_CONFIGURED",
-      "Cửa hàng chưa cấu hình chính sách đặt COD. Vui lòng liên hệ cửa hàng.",
+      "Cửa hàng chưa cấu hình biểu phí và chính sách đặt hàng. Vui lòng liên hệ cửa hàng.",
     );
   const data = validate(checkoutPolicySchema, record.configuration);
   return {

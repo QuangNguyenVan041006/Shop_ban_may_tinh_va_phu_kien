@@ -39,7 +39,12 @@ export default defineConfig({
     },
     {
       name: "api-production",
-      testMatch: ["api.spec.js", "cart-card.spec.js", "account-password.spec.js"],
+      testMatch: [
+        "api.spec.js",
+        "cart-card.spec.js",
+        "account-password.spec.js",
+        "checkout-payment.spec.js",
+      ],
       use: {
         baseURL: "http://127.0.0.1:4175",
         viewport: { width: 1440, height: 1000 },

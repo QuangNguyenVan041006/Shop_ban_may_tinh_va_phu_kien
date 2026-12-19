@@ -55,6 +55,25 @@ for (const endpoint of ["/admin/products", "/admin/products/{id}"])
         "PRODUCT_SLUG_CONFLICT identifies the product already using this slug in error.fields[0] (path=slug, existingProductId, existingProductStatus). The rejected create/update changes no product; an existing product may keep its own slug. Other version/reference conflicts also return 409.",
     };
   }
+spec.paths["/payment-methods"].get.description =
+  "cod and bank_qr indicate currently usable checkout methods, including checkout policy readiness and shop pause. checkoutConfigured reports valid policy, qrConfigured reports merchant SePay readiness, localDemo marks a testOnly policy used on an allowed local development database. Credentials are never returned.";
+spec.paths["/payment-methods"].get.responses["200"].content[
+  "application/json"
+].schema.properties.data = {
+  type: "object",
+  properties: {
+    cod: { type: "boolean" },
+    bank_qr: { type: "boolean" },
+    checkoutConfigured: { type: "boolean" },
+    qrConfigured: { type: "boolean" },
+    localDemo: { type: "boolean" },
+    environment: {
+      type: ["string", "null"],
+      enum: ["sandbox", "production", null],
+    },
+    onlineHoldSeconds: { type: "integer" },
+  },
+};
 spec.paths["/auth/register"].post.requestBody.content[
   "application/json"
 ].schema.properties.confirmPassword = {

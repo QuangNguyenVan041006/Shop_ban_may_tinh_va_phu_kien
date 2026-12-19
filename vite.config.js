@@ -5,6 +5,13 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       strictPort: true,
+      watch: {
+        ignored: [
+          "**/.backend-data/**",
+          "**/test-results/**",
+          "**/playwright-report/**",
+        ],
+      },
       proxy: {
         "/media": {
           target: env.BACKEND_PROXY_TARGET || "http://127.0.0.1:3001",

@@ -14,11 +14,15 @@ export function CheckoutPage() {
   const navigate = useNavigate();
   const [methods, M] = useState({ cod: true, bank_qr: false }),
     [methodError, ME] = useState("");
+  const [payment, setPayment] = useState("cod");
   useEffect(() => {
     if (useMockData) return;
     const c = new AbortController();
     request("/payment-methods", { signal: c.signal })
-      .then((r) => M(r.data))
+      .then((r) => {
+        M(r.data);
+        if (r.data.cod === false && r.data.bank_qr) setPayment("bank_qr");
+      })
       .catch((e) => {
         if (!c.signal.aborted)
           ME(
@@ -52,6 +56,10 @@ export function CheckoutPage() {
     if (!f.address.trim()) next.address = "Nhập địa chỉ nhận hàng.";
     E(next);
     N("");
+    if (methods.checkoutConfigured === false) {
+      N("Cửa hàng chưa hoàn tất cấu hình đặt hàng. Vui lòng thử lại sau.");
+      return;
+    }
     if (Object.keys(next).length) {
       requestAnimationFrame(() =>
         document.querySelector('[aria-invalid="true"]')?.focus(),
@@ -248,15 +256,46 @@ export function CheckoutPage() {
             <fieldset>
               <legend>Phương thức thanh toán</legend>
               <label>
-                <input type="radio" name="payment" value="cod" defaultChecked />{" "}
+                <input
+                  type="radio"
+                  name="payment"
+                  value="cod"
+                  checked={payment === "cod"}
+                  disabled={methods.cod === false}
+                  onChange={() => setPayment("cod")}
+                />{" "}
                 Thanh toán khi nhận hàng (COD)
               </label>
-              {methods.bank_qr && (
-                <label>
-                  <input type="radio" name="payment" value="bank_qr" /> Chuyển
-                  khoản QR — tự động xác nhận qua SePay
-                  {methods.environment === "sandbox" ? " (Test mode)" : ""}
-                </label>
+              <label>
+                <input
+                  type="radio"
+                  name="payment"
+                  value="bank_qr"
+                  checked={payment === "bank_qr"}
+                  disabled={!methods.bank_qr}
+                  onChange={() => setPayment("bank_qr")}
+                />{" "}
+                Thanh toán trước bằng chuyển khoản QR
+                {methods.bank_qr && methods.environment === "sandbox"
+                  ? " (Thử nghiệm)"
+                  : ""}
+              </label>
+              <p>
+                {methods.bank_qr
+                  ? "Sau khi tạo đơn, bạn nhận mã QR để chuyển khoản trước khi giao hàng. Thanh toán được xác nhận tự động khi ngân hàng ghi nhận đúng số tiền và nội dung."
+                  : "Thanh toán trước bằng QR đang được cửa hàng thiết lập, hiện chưa nhận chuyển khoản qua website."}
+              </p>
+              {methods.checkoutConfigured === false && (
+                <Alert>
+                  Cửa hàng chưa hoàn tất cấu hình đặt hàng. Vui lòng thử lại
+                  sau.
+                </Alert>
+              )}
+              {methods.localDemo && (
+                <Alert kind="info">
+                  Đang sử dụng biểu phí mẫu local để thử đặt hàng, không phải
+                  chính sách kinh doanh thật.
+                </Alert>
               )}
               <Alert kind="info">{methodError}</Alert>
             </fieldset>
@@ -309,7 +348,11 @@ export function CheckoutPage() {
                   : "Xác nhận đặt hàng COD"}
               </Button>
             ) : (
-              <Button type="submit" busy={busy}>
+              <Button
+                type="submit"
+                busy={busy}
+                disabled={methods.checkoutConfigured === false}
+              >
                 Kiểm tra thông tin đặt hàng
               </Button>
             )}

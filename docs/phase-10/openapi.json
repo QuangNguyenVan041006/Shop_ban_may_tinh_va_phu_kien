@@ -15282,7 +15282,7 @@
       "get": {
         "operationId": "phase8getpaymentmethods",
         "summary": "Available checkout methods",
-        "description": "cod and bank_qr booleans, SePay environment, online hold seconds. No credentials returned.",
+        "description": "cod and bank_qr indicate currently usable checkout methods, including checkout policy readiness and shop pause. checkoutConfigured reports valid policy, qrConfigured reports merchant SePay readiness, localDemo marks a testOnly policy used on an allowed local development database. Credentials are never returned.",
         "security": [],
         "parameters": [],
         "responses": {
@@ -15293,7 +15293,40 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "data": {},
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cod": {
+                          "type": "boolean"
+                        },
+                        "bank_qr": {
+                          "type": "boolean"
+                        },
+                        "checkoutConfigured": {
+                          "type": "boolean"
+                        },
+                        "qrConfigured": {
+                          "type": "boolean"
+                        },
+                        "localDemo": {
+                          "type": "boolean"
+                        },
+                        "environment": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "sandbox",
+                            "production",
+                            null
+                          ]
+                        },
+                        "onlineHoldSeconds": {
+                          "type": "integer"
+                        }
+                      }
+                    },
                     "meta": {
                       "type": "object"
                     }

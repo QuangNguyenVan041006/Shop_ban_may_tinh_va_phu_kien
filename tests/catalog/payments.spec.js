@@ -206,7 +206,9 @@ test("owner enters encrypted SePay settings and promotion; customer scans per-or
   await page
     .getByRole("button", { name: "Lưu mã giảm giá", exact: true })
     .click();
-  await expect(page.getByRole("cell", { name: new RegExp(coupon) })).toBeVisible();
+  await expect(
+    page.getByRole("cell", { name: new RegExp(coupon) }),
+  ).toBeVisible();
   const context = await browser.newContext({ viewport: page.viewportSize() }),
     customer = await context.newPage();
   try {
@@ -236,7 +238,9 @@ test("owner enters encrypted SePay settings and promotion; customer scans per-or
       ["Mã giảm giá", coupon],
     ])
       await customer.getByLabel(label, { exact: true }).fill(value);
-    await customer.getByRole("radio", { name: /Chuyển khoản QR/ }).check();
+    await customer
+      .getByRole("radio", { name: /Thanh toán trước bằng chuyển khoản QR/ })
+      .check();
     await customer
       .getByRole("button", { name: "Kiểm tra thông tin đặt hàng", exact: true })
       .click();

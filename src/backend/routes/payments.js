@@ -38,6 +38,7 @@ import {
 } from "../services/payment-refund-service.js";
 import { refundInput, refundActionInput } from "../validators/payments.js";
 import { bankTransferAction } from "../services/bank-transfer-service.js";
+import { checkoutPolicyReady } from "../services/checkout-policy-service.js";
 export function paymentRoutes(router, db, sessions) {
   const config = sessions.config,
     auth = requireUser(sessions),
@@ -53,9 +54,19 @@ export function paymentRoutes(router, db, sessions) {
   };
   router.get("/payment-methods", async (req, res) => {
     const runtime = await paymentRuntime(db, config);
+    const policy = await db.checkoutPolicy.findUnique({
+      where: { code: "current" },
+    });
+    const configured = checkoutPolicyReady(policy, config);
+    const enabled = configured && config.SHOP_CHECKOUT_ENABLED !== false;
     sendData(res, {
-      cod: true,
-      bank_qr: paymentConfigured(runtime),
+      cod: enabled,
+      bank_qr: enabled && paymentConfigured(runtime),
+      checkoutConfigured: configured,
+      qrConfigured: paymentConfigured(runtime),
+      localDemo: Boolean(
+        policy?.testOnly && config.NODE_ENV === "development" && configured,
+      ),
       environment: runtime.SEPAY_ENV || null,
       onlineHoldSeconds: runtime.ONLINE_HOLD_SECONDS,
     });

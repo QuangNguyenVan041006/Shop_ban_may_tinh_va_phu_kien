@@ -4,7 +4,43 @@ import { checkoutPolicySchema } from "../validators/commerce.js";
 import {
   shippingFee,
   checkedMoney,
+  allowsTestCheckoutPolicy,
+  checkoutPolicyReady,
 } from "../services/checkout-policy-service.js";
+test("sample checkout policy is limited to tests or explicitly local development databases", () => {
+  assert.equal(allowsTestCheckoutPolicy({ NODE_ENV: "test" }), true);
+  assert.equal(
+    allowsTestCheckoutPolicy({
+      NODE_ENV: "development",
+      DATABASE_URL: "postgresql://user:password@localhost:15432/pcshop_dev",
+    }),
+    true,
+  );
+  for (const config of [
+    { NODE_ENV: "development" },
+    {
+      NODE_ENV: "production",
+      DATABASE_URL: "postgresql://user:password@localhost/pcshop_dev",
+    },
+    {
+      NODE_ENV: "development",
+      DATABASE_URL: "postgresql://user:password@remote.example/pcshop_dev",
+    },
+    {
+      NODE_ENV: "development",
+      DATABASE_URL: "postgresql://user:password@localhost/pcshop_prod",
+    },
+  ])
+    assert.equal(allowsTestCheckoutPolicy(config), false);
+  assert.equal(checkoutPolicyReady(null, { NODE_ENV: "test" }), false);
+  assert.equal(
+    checkoutPolicyReady(
+      { testOnly: false, configuration: {} },
+      { NODE_ENV: "test" },
+    ),
+    false,
+  );
+});
 test("checkout policy requires explicit rates, money integers, hold time and COD maximum", () => {
   const p = {
     version: "test",
