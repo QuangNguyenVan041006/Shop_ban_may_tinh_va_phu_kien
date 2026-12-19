@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { request, adminMutation } from "../../services/admin.js";
 import { useAsyncResource } from "../../hooks/useAsyncResource.js";
 import { Button, ButtonLink } from "../../components/common/Button.jsx";
@@ -14,9 +14,27 @@ import {
 import { caseLabels, caseKinds } from "../../components/orders/AfterSales.jsx";
 import { money } from "../../utils/money.js";
 export function AdminAfterSalesPage() {
+  const [params, setParams] = useSearchParams();
+  const rawPage = Number(params.get("page"));
+  const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1,
+    status = Object.hasOwn(caseLabels, params.get("status"))
+      ? params.get("status")
+      : "";
+  function filter(name, value) {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (value) next.set(name, String(value));
+        else next.delete(name);
+        if (name !== "page") next.delete("page");
+        return next;
+      },
+      { replace: true },
+    );
+  }
+  const P = (value) => filter("page", value),
+    T = (value) => filter("status", value);
   const { id } = useParams(),
-    [page, P] = useState(1),
-    [status, T] = useState(""),
     user = useAdmin(),
     [error, E] = useState(""),
     [success, S] = useState(""),
@@ -158,7 +176,6 @@ export function AdminAfterSalesPage() {
             value={status}
             onChange={(e) => {
               T(e.target.value);
-              P(1);
             }}
           >
             <option value="">Tất cả</option>

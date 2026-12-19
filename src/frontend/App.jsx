@@ -20,6 +20,11 @@ const AdminPage = lazy(() =>
     default: module.AdminPage,
   })),
 );
+const StaffLoginPage = lazy(() =>
+  import("./pages/StaffLoginPage.jsx").then((module) => ({
+    default: module.StaffLoginPage,
+  })),
+);
 const PasswordPage = lazy(() =>
   import("./pages/PasswordPage.jsx").then((m) => ({ default: m.PasswordPage })),
 );
@@ -55,7 +60,9 @@ const BuildPCPage = lazy(() =>
 function App() {
   const location = useLocation();
   const adminRoute =
-    location.pathname === "/admin" || location.pathname.startsWith("/admin/");
+    location.pathname === "/admin" ||
+    location.pathname.startsWith("/admin/") ||
+    location.pathname === "/staff/login";
   const { notice, modal, setModal } = useStore();
   const closeModal = useCallback(() => setModal(""), [setModal]);
 
@@ -111,6 +118,7 @@ function App() {
                 }
               />
               <Route path="/account" element={<AccountPage />} />
+              <Route path="/staff/login" element={<StaffLoginPage />} />
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/orders/:id" element={<OrdersPage />} />
               <Route path="/orders/:id/payment" element={<PaymentPage />} />

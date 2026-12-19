@@ -1,5 +1,5 @@
 ﻿import React, { useState, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import {
   AdminLayout,
   AdminOverview,
@@ -33,25 +33,43 @@ import {
   AdminReviewPage,
 } from "./admin/AdminContentPage.jsx";
 import { AdminEmailSettingsPage } from "./admin/AdminEmailSettingsPage.jsx";
+import { StaffProfilePage } from "./admin/StaffProfilePage.jsx";
 const access = async (signal) =>
   (await request("/admin/access", { signal })).data;
 export function AdminPage() {
   const r = useAsyncResource(access, "admin-access"),
-    [expired, E] = useState(false);
+    [expired, E] = useState(false),
+    [profile, setProfile] = useState(null);
   useEffect(() => {
     const stop = () => E(true),
       refresh = () => {
         E(false);
+        setProfile(null);
         r.retry();
       };
+    const updateProfile = (event) => {
+      if (event.detail?.id) setProfile(event.detail);
+    };
     window.addEventListener("pcshop:auth-expired", stop);
     window.addEventListener("pcshop:auth-changed", refresh);
+    window.addEventListener("pcshop:profile-changed", updateProfile);
     return () => {
       window.removeEventListener("pcshop:auth-expired", stop);
       window.removeEventListener("pcshop:auth-changed", refresh);
+      window.removeEventListener("pcshop:profile-changed", updateProfile);
     };
   }, [r.retry]);
   if (r.loading && !expired) return <PageState kind="loading" />;
+  if (expired || r.error?.status === 401)
+    return (
+      <Navigate
+        to="/staff/login"
+        replace
+        state={{
+          message: "Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.",
+        }}
+      />
+    );
   if (r.error || expired)
     return (
       <>
@@ -75,12 +93,21 @@ export function AdminPage() {
         </PageState>
       </>
     );
-  const user = r.data;
+  const user =
+    profile?.id === r.data?.id
+      ? {
+          ...r.data,
+          name: profile.name,
+          phone: profile.phone,
+          email: profile.email,
+        }
+      : r.data;
   return (
     <AdminContext.Provider value={user}>
       <AdminLayout user={user}>
         <div className="admin-content">
           <Routes>
+            <Route path="profile" element={<StaffProfilePage />} />
             {["content", "banners", "deals"].map((kind) => (
               <Route
                 key={kind}

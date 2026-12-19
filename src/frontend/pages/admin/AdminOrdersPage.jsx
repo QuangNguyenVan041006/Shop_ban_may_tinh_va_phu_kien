@@ -1,5 +1,5 @@
 ﻿import React, { useState, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { request, adminMutation } from "../../services/admin.js";
 import { useAsyncResource } from "../../hooks/useAsyncResource.js";
 import { Button, ButtonLink } from "../../components/common/Button.jsx";
@@ -22,21 +22,38 @@ const cashStatus = {
   refunded: "Đã hoàn đủ",
 };
 export function AdminOrdersPage() {
-  const [q, Q] = useState(""),
-    [status, S] = useState(""),
-    [page, P] = useState(1),
-    r = useAsyncResource(
-      (signal) =>
-        request(
-          "/admin/orders?page=" +
-            page +
-            "&pageSize=20&q=" +
-            encodeURIComponent(q) +
-            (status ? "&status=" + status : ""),
-          { signal },
-        ),
-      q + ":" + status + ":" + page,
+  const user = useAdmin();
+  const [params, setParams] = useSearchParams();
+  const q = params.get("q") || "",
+    status = Object.hasOwn(orderStatus, params.get("status"))
+      ? params.get("status")
+      : "";
+  const rawPage = Number(params.get("page")),
+    page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+  function filter(name, value) {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (value) next.set(name, String(value));
+        else next.delete(name);
+        if (name !== "page") next.delete("page");
+        return next;
+      },
+      { replace: true },
     );
+  }
+  const r = useAsyncResource(
+    (signal) =>
+      request(
+        "/admin/orders?page=" +
+          page +
+          "&pageSize=20&q=" +
+          encodeURIComponent(q) +
+          (status ? "&status=" + status : ""),
+        { signal },
+      ),
+    q + ":" + status + ":" + page,
+  );
   return (
     <section className="panel admin-panel">
       <h2>Đơn hàng</h2>
@@ -45,8 +62,7 @@ export function AdminOrdersPage() {
           label="Tìm mã đơn"
           value={q}
           onChange={(e) => {
-            Q(e.target.value);
-            P(1);
+            filter("q", e.target.value);
           }}
         />
         <label>
@@ -55,8 +71,7 @@ export function AdminOrdersPage() {
             aria-label="Lọc trạng thái đơn"
             value={status}
             onChange={(e) => {
-              S(e.target.value);
-              P(1);
+              filter("status", e.target.value);
             }}
           >
             <option value="">Tất cả</option>
@@ -94,7 +109,9 @@ export function AdminOrdersPage() {
                   <td>{money(o.grandTotal)}</td>
                   <td>
                     <ButtonLink variant="outline" to={"/admin/orders/" + o.id}>
-                      Xử lý đơn
+                      {can(user, "orders.transition")
+                        ? "Xử lý đơn"
+                        : "Xem chi tiết"}
                     </ButtonLink>
                   </td>
                 </tr>
@@ -102,7 +119,11 @@ export function AdminOrdersPage() {
             </tbody>
           </table>
         </div>
-        <Pager meta={r.data?.meta} page={page} onChange={P} />
+        <Pager
+          meta={r.data?.meta}
+          page={page}
+          onChange={(value) => filter("page", value)}
+        />
       </AdminState>
     </section>
   );

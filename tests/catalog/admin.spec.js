@@ -280,8 +280,8 @@ async function login(page, email) {
   await d.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await d.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await expect(d).not.toBeVisible();
-  await expect(page).toHaveURL(/#\/account$/);
-  await expect(page.getByLabel("Email", { exact: true })).toHaveValue(email);
+  await expect(page).toHaveURL(/#\/admin$/);
+  await expect(page.locator(".admin-workarea")).toBeVisible();
 }
 async function choose(scope, label, search, option) {
   await scope

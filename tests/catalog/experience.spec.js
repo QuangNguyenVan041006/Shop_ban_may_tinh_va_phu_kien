@@ -76,6 +76,7 @@ async function login(page, user) {
   await d.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await d.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await expect(d).not.toBeVisible();
+  await expect(page).toHaveURL(/#\/(?:admin|account)$/);
 }
 test("real Build PC validates missing data, saves private/shared builds and atomically adds current SKU to cart", async ({
   page,

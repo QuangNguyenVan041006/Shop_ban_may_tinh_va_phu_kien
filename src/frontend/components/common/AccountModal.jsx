@@ -3,7 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import { Modal } from "./Modal.jsx";
 import { FormField } from "./FormField.jsx";
-import { request, resetCsrf } from "../../services/http.js";
+import { request } from "../../services/http.js";
+import { loginAccount } from "../../services/account.js";
+import { loginDestination } from "../../config/workspaces.js";
 import { useMockData } from "../../config/runtime.js";
 export function AccountModal({ type, close }) {
   const register = type === "Đăng ký";
@@ -29,36 +31,30 @@ export function AccountModal({ type, close }) {
     }
     B(true);
     try {
-      const response = await request(
-        register ? "/auth/register" : "/auth/login",
-        {
-          method: "POST",
-          body: {
-            ...(register
-              ? {
-                  name: form.get("name"),
-                  confirmPassword: form.get("confirmPassword"),
-                }
-              : {}),
-            email: form.get("email"),
-            password: form.get("password"),
-          },
-        },
-      );
+      const response = register
+        ? await request("/auth/register", {
+            method: "POST",
+            body: {
+              name: form.get("name"),
+              confirmPassword: form.get("confirmPassword"),
+              email: form.get("email"),
+              password: form.get("password"),
+            },
+          })
+        : {
+            data: await loginAccount({
+              email: form.get("email"),
+              password: form.get("password"),
+            }),
+          };
       S(
         register
           ? "Tạo tài khoản thành công. Bạn có thể đăng nhập."
           : "Đăng nhập thành công.",
       );
       if (!register) {
-        resetCsrf();
-        window.dispatchEvent(
-          new CustomEvent("pcshop:auth-changed", {
-            detail: response.data.cartMerge,
-          }),
-        );
         close();
-        navigate("/account");
+        navigate(loginDestination(response.data));
       }
     } catch (err) {
       E(

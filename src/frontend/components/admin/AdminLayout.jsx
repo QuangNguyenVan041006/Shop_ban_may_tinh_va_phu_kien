@@ -29,11 +29,16 @@ import {
   Mail,
   Users,
   LogOut,
-  ArrowUpRight,
 } from "lucide-react";
 import { storeConfig } from "../../config/runtime.js";
 import { logout } from "../../services/account.js";
 import { can } from "./AdminCommon.jsx";
+import {
+  workspaceProfile,
+  workspaceMenuRoutes,
+  workspaceRoleLabels,
+} from "../../config/workspaces.js";
+import { StaffOverview } from "./StaffOverview.jsx";
 
 export const adminMenuGroups = [
   {
@@ -103,6 +108,16 @@ export function AdminLayout({ user, children }) {
   const drawer = useRef(null),
     toggle = useRef(null),
     navigate = useNavigate();
+  const profile = workspaceProfile(user),
+    allowedRoutes = workspaceMenuRoutes(user);
+  const RoleIcon =
+    {
+      owner: Store,
+      admin: Store,
+      sales: ShoppingCart,
+      warehouse: Warehouse,
+      support: Headphones,
+    }[profile.key] || UserRound;
   useEffect(() => {
     if (!open) return;
     const before = document.body.style.overflow;
@@ -130,7 +145,10 @@ export function AdminLayout({ user, children }) {
     setError("");
     try {
       await logout();
-      navigate("/account");
+      navigate("/staff/login", {
+        replace: true,
+        state: { message: "Bạn đã đăng xuất. Đăng nhập để tiếp tục làm việc." },
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -140,7 +158,10 @@ export function AdminLayout({ user, children }) {
   const groups = adminMenuGroups
     .map((group) => ({
       ...group,
-      items: group.items.filter(([, , permission]) => can(user, permission)),
+      items: group.items.filter(
+        ([, to, permission]) =>
+          can(user, permission) && (!allowedRoutes || allowedRoutes.has(to)),
+      ),
     }))
     .filter((group) => group.items.length);
   return (
@@ -169,8 +190,8 @@ export function AdminLayout({ user, children }) {
         </Link>
         <div className="admin-top-actions">
           <Link className="admin-top-link current" to="/admin">
-            <Store size={21} />
-            <span>Quản trị cửa hàng</span>
+            <RoleIcon size={21} />
+            <span>{profile.title}</span>
           </Link>
           <Link className="admin-top-link" to="/">
             <Info size={21} />
@@ -186,8 +207,8 @@ export function AdminLayout({ user, children }) {
             </summary>
             <div className="admin-user-dropdown">
               <strong>{user.name}</strong>
-              <small>{user.roles.join(", ")}</small>
-              <Link to="/account">
+              <small>{workspaceRoleLabels(user)}</small>
+              <Link to="/admin/profile">
                 <UserRound size={17} />
                 Tài khoản của tôi
               </Link>
@@ -245,7 +266,18 @@ export function AdminLayout({ user, children }) {
           </NavLink>
           {groups.map((group) => (
             <div className="admin-nav-group" key={group.title}>
-              <p>{group.title}</p>
+              <p>
+                {group.title === "Quản lý bán hàng"
+                  ? {
+                      sales: "Bán hàng & đơn hàng",
+                      warehouse: "Kho & giao nhận",
+                      support: "Tra cứu đơn hàng",
+                    }[profile.key] || group.title
+                  : group.title === "Chăm sóc khách hàng" &&
+                      profile.key === "warehouse"
+                    ? "Hàng hoàn & kiểm tra"
+                    : group.title}
+              </p>
               {group.items.map(([label, to, , Icon]) => (
                 <NavLink key={to} to={to} onClick={() => setOpen(false)}>
                   <Icon size={20} strokeWidth={1.8} />
@@ -254,14 +286,21 @@ export function AdminLayout({ user, children }) {
               ))}
             </div>
           ))}
+          <div className="admin-nav-group">
+            <p>Tài khoản làm việc</p>
+            <NavLink to="/admin/profile" onClick={() => setOpen(false)}>
+              <UserRound size={20} />
+              <span>Hồ sơ của tôi</span>
+            </NavLink>
+          </div>
         </nav>
         <div className="admin-sidebar-foot">
           <span className="admin-online-dot" />
-          Không gian quản trị cửa hàng
+          {profile.title}
         </div>
       </aside>
       <div className="admin-workarea">
-        <h1 className="admin-sr-only">Quản trị cửa hàng</h1>
+        <h1 className="admin-sr-only">{profile.title}</h1>
         {error && (
           <p role="alert" className="alert alert-error">
             {error}
@@ -274,27 +313,12 @@ export function AdminLayout({ user, children }) {
 }
 
 export function AdminOverview({ user }) {
+  const allowed = workspaceMenuRoutes(user);
   const shortcuts = adminMenuGroups
     .flatMap((g) => g.items)
-    .filter(([, , permission]) => can(user, permission));
-  return (
-    <section className="panel admin-panel admin-overview">
-      <span className="admin-eyebrow">KHÔNG GIAN LÀM VIỆC</span>
-      <h2>Chào {user.name} 👋</h2>
-      <p>
-        Quản lý cửa hàng, theo dõi đơn hàng và cập nhật sản phẩm từ một nơi.
-      </p>
-      <div className="admin-overview-grid">
-        {shortcuts.map(([label, to, , Icon]) => (
-          <Link key={to} to={to}>
-            <span className="admin-shortcut-icon">
-              <Icon size={25} />
-            </span>
-            <strong>Quản lý {label.toLowerCase()}</strong>
-            <ArrowUpRight size={19} />
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
+    .filter(
+      ([, to, permission]) =>
+        can(user, permission) && (!allowed || allowed.has(to)),
+    );
+  return <StaffOverview user={user} items={shortcuts} />;
 }

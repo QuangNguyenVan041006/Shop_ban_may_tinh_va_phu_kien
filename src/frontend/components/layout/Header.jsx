@@ -1,4 +1,5 @@
 import { currentUser } from "../../services/account.js";
+import { isStaff, workspaceProfile } from "../../config/workspaces.js";
 import { useAsyncResource } from "../../hooks/useAsyncResource.js";
 import { getCategories } from "../../services/catalog.js";
 import { storeConfig } from "../../config/runtime.js";
@@ -87,7 +88,12 @@ function Header() {
             {!identity.data && (
               <button onClick={() => setModal("Đăng ký")}>Đăng ký</button>
             )}
-            <Link to="/account">{identity.data?.name || "Tài khoản"}</Link>
+            {isStaff(identity.data) && (
+              <Link to="/admin">{workspaceProfile(identity.data).title}</Link>
+            )}
+            <Link to={isStaff(identity.data) ? "/admin/profile" : "/account"}>
+              {identity.data?.name || "Tài khoản"}
+            </Link>
             {identity.data?.permissions?.length > 0 && (
               <Link to="/admin">Quản trị</Link>
             )}

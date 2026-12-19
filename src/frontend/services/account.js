@@ -15,6 +15,14 @@ export async function currentUser(signal) {
 export async function saveProfile(body) {
   return (await request("/auth/me", { method: "PATCH", body })).data;
 }
+export async function loginAccount(body) {
+  const result = (await request("/auth/login", { method: "POST", body })).data;
+  resetCsrf();
+  window.dispatchEvent(
+    new CustomEvent("pcshop:auth-changed", { detail: result.cartMerge }),
+  );
+  return result;
+}
 export async function listOrders(signal, page = 1) {
   if (useMockData)
     throw new ApiError("Đăng nhập để xem lịch sử đơn hàng.", { status: 401 });

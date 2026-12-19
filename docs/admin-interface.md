@@ -2,6 +2,8 @@
 
 Trang `/admin` sử dụng bố cục riêng: thanh đầu trang xanh đậm, menu bên trái chia nhóm nghiệp vụ, mục đang chọn màu cam và vùng làm việc sáng. Trang cửa hàng giữ bố cục riêng. Menu hiển thị theo quyền tài khoản; quyền API và `AdminGate` vẫn kiểm tra ở từng màn hình. Trên điện thoại, nút menu mở thanh điều hướng; Escape hoặc chọn một mục sẽ đóng menu. Menu tài khoản có liên kết hồ sơ, về cửa hàng và đăng xuất.
 
+Owner, admin, bán hàng, kho và chăm sóc khách hàng dùng bố cục này với trang tổng quan, thống kê công việc và nhóm công cụ phù hợp từng bộ phận. Đăng nhập nhân viên tự mở bàn làm việc, không đưa về trang tài khoản khách hàng. Xem [chi tiết vai trò](role-workspaces.md).
+
 Các phần dùng chung nằm ở `src/frontend/components/admin/AdminLayout.jsx` và `src/frontend/styles/admin-workspace.css`. Trang Giao dịch ngân hàng dùng `BankTransferDashboard.jsx`; form xác minh và xử lý giao dịch cũ vẫn nằm trong `AdminBankTransfersPage.jsx`.
 
 ## Giao dịch ngân hàng

@@ -45,6 +45,7 @@ export default defineConfig({
         "account-password.spec.js",
         "checkout-payment.spec.js",
         "admin-workspace.spec.js",
+        "role-workspaces.spec.js",
       ],
       use: {
         baseURL: "http://127.0.0.1:4175",
@@ -53,7 +54,7 @@ export default defineConfig({
     },
     {
       name: "admin-mobile",
-      testMatch: "admin-workspace.spec.js",
+      testMatch: ["admin-workspace.spec.js", "role-workspaces.spec.js"],
       use: {
         baseURL: "http://127.0.0.1:4175",
         viewport: { width: 390, height: 844 },

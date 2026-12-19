@@ -3,63 +3,15 @@ import { SessionList } from "../components/account/SessionList.jsx";
 import { ChangePasswordForm } from "../components/account/ChangePasswordForm.jsx";
 import React, { useState, useEffect } from "react";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
-import { currentUser, saveProfile, logout } from "../services/account.js";
+import { currentUser, logout } from "../services/account.js";
 import { useStore } from "../context/StoreContext.jsx";
 import { PageState } from "../components/common/PageState.jsx";
-import { FormField } from "../components/common/FormField.jsx";
+import { ProfileForm } from "../components/account/ProfileForm.jsx";
 import { Button, ButtonLink } from "../components/common/Button.jsx";
 import { Alert } from "../components/common/Alert.jsx";
 import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
-function ProfileForm({ user, onSaved }) {
-  const [busy, B] = useState(false),
-    [error, E] = useState(""),
-    [success, S] = useState("");
-  async function submit(e) {
-    e.preventDefault();
-    B(true);
-    E("");
-    S("");
-    const f = new FormData(e.currentTarget);
-    try {
-      await saveProfile({
-        name: f.get("name").trim(),
-        phone: f.get("phone").trim(),
-      });
-      S("Đã lưu thông tin tài khoản.");
-      onSaved();
-    } catch (err) {
-      E(err.message);
-    } finally {
-      B(false);
-    }
-  }
-  return (
-    <form onSubmit={submit}>
-      <FormField
-        label="Họ và tên"
-        name="name"
-        defaultValue={user.name}
-        autoComplete="name"
-        required
-        maxLength={100}
-      />
-      <FormField
-        label="Số điện thoại"
-        name="phone"
-        defaultValue={user.phone || ""}
-        autoComplete="tel"
-        type="tel"
-        maxLength={20}
-      />
-      <FormField label="Email" type="email" value={user.email} readOnly />
-      <Alert>{error}</Alert>
-      <Alert kind="success">{success}</Alert>
-      <Button type="submit" busy={busy}>
-        Lưu thông tin
-      </Button>
-    </form>
-  );
-}
+import { Navigate } from "react-router-dom";
+import { isStaff } from "../config/workspaces.js";
 export function AccountPage() {
   const result = useAsyncResource(currentUser, "account"),
     { setModal } = useStore();
@@ -86,6 +38,7 @@ export function AccountPage() {
       B(false);
     }
   }
+  if (isStaff(result.data)) return <Navigate to="/admin/profile" replace />;
   return (
     <>
       <Breadcrumb text="Tài khoản" />
@@ -136,14 +89,13 @@ export function AccountPage() {
           </aside>
           <section className="panel formpanel account-form">
             <h2 className="heading">Thông tin cá nhân</h2>
-            {result.data.permissions?.length > 0 && (
-              <ButtonLink to="/admin">Quản trị cửa hàng</ButtonLink>
-            )}
             <ProfileForm
               key={result.data.id}
               user={result.data}
-              onSaved={() =>
-                window.dispatchEvent(new Event("pcshop:profile-changed"))
+              onSaved={(user) =>
+                window.dispatchEvent(
+                  new CustomEvent("pcshop:profile-changed", { detail: user }),
+                )
               }
             />
           </section>

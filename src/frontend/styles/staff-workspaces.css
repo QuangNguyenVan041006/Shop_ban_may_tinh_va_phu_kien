@@ -1,0 +1,540 @@
+.staff-dashboard {
+  --workspace-accent: #00717a;
+  display: grid;
+  gap: 20px;
+}
+.staff-dashboard-owner {
+  --workspace-accent: #ce6727;
+}
+.staff-dashboard-warehouse {
+  --workspace-accent: #277295;
+}
+.staff-dashboard-support {
+  --workspace-accent: #7054a3;
+}
+.staff-workspace-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border: 1px solid #e1ebee;
+  border-radius: 13px;
+  padding: 28px;
+  background: linear-gradient(110deg, #fff, #f0f8f8);
+}
+.staff-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #e6f2f3;
+  color: var(--workspace-accent);
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.staff-workspace-hero h2 {
+  font-weight: 750;
+  margin: 15px 0 10px;
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.staff-workspace-hero p {
+  margin: 0;
+  color: #667789;
+  max-width: 670px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.staff-role-description {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #728b94;
+}
+.staff-workspace-hero > .primary {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  font-size: 13px;
+}
+.staff-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.staff-metric {
+  background: #fff;
+  border: 1px solid #e1e9ef;
+  border-radius: 11px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.staff-metric > span:first-child {
+  font-size: 13px;
+  color: #5f7183;
+}
+.staff-metric strong {
+  font-size: 29px;
+  line-height: 1;
+  color: var(--workspace-accent);
+}
+.staff-metric:hover {
+  border-color: #f5bd95;
+  box-shadow: 0 3px 14px #243a4c08;
+}
+.staff-metric-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #8b99a6;
+  font-size: 11px;
+}
+.staff-dashboard-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  gap: 20px;
+}
+.staff-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.staff-section-heading .admin-eyebrow {
+  margin: 0 0 8px;
+}
+.admin-workspace .staff-section-heading h3,
+.admin-workspace .staff-workflow h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.staff-work-list {
+  margin-top: 19px;
+}
+.staff-work-list > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #edf1f5;
+  padding: 15px 0;
+  font-size: 13px;
+}
+.staff-work-list > a:hover {
+  color: #00717a;
+}
+.staff-work-icon {
+  width: 37px;
+  height: 40px;
+  background: #f0f6f8;
+  color: #497382;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.staff-work-list > a > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.staff-work-list > a strong {
+  overflow-wrap: anywhere;
+}
+.staff-work-list > a > div > span {
+  color: #8492a1;
+  font-size: 11px;
+}
+.staff-work-list > a > b {
+  font-size: 12px;
+  color: #41576a;
+}
+.staff-work-list > a > svg {
+  color: #94a3b0;
+  flex-shrink: 0;
+}
+.staff-queue-empty {
+  padding: 42px 12px;
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  color: #8fa7af;
+  text-align: center;
+}
+.staff-queue-empty strong {
+  color: #5c7180;
+  font-size: 13px;
+}
+.staff-queue-empty > span {
+  color: #91a0ae;
+  font-size: 12px;
+}
+.staff-view-all {
+  border-top: 1px solid #edf1f5;
+  padding-top: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #00717a;
+  font-size: 12px;
+}
+.staff-workflow .admin-eyebrow {
+  margin: 0 0 8px;
+}
+.staff-workflow ol {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+  display: grid;
+  gap: 22px;
+}
+.staff-workflow li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4f6376;
+}
+.staff-workflow li > span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  background: #eff5f7;
+  border: 1px solid #e0eaee;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #6b8b95;
+}
+.staff-workflow > p {
+  padding-top: 15px;
+  border-top: 1px solid #edf1f5;
+  font-size: 12px;
+  color: #91a0ac;
+}
+.staff-shortcuts .admin-overview-grid {
+  margin-top: 20px;
+}
+.staff-data-note {
+  border: 1px solid #f1dbb8;
+  color: #7c633a;
+  background: #fffbf3;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+.staff-data-note button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #006673;
+  border: 0;
+  background: none;
+  font-size: 12px;
+}
+.staff-profile-page {
+  display: grid;
+  gap: 20px;
+}
+.staff-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr);
+  gap: 40px;
+  margin-top: 25px;
+}
+.staff-identity-card {
+  background: #f2f8f9;
+  border: 1px solid #e1ecf0;
+  border-radius: 11px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  align-self: start;
+}
+.staff-identity-avatar {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: #00717a;
+  background: #dceef0;
+}
+.staff-identity-card > strong {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.staff-identity-card > span {
+  font-size: 12px;
+  color: #6a8590;
+}
+.staff-identity-card p {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #78909c;
+  line-height: 1.6;
+  font-size: 12px;
+}
+.staff-identity-card p svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.staff-account-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.admin-workspace .staff-account-tools > .formpanel {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 24px;
+  align-self: start;
+}
+.staff-account-tools h2.heading {
+  font-size: 21px;
+}
+.staff-account-tools p {
+  color: #6f8190;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.staff-login-screen {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 10% 5%, #0c5259, #002b30 65%);
+  padding: 32px 6vw 55px;
+  color: #fff;
+}
+.staff-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 23px;
+  font-weight: 750;
+}
+.staff-login-brand svg {
+  color: #ff7b23;
+}
+.staff-login-brand:hover {
+  color: #fff;
+}
+.staff-login-panel {
+  margin: 65px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1040px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #00151935;
+  background: #fff;
+}
+.staff-login-intro {
+  padding: 52px 46px;
+  background: linear-gradient(135deg, #064b52, #00393f);
+}
+.staff-login-intro > span {
+  font-size: 11px;
+  color: #93c7cd;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.staff-login-intro h1 {
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+  margin: 24px 0 17px;
+}
+.staff-login-intro p {
+  color: #9dc1c7;
+  line-height: 1.7;
+  font-size: 14px;
+  max-width: 360px;
+}
+.staff-login-intro ul {
+  list-style: none;
+  margin: 35px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.staff-login-intro li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d1e7eb;
+  font-size: 13px;
+}
+.staff-login-intro li svg {
+  color: #79adb5;
+}
+.staff-login-form {
+  padding: 48px 44px;
+  color: #172938;
+}
+.staff-login-shield {
+  width: 53px;
+  height: 53px;
+  border-radius: 12px;
+  background: #fff0e5;
+  color: #fb761e;
+  display: grid;
+  place-items: center;
+}
+.staff-login-form h2 {
+  font-size: 26px;
+  margin: 20px 0 10px;
+}
+.staff-login-form > p {
+  color: #82919d;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+.staff-login-form label {
+  display: block;
+  color: #435568;
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+.staff-login-form input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce5ec;
+  border-radius: 8px;
+  margin-top: 8px;
+  color: #24384a;
+  background: #fff;
+}
+.staff-login-form .primary {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  background: #ff741d;
+  border-color: #ff741d;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+.staff-login-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #7e919e;
+  margin-top: 25px;
+}
+@media (max-width: 1250px) {
+  .staff-workspace-hero {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .staff-dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+  .staff-workflow ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .staff-workflow li {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 760px) {
+  .staff-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .staff-profile-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .staff-account-tools {
+    grid-template-columns: 1fr;
+  }
+  .staff-login-screen {
+    padding: 25px 20px 40px;
+  }
+  .staff-login-panel {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    max-width: 470px;
+  }
+  .staff-login-intro {
+    padding: 27px;
+  }
+  .staff-login-intro h1 {
+    font-size: 26px;
+    margin: 14px 0 0;
+  }
+  .staff-login-intro p,
+  .staff-login-intro ul {
+    display: none;
+  }
+  .staff-login-form {
+    padding: 30px 27px;
+  }
+}
+@media (max-width: 480px) {
+  .staff-workspace-hero {
+    padding: 20px;
+  }
+  .staff-workspace-hero h2 {
+    font-size: 25px;
+  }
+  .staff-workspace-hero p {
+    font-size: 13px;
+  }
+  .staff-workspace-hero > .primary {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .staff-metric {
+    padding: 16px;
+  }
+  .staff-metric > span:first-child {
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .staff-metric strong {
+    font-size: 27px;
+  }
+  .staff-workflow ol {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .staff-work-list > a {
+    gap: 9px;
+  }
+  .staff-work-list > a > b {
+    max-width: 95px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .staff-role-pill {
+    font-size: 10px;
+  }
+  .staff-login-screen {
+    padding: 23px 14px 35px;
+  }
+  .staff-login-brand {
+    font-size: 20px;
+  }
+  .staff-login-panel {
+    margin-top: 30px;
+  }
+}

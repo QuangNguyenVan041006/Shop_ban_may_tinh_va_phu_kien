@@ -19,7 +19,7 @@ Bỏ `--apply` để chỉ xem danh sách, không ghi dữ liệu. Script chỉ 
 | Chăm sóc khách hàng (`support`) | `support@demo.pcshop.test` | Xem đơn và xử lý yêu cầu hỗ trợ/hậu mãi |
 | Khách hàng (`customer`) | `customer@demo.pcshop.test` | Mua hàng, quản lý tài khoản, địa chỉ và đơn của mình; không vào quản trị |
 
-Truy cập `http://localhost:5173`, chọn **Đăng nhập**. Với tài khoản nhân viên, vào **Tài khoản → Quản trị cửa hàng** hoặc `http://localhost:5173/#/admin`. Menu hiện theo quyền. Khách hàng không có bản ghi vai trò nhân viên; đây là trạng thái tài khoản thông thường của hệ thống.
+Truy cập `http://localhost:5173`, chọn **Đăng nhập**, hoặc dùng `http://localhost:5173/#/staff/login` cho nhân viên. Owner/admin/sales/kho/chăm sóc khách hàng tự chuyển tới bàn làm việc riêng tại `/#/admin`, menu theo vai trò và quyền; hồ sơ nhân viên nằm ở `/#/admin/profile`. Khách hàng tới `/#/account` với giao diện mua hàng thông thường. Xem [không gian làm việc theo vai trò](role-workspaces.md).
 
 Script chỉ tạo email chưa tồn tại và ghi nhật ký, không đổi mật khẩu, trạng thái hoặc quyền của tài khoản có sẵn. Chạy lại không tạo trùng. Nếu tài khoản demo đã được đổi mật khẩu/khóa/đổi quyền, script giữ nguyên và báo `ready: false`, không tự khôi phục mật khẩu public. Tài khoản quản trị đang dùng và dữ liệu hàng/đơn không thay đổi.
 

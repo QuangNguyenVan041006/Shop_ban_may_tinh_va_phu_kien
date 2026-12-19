@@ -50,6 +50,8 @@ Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `
 
 Giao diện quản trị dùng thanh đầu trang và menu bên trái riêng, hỗ trợ điện thoại và phân quyền theo tài khoản. Trang Giao dịch ngân hàng có thống kê, tìm kiếm, lọc ngày/trạng thái và phân trang từ dữ liệu thật. Xem [giao diện quản trị](docs/admin-interface.md).
 
+Owner, admin, sales, kho và chăm sóc khách hàng đăng nhập sẽ vào bàn làm việc theo vai trò; đăng nhập nhân viên tại `http://localhost:5173/#/staff/login`, hồ sơ tại `/#/admin/profile`. Khách hàng tiếp tục dùng giao diện mua hàng. Xem [không gian làm việc theo vai trò](docs/role-workspaces.md).
+
 - [Lộ trình](DEVELOPMENT_PHASES.md): checklist theo phase.
 - [Phase 0](docs/phase-0/README.md): nghiệp vụ và thiết kế.
 - [Phase 1](docs/phase-1/README.md): nền frontend/UI.

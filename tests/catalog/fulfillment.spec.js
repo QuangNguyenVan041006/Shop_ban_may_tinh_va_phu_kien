@@ -116,7 +116,9 @@ async function login(page, email) {
   await d.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await d.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await expect(d).not.toBeVisible();
-  await expect(page).toHaveURL(/#\/account$/);
+  await expect(page).toHaveURL(
+    email === buyerEmail ? /#\/account$/ : /#\/admin$/,
+  );
 }
 async function api(page, path, body, key) {
   const csrf = (await (await page.request.get("/api/v1/auth/csrf")).json()).data
