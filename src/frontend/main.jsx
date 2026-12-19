@@ -12,6 +12,7 @@ import "./styles/responsive.css";
 import "./styles/admin-workspace.css";
 import "./styles/staff-workspaces.css";
 import "./styles/store-banners.css";
+import "./styles/store-header.css";
 
 createRoot(document.getElementById("root")).render(
   <HashRouter>
