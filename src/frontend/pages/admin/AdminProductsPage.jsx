@@ -16,6 +16,7 @@ import { SkuEditor } from "../../components/admin/SkuEditor.jsx";
 import { ProductImages } from "../../components/admin/ProductImages.jsx";
 import { money } from "../../utils/money.js";
 import { CompatibilityEditor } from "../../components/admin/CompatibilityEditor.jsx";
+import { BrandPicker } from "../../components/admin/BrandPicker.jsx";
 export function AdminProductsPage() {
   const user = useAdmin(),
     [q, Q] = useState(""),
@@ -111,13 +112,15 @@ export function AdminProductsPage() {
 }
 function ProductForm({ product, onSave, busy }) {
   const [category, C] = useState(product?.categoryId || ""),
-    [brand, B] = useState(product?.brandId || "");
+    [brand, B] = useState(product?.brandId || ""),
+    [creatingBrand, CB] = useState(false);
   return (
     <form
       className="admin-form"
       aria-label="Thông tin sản phẩm"
       onSubmit={(e) => {
         e.preventDefault();
+        if (creatingBrand) return;
         const f = new FormData(e.currentTarget);
         onSave({
           categoryId: category,
@@ -136,11 +139,11 @@ function ProductForm({ product, onSave, busy }) {
         value={category}
         onChange={C}
       />
-      <AdminLookup
-        path="/admin/brands"
-        label="Thương hiệu sản phẩm"
+      <BrandPicker
         value={brand}
         onChange={B}
+        selectedOption={product?.brand}
+        onBusyChange={CB}
       />
       <FormField
         label="Tên sản phẩm"
@@ -183,7 +186,7 @@ function ProductForm({ product, onSave, busy }) {
         minLength={3}
         maxLength={300}
       />
-      <Button type="submit" busy={busy}>
+      <Button type="submit" busy={busy} disabled={creatingBrand}>
         Lưu sản phẩm
       </Button>
     </form>

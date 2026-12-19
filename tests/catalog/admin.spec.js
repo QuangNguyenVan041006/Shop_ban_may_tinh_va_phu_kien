@@ -46,6 +46,131 @@ test.beforeEach(async () => {
   });
 });
 test.afterAll(() => db.$disconnect());
+test("inline brand creation selects the brand and preserves the product draft", async ({
+  page,
+}) => {
+  const token = randomBytes(4).toString("hex"),
+    name = "A Inline keyboard " + token,
+    brand = "AULA inline " + token;
+  const category = await db.category.create({
+    data: { name: "Inline category " + token, slug: "inline-cat-" + token },
+  });
+  await login(page, ownerEmail);
+  await page.goto("/#/admin/products/new");
+  const form = page.getByRole("form", { name: "Thông tin sản phẩm" });
+  await choose(form, "Danh mục sản phẩm", token, category.name);
+  await form.getByLabel("Tên sản phẩm", { exact: true }).fill(name);
+  await form
+    .getByLabel("Đường dẫn sản phẩm", { exact: true })
+    .fill("inline-keyboard-" + token);
+  await form
+    .getByLabel("Mô tả sản phẩm", { exact: true })
+    .fill("Nội dung bàn phím đang nhập cần được giữ nguyên.");
+  await form
+    .getByLabel("Lý do thay đổi sản phẩm", { exact: true })
+    .fill("Create keyboard draft");
+  await form
+    .getByLabel("Tìm thương hiệu sản phẩm", { exact: true })
+    .fill(brand);
+  await expect(
+    form.getByText("Không tìm thấy kết quả cho “" + brand + "”.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await form
+    .getByRole("button", { name: "Thêm thương hiệu", exact: true })
+    .click();
+  await expect(
+    form.getByLabel("Tên thương hiệu mới", { exact: true }),
+  ).toHaveValue(brand);
+  await expect(
+    form.getByLabel("Đường dẫn thương hiệu mới", { exact: true }),
+  ).toHaveValue("aula-inline-" + token);
+  await form
+    .getByLabel("Lý do thêm thương hiệu", { exact: true })
+    .fill("Add keyboard brand");
+  await form
+    .getByRole("button", { name: "Tạo và chọn thương hiệu", exact: true })
+    .click();
+  await expect(
+    form.getByText("Đã tạo và chọn thương hiệu " + brand + ".", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  const row = await db.brand.findUniqueOrThrow({
+    where: { slug: "aula-inline-" + token },
+  });
+  await expect(
+    form.getByLabel("Thương hiệu sản phẩm", { exact: true }),
+  ).toHaveValue(row.id);
+  await expect(form.getByLabel("Tên sản phẩm", { exact: true })).toHaveValue(
+    name,
+  );
+  await expect(form.getByLabel("Mô tả sản phẩm", { exact: true })).toHaveValue(
+    "Nội dung bàn phím đang nhập cần được giữ nguyên.",
+  );
+  await form.getByRole("button", { name: "Lưu sản phẩm", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Chi tiết sản phẩm", exact: true }),
+  ).toBeVisible();
+  const product = await db.product.findUniqueOrThrow({
+    where: { slug: "inline-keyboard-" + token },
+  });
+  expect(product.brandId).toBe(row.id);
+  expect(product.status).toBe("draft");
+});
+test("inline brand conflict keeps the product draft and cancellation does not create a brand", async ({
+  page,
+}) => {
+  const token = randomBytes(4).toString("hex"),
+    existing = await db.brand.create({
+      data: {
+        name: "Existing inline " + token,
+        slug: "existing-inline-" + token,
+        active: true,
+      },
+    });
+  await login(page, ownerEmail);
+  await page.goto("/#/admin/products/new");
+  const form = page.getByRole("form", { name: "Thông tin sản phẩm" });
+  await form
+    .getByLabel("Tên sản phẩm", { exact: true })
+    .fill("Unchanged keyboard " + token);
+  await form
+    .getByRole("button", { name: "Thêm thương hiệu", exact: true })
+    .click();
+  await form
+    .getByLabel("Tên thương hiệu mới", { exact: true })
+    .fill("Unsaved inline " + token);
+  await form
+    .getByLabel("Đường dẫn thương hiệu mới", { exact: true })
+    .fill(existing.slug);
+  await form
+    .getByLabel("Lý do thêm thương hiệu", { exact: true })
+    .fill("Duplicate slug test");
+  await form
+    .getByRole("button", { name: "Tạo và chọn thương hiệu", exact: true })
+    .click();
+  await expect(form.getByRole("alert")).toContainText(
+    "Đường dẫn thương hiệu đã tồn tại",
+  );
+  await expect(form.getByLabel("Tên sản phẩm", { exact: true })).toHaveValue(
+    "Unchanged keyboard " + token,
+  );
+  await expect(
+    form.getByLabel("Thương hiệu sản phẩm", { exact: true }),
+  ).toHaveValue("");
+  await form
+    .getByRole("button", { name: "Hủy thêm thương hiệu", exact: true })
+    .focus();
+  await page.keyboard.press("Enter");
+  expect(
+    await db.brand.count({ where: { name: "Unsaved inline " + token } }),
+  ).toBe(0);
+  await expect(
+    form.getByRole("button", { name: "Tạo và chọn thương hiệu", exact: true }),
+  ).toHaveCount(0);
+});
 async function login(page, email) {
   await page.goto("/");
   await page

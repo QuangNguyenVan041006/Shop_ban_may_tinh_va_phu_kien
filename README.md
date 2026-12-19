@@ -28,6 +28,8 @@ Frontend dev cố định cổng **5173** (`strictPort`). Nếu cổng đang dù
 
 Checkout chưa cấu hình sẽ trả `CHECKOUT_NOT_CONFIGURED`; xem cách nạp chính sách đã duyệt và chạy tác vụ hết hạn tại [Phase 5](docs/phase-5/README.md). Seed không tự bật phí mẫu hoặc mở bán COD.
 
+Thêm sản phẩm: ô tìm thương hiệu chỉ lọc dữ liệu đã có. Nếu chưa có, dùng **Thêm thương hiệu → Tạo và chọn thương hiệu** ngay tại form; hệ thống chọn thương hiệu mới và giữ các thông tin sản phẩm đang nhập. Mỗi phiên bản/màu/switch có thể dùng SKU riêng.
+
 ## Dữ liệu và chế độ phát triển
 
 `npm run db:seed` tạo 6 sản phẩm mẫu có nhãn phát triển, 4 banner và 1 collection trong database local; tồn mẫu bằng 0, không dùng làm hàng thật. Seed lặp không reset giá/tồn đã sửa và bị từ chối ngoài development/test/local database được phép.
