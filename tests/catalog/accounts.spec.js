@@ -19,6 +19,7 @@ async function register(page) {
   await d.getByLabel("Họ và tên", { exact: true }).fill("Khách kiểm thử");
   await d.getByLabel("Email", { exact: true }).fill(email);
   await d.getByLabel("Mật khẩu", { exact: true }).fill(password);
+  await d.getByLabel("Nhập lại mật khẩu", { exact: true }).fill(password);
   await d.getByRole("button", { name: "Đăng ký", exact: true }).click();
   await expect(d.getByRole("status")).toContainText("Tạo tài khoản thành công");
   await page.keyboard.press("Escape");
@@ -38,6 +39,38 @@ async function login(page, email, p = password) {
   ).toBeVisible();
   await expect(page.getByLabel("Email", { exact: true })).toHaveValue(email);
 }
+test("signed-in customer changes password with confirmation and signs in again", async ({
+  page,
+}) => {
+  const email = await register(page);
+  await login(page, email);
+  await page
+    .locator(".account-nav")
+    .getByRole("button", { name: "Đổi mật khẩu", exact: true })
+    .click();
+  const form = page.getByRole("form", { name: "Đổi mật khẩu", exact: true });
+  await form.getByLabel("Mật khẩu hiện tại", { exact: true }).fill(password);
+  await form.getByLabel("Mật khẩu mới", { exact: true }).fill("new123");
+  await form
+    .getByLabel("Nhập lại mật khẩu mới", { exact: true })
+    .fill("new124");
+  await form.getByRole("button", { name: "Đổi mật khẩu", exact: true }).click();
+  await expect(form.getByRole("alert")).toHaveText(
+    "Mật khẩu xác nhận không khớp.",
+  );
+  await form
+    .getByLabel("Nhập lại mật khẩu mới", { exact: true })
+    .fill("new123");
+  await form.getByRole("button", { name: "Đổi mật khẩu", exact: true }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Đã đổi mật khẩu thành công" }),
+  ).toContainText("Đã đổi mật khẩu thành công");
+  await expect(
+    page.getByRole("heading", { name: "Đăng nhập để quản lý tài khoản" }),
+  ).toBeVisible();
+  await login(page, email, "new123");
+  await expect(page.getByLabel("Email", { exact: true })).toHaveValue(email);
+});
 test("real account registration, refresh, profile, address CRUD and logout", async ({
   page,
 }, info) => {

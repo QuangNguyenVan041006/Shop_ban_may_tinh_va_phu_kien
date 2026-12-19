@@ -85,3 +85,9 @@ Bundle chính có ngân sách 100 KiB gzip, từng JS chunk ≤ 200 KiB gzip; Bu
 Chưa thuộc nghiệm thu local: VPS/domain/TLS công khai, CI cloud, monitoring 24/7, SEO index public, đánh giá dữ liệu hàng/chính sách/ảnh thật, lắp thử cấu hình thật, tài khoản merchant SePay/Viettel Post/Resend và gửi tiền/email thật. Không đánh dấu các phần này đã hoàn tất chỉ vì test local pass.
 
 Nguồn cấu hình: [Docker Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/), [Caddy reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy), [ESLint config](https://eslint.org/docs/latest/use/configure/configuration-files). [OpenAPI](openapi.json) tạo lại bằng `node scripts/generate-phase10-openapi.js`.
+
+## Bổ sung quản lý mật khẩu
+
+Trang Tài khoản có mục **Đổi mật khẩu**: nhập mật khẩu hiện tại, mật khẩu mới (tối thiểu 6 ký tự) và nhập lại mật khẩu mới. `POST /auth/change-password` yêu cầu phiên đăng nhập và CSRF, kiểm tra mật khẩu hiện tại, xác nhận khớp và mật khẩu mới khác mật khẩu cũ; giới hạn 5 lần thử/tài khoản trong cửa sổ 15 phút. Đổi thành công thu hồi mọi phiên và token khôi phục chưa dùng, xóa cookie hiện tại, ghi audit và xếp thông báo vào outbox; khách đăng nhập lại bằng mật khẩu mới. Không ghi mật khẩu vào nhật ký.
+
+Đăng ký yêu cầu ô **Nhập lại mật khẩu** trên giao diện; xác nhận sai bị chặn trước khi gửi. API cũng kiểm tra `confirmPassword` khi trường này được gửi và vẫn hỗ trợ client cũ chưa gửi trường đó.

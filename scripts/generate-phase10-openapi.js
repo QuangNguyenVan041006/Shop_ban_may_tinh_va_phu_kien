@@ -55,6 +55,71 @@ for (const endpoint of ["/admin/products", "/admin/products/{id}"])
         "PRODUCT_SLUG_CONFLICT identifies the product already using this slug in error.fields[0] (path=slug, existingProductId, existingProductStatus). The rejected create/update changes no product; an existing product may keep its own slug. Other version/reference conflicts also return 409.",
     };
   }
+spec.paths["/auth/register"].post.requestBody.content[
+  "application/json"
+].schema.properties.confirmPassword = {
+  type: "string",
+  minLength: 6,
+  maxLength: 128,
+  writeOnly: true,
+  description:
+    "Registration UI requires this field. When supplied to the API it must match password; optional for existing API clients.",
+};
+spec.paths["/auth/change-password"] = {
+  post: {
+    operationId: "changeCurrentPassword",
+    summary:
+      "Change the signed-in user's password after verifying the current password; revoke all sessions and outstanding reset tokens.",
+    security: [{ LocalSession: [] }, { ProductionSession: [] }],
+    parameters: [
+      {
+        name: "X-CSRF-Token",
+        in: "header",
+        required: true,
+        schema: { type: "string" },
+        description: "Cookie-bound token from GET /auth/csrf.",
+      },
+    ],
+    requestBody: {
+      required: true,
+      content: {
+        "application/json": {
+          schema: {
+            type: "object",
+            additionalProperties: false,
+            required: ["currentPassword", "newPassword", "confirmPassword"],
+            properties: {
+              currentPassword: { type: "string", minLength: 1, maxLength: 128 },
+              newPassword: { type: "string", minLength: 6, maxLength: 128 },
+              confirmPassword: {
+                type: "string",
+                minLength: 6,
+                maxLength: 128,
+                description: "Must match newPassword.",
+              },
+            },
+          },
+        },
+      },
+    },
+    responses: {
+      200: {
+        description:
+          "Password changed; session cookie cleared. Sign in again with the new password.",
+      },
+      400: { description: "CURRENT_PASSWORD_INVALID" },
+      401: { description: "Unauthenticated or stale/revoked session" },
+      403: { description: "Invalid CSRF or origin" },
+      422: {
+        description:
+          "Invalid confirmation, password length or unchanged password",
+      },
+      429: {
+        description: "At most five attempts per account per 15-minute window",
+      },
+    },
+  },
+};
 fs.mkdirSync("docs/phase-10", { recursive: true });
 fs.writeFileSync(
   "docs/phase-10/openapi.json",

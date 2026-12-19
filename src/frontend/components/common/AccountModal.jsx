@@ -16,6 +16,11 @@ export function AccountModal({ type, close }) {
     if (busy) return;
     E("");
     S("");
+    const form = new FormData(event.currentTarget);
+    if (register && form.get("password") !== form.get("confirmPassword")) {
+      E("Mật khẩu xác nhận không khớp.");
+      return;
+    }
     if (useMockData) {
       E(
         "Chức năng tài khoản đang chờ kết nối máy chủ. Thông tin chưa được gửi hoặc lưu.",
@@ -23,14 +28,18 @@ export function AccountModal({ type, close }) {
       return;
     }
     B(true);
-    const form = new FormData(event.currentTarget);
     try {
       const response = await request(
         register ? "/auth/register" : "/auth/login",
         {
           method: "POST",
           body: {
-            ...(register ? { name: form.get("name") } : {}),
+            ...(register
+              ? {
+                  name: form.get("name"),
+                  confirmPassword: form.get("confirmPassword"),
+                }
+              : {}),
             email: form.get("email"),
             password: form.get("password"),
           },
@@ -90,6 +99,17 @@ export function AccountModal({ type, close }) {
           autoComplete={register ? "new-password" : "current-password"}
           maxLength={128}
         />
+        {register && (
+          <FormField
+            label="Nhập lại mật khẩu"
+            name="confirmPassword"
+            type="password"
+            required
+            minLength={6}
+            maxLength={128}
+            autoComplete="new-password"
+          />
+        )}
         {error && (
           <p role="alert" className="field-error">
             {error}

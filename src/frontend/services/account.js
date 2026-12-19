@@ -33,3 +33,11 @@ export async function logout() {
   resetCsrf();
   window.dispatchEvent(new Event("pcshop:auth-changed"));
 }
+export async function changePassword(body) {
+  const result = (
+    await request("/auth/change-password", { method: "POST", body })
+  ).data;
+  resetCsrf();
+  window.dispatchEvent(new Event("pcshop:auth-changed"));
+  return result;
+}

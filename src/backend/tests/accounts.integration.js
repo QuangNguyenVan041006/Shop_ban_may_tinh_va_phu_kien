@@ -52,6 +52,126 @@ async function login(a, u, p = password) {
   a.csrf = (await a.get("/api/v1/auth/csrf")).body.data.csrfToken;
   return r;
 }
+test("authenticated password change checks current password and confirmation, revokes every session and reset token", async () => {
+  const a = await client(),
+    u = await register(a),
+    b = await client();
+  await login(a, u);
+  await login(b, u);
+  const before = await db.user.findUniqueOrThrow({ where: { id: u.id } });
+  const body = {
+    currentPassword: password,
+    newPassword: "new123",
+    confirmPassword: "new123",
+  };
+  assert.equal(
+    (await post(await client(), "/auth/change-password", body)).status,
+    401,
+  );
+  assert.equal(
+    (await a.post("/api/v1/auth/change-password").send(body)).status,
+    403,
+  );
+  assert.equal(
+    (
+      await post(a, "/auth/change-password", {
+        ...body,
+        confirmPassword: "other123",
+      })
+    ).status,
+    422,
+  );
+  assert.equal(
+    (
+      await post(a, "/auth/change-password", {
+        ...body,
+        currentPassword: "incorrect",
+      })
+    ).body.error.code,
+    "CURRENT_PASSWORD_INVALID",
+  );
+  assert.equal(
+    (
+      await post(a, "/auth/change-password", {
+        ...body,
+        newPassword: password,
+        confirmPassword: password,
+      })
+    ).body.error.code,
+    "PASSWORD_UNCHANGED",
+  );
+  assert.equal(
+    (
+      await post(a, "/auth/change-password", {
+        ...body,
+        newPassword: "short",
+        confirmPassword: "short",
+      })
+    ).status,
+    422,
+  );
+  assert.equal(
+    (await db.user.findUniqueOrThrow({ where: { id: u.id } })).passwordHash,
+    before.passwordHash,
+  );
+  assert.equal((await b.get("/api/v1/auth/me")).status, 200);
+  await post(a, "/auth/forgot-password", { email: u.email });
+  const changed = await post(a, "/auth/change-password", body);
+  assert.equal(changed.status, 200, JSON.stringify(changed.body));
+  assert.equal((await a.get("/api/v1/auth/me")).status, 401);
+  assert.equal((await b.get("/api/v1/auth/me")).status, 401);
+  assert.equal(
+    await db.session.count({ where: { userId: u.id, revokedAt: null } }),
+    0,
+  );
+  assert.equal(
+    await db.accountToken.count({
+      where: { subjectId: u.id, purpose: "password-reset", usedAt: null },
+    }),
+    0,
+  );
+  const after = await db.user.findUniqueOrThrow({ where: { id: u.id } });
+  assert.equal(after.authVersion, before.authVersion + 1);
+  assert.notEqual(after.passwordHash, before.passwordHash);
+  assert.equal(
+    await db.auditLog.count({
+      where: { actorId: u.id, action: "account.password-change" },
+    }),
+    1,
+  );
+  assert.ok(await notification("account.password-changed", u.id));
+  const c = await client();
+  assert.equal(
+    (await post(c, "/auth/login", { email: u.email, password })).status,
+    401,
+  );
+  await login(c, u, body.newPassword);
+});
+test("password change rate limiting and registration confirmation preserve credentials on rejection", async () => {
+  const a = await client(),
+    u = await register(a);
+  await login(a, u);
+  assert.equal(
+    (
+      await post(await client(), "/auth/register", {
+        name: "Mismatch",
+        email: prefix + "-confirm@example.test",
+        password: "abc123",
+        confirmPassword: "abc124",
+      })
+    ).status,
+    422,
+  );
+  const bad = {
+    currentPassword: "incorrect",
+    newPassword: "new123",
+    confirmPassword: "new123",
+  };
+  for (let i = 0; i < 5; i++)
+    assert.equal((await post(a, "/auth/change-password", bad)).status, 400);
+  assert.equal((await post(a, "/auth/change-password", bad)).status, 429);
+  assert.equal((await a.get("/api/v1/auth/me")).status, 200);
+});
 async function notification(type, id) {
   const e = await db.outboxEvent.findFirstOrThrow({
     where: { type, ...(id ? { aggregateId: id } : {}) },

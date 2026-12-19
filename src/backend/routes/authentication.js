@@ -12,7 +12,10 @@ import {
   phone,
 } from "../validators/account.js";
 import { hashPassword, verifyPassword } from "../services/password-service.js";
-import { cookieOptions } from "../services/session-service.js";
+import {
+  cookieOptions,
+  sessionCookieName,
+} from "../services/session-service.js";
 import { publicUser } from "../services/account-service.js";
 import { badToken, missing } from "./account-context.js";
 let dummyHash;
@@ -21,7 +24,23 @@ export function authenticationRoutes(router, db, sessions, context) {
     context;
   router.post("/auth/register", csrf, async (req, res) => {
     const data = validate(
-      z.object({ name, email, password: registrationPassword }).strict(),
+      z
+        .object({
+          name,
+          email,
+          password: registrationPassword,
+          confirmPassword: registrationPassword.optional(),
+        })
+        .strict()
+        .refine(
+          (value) =>
+            value.confirmPassword === undefined ||
+            value.password === value.confirmPassword,
+          {
+            path: ["confirmPassword"],
+            message: "Mật khẩu xác nhận không khớp.",
+          },
+        ),
       req.body,
     );
     await limit("register:" + req.ip, 10, 3600);
@@ -99,6 +118,83 @@ export function authenticationRoutes(router, db, sessions, context) {
       },
     });
     sendData(res, await publicUser(db, user));
+  });
+  router.post("/auth/change-password", auth, csrf, async (req, res) => {
+    const data = validate(
+      z
+        .object({
+          currentPassword: z.string().min(1).max(128),
+          newPassword: registrationPassword,
+          confirmPassword: registrationPassword,
+        })
+        .strict()
+        .refine((value) => value.newPassword === value.confirmPassword, {
+          path: ["confirmPassword"],
+          message: "Mật khẩu xác nhận không khớp.",
+        }),
+      req.body,
+    );
+    await limit("change-password:" + req.user.id, 5);
+    if (!(await verifyPassword(data.currentPassword, req.user.passwordHash)))
+      throw new AppError(
+        400,
+        "CURRENT_PASSWORD_INVALID",
+        "Mật khẩu hiện tại không đúng.",
+      );
+    if (data.currentPassword === data.newPassword)
+      throw new AppError(
+        422,
+        "PASSWORD_UNCHANGED",
+        "Mật khẩu mới phải khác mật khẩu hiện tại.",
+      );
+    const encoded = await hashPassword(data.newPassword);
+    await db.$transaction(async (tx) => {
+      await tx.$queryRawUnsafe(
+        'SELECT id FROM "User" WHERE id=$1::uuid FOR UPDATE',
+        req.user.id,
+      );
+      const fresh = await tx.user.findUnique({ where: { id: req.user.id } });
+      const session = await tx.session.findUnique({
+        where: { id: req.session.id },
+      });
+      if (
+        !fresh ||
+        fresh.status !== "active" ||
+        fresh.authVersion !== req.user.authVersion ||
+        fresh.passwordHash !== req.user.passwordHash ||
+        !session ||
+        session.revokedAt ||
+        session.expiresAt <= new Date()
+      )
+        throw new AppError(
+          401,
+          "SESSION_EXPIRED",
+          "Phiên đăng nhập đã thay đổi. Vui lòng đăng nhập lại.",
+        );
+      await tx.user.update({
+        where: { id: fresh.id },
+        data: { passwordHash: encoded, authVersion: { increment: 1 } },
+      });
+      await tx.session.updateMany({
+        where: { userId: fresh.id, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+      await tx.accountToken.updateMany({
+        where: { subjectId: fresh.id, purpose: "password-reset", usedAt: null },
+        data: { usedAt: new Date() },
+      });
+      await audit(tx, req, "account.password-change", fresh.id);
+      await notify(tx, "account.password-changed", fresh.id, {
+        channel: "email",
+        to: fresh.emailNormalized,
+        message:
+          "Mật khẩu của bạn vừa được thay đổi. Nếu không phải bạn, hãy liên hệ cửa hàng.",
+      });
+    });
+    const { maxAge, ...options } = cookieOptions(config);
+    // All sessions were revoked atomically; clear the current browser cookie too.
+    res.clearCookie(sessionCookieName(config), options);
+    sendData(res, { message: "Đã đổi mật khẩu. Vui lòng đăng nhập lại." });
   });
   router.post("/auth/forgot-password", csrf, async (req, res) => {
     const data = validate(z.object({ email }).strict(), req.body);

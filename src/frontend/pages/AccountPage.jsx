@@ -1,5 +1,6 @@
 import { AddressBook } from "../components/account/AddressBook.jsx";
 import { SessionList } from "../components/account/SessionList.jsx";
+import { ChangePasswordForm } from "../components/account/ChangePasswordForm.jsx";
 import React, { useState, useEffect } from "react";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { currentUser, saveProfile, logout } from "../services/account.js";
@@ -63,6 +64,7 @@ export function AccountPage() {
   const result = useAsyncResource(currentUser, "account"),
     { setModal } = useStore();
   const [error, E] = useState(""),
+    [passwordChanged, setPasswordChanged] = useState(false),
     [busy, B] = useState(false);
   useEffect(() => {
     window.addEventListener("pcshop:auth-changed", result.retry);
@@ -88,6 +90,11 @@ export function AccountPage() {
     <>
       <Breadcrumb text="Tài khoản" />
       <h1 className="heading">Tài khoản của bạn</h1>
+      {passwordChanged && (
+        <Alert kind="success">
+          Đã đổi mật khẩu thành công. Vui lòng đăng nhập lại bằng mật khẩu mới.
+        </Alert>
+      )}
       {result.loading ? (
         <PageState kind="loading" />
       ) : result.error?.status === 401 ? (
@@ -112,6 +119,16 @@ export function AccountPage() {
             <ButtonLink variant="outline" to="/track-order">
               Tra cứu đơn khách
             </ButtonLink>
+            <Button
+              variant="outline"
+              onClick={() => {
+                const section = document.getElementById("change-password");
+                section?.scrollIntoView({ behavior: "smooth", block: "start" });
+                section?.querySelector("input")?.focus({ preventScroll: true });
+              }}
+            >
+              Đổi mật khẩu
+            </Button>
             <Button variant="outline" busy={busy} onClick={signOut}>
               Đăng xuất
             </Button>
@@ -131,6 +148,10 @@ export function AccountPage() {
             />
           </section>
           <div className="account-extra">
+            <ChangePasswordForm
+              key={result.data.id}
+              onChanged={() => setPasswordChanged(true)}
+            />
             <AddressBook key={result.data.id} />
             <SessionList key={result.data.id} />
           </div>
