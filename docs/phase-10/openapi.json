@@ -8207,7 +8207,7 @@
             }
           },
           "409": {
-            "description": "Version/idempotency/state/reference conflict",
+            "description": "PRODUCT_SLUG_CONFLICT identifies the product already using this slug in error.fields[0] (path=slug, existingProductId, existingProductStatus). The rejected create/update changes no product; an existing product may keep its own slug. Other version/reference conflicts also return 409.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8567,7 +8567,7 @@
             }
           },
           "409": {
-            "description": "Version/idempotency/state/reference conflict",
+            "description": "PRODUCT_SLUG_CONFLICT identifies the product already using this slug in error.fields[0] (path=slug, existingProductId, existingProductStatus). The rejected create/update changes no product; an existing product may keep its own slug. Other version/reference conflicts also return 409.",
             "content": {
               "application/json": {
                 "schema": {

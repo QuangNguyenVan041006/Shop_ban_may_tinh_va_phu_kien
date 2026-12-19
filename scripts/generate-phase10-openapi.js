@@ -45,6 +45,16 @@ for (const path of ["/checkout/quote", "/orders"])
       description:
         "CHECKOUT_PAUSED when SHOP_CHECKOUT_ENABLED=false; existing order POST replay with same key/body remains readable without another allocation.",
     };
+for (const endpoint of ["/admin/products", "/admin/products/{id}"])
+  for (const method of ["post", "patch"]) {
+    const operation = spec.paths[endpoint]?.[method];
+    if (!operation) continue;
+    operation.responses["409"] = {
+      ...(operation.responses["409"] || {}),
+      description:
+        "PRODUCT_SLUG_CONFLICT identifies the product already using this slug in error.fields[0] (path=slug, existingProductId, existingProductStatus). The rejected create/update changes no product; an existing product may keep its own slug. Other version/reference conflicts also return 409.",
+    };
+  }
 fs.mkdirSync("docs/phase-10", { recursive: true });
 fs.writeFileSync(
   "docs/phase-10/openapi.json",

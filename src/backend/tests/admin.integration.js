@@ -331,6 +331,64 @@ test("taxonomy CRUD is validated, rejects cycles/stale versions and archives wit
   );
   assert.ok(await db.category.findUnique({ where: { id: row.id } }));
 });
+test("duplicate product slug identifies the existing product and leaves the new draft unsaved", async () => {
+  const { p } = await product(),
+    name = "Keyboard draft " + suffix;
+  const body = {
+    name,
+    slug: p.slug,
+    description: "Keyboard draft description",
+    categoryId: category.id,
+    brandId: brand.id,
+    status: "draft",
+    reason,
+  };
+  const conflict = await call(owner, "/admin/products", body);
+  assert.equal(conflict.status, 409, JSON.stringify(conflict.body));
+  assert.equal(conflict.body.error.code, "PRODUCT_SLUG_CONFLICT");
+  assert.equal(conflict.body.error.fields[0].path, "slug");
+  assert.equal(conflict.body.error.fields[0].existingProductId, p.id);
+  assert.match(conflict.body.error.message, new RegExp(p.slug));
+  assert.equal(await db.product.count({ where: { name } }), 0);
+  assert.equal(
+    (await db.product.findUnique({ where: { id: p.id } })).name,
+    p.name,
+  );
+  const saved = await call(owner, "/admin/products", {
+    ...body,
+    slug: "keyboard-draft-" + suffix,
+  });
+  assert.equal(saved.status, 201, JSON.stringify(saved.body));
+  const row = saved.body.data;
+  const list = await owner
+    .get("/api/v1/admin/products")
+    .query({ q: row.slug, status: "draft" });
+  assert.equal(list.status, 200);
+  assert.equal(list.body.data[0].id, row.id);
+  assert.equal(
+    (await request(app).get("/api/v1/products/" + row.slug)).status,
+    404,
+  );
+  const updateConflict = await call(
+    owner,
+    "/admin/products/" + row.id,
+    { ...body, expectedVersion: row.version },
+    "patch",
+  );
+  assert.equal(updateConflict.status, 409);
+  assert.equal(updateConflict.body.error.fields[0].existingProductId, p.id);
+  assert.equal(
+    (await db.product.findUnique({ where: { id: row.id } })).slug,
+    row.slug,
+  );
+  const ownUpdate = await call(
+    owner,
+    "/admin/products/" + row.id,
+    { ...body, slug: row.slug, expectedVersion: row.version },
+    "patch",
+  );
+  assert.equal(ownUpdate.status, 200, JSON.stringify(ownUpdate.body));
+});
 test("product is created draft, SKU price updates are versioned/audited and archived products retain order snapshots", async () => {
   const body = {
       name: "Created " + suffix,

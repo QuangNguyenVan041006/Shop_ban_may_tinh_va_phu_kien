@@ -1,5 +1,5 @@
 ﻿import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { request, adminMutation } from "../../services/admin.js";
 import { useAsyncResource } from "../../hooks/useAsyncResource.js";
 import { Button, ButtonLink } from "../../components/common/Button.jsx";
@@ -17,11 +17,30 @@ import { ProductImages } from "../../components/admin/ProductImages.jsx";
 import { money } from "../../utils/money.js";
 import { CompatibilityEditor } from "../../components/admin/CompatibilityEditor.jsx";
 import { BrandPicker } from "../../components/admin/BrandPicker.jsx";
+import { slugify } from "../../utils/slugify.js";
+const productStatuses = {
+  draft: "Nháp",
+  active: "Đang bán",
+  archived: "Ngừng bán",
+};
 export function AdminProductsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const q = searchParams.get("q") || "",
+    status = Object.hasOwn(productStatuses, searchParams.get("status"))
+      ? searchParams.get("status")
+      : "";
+  const rawPage = Number(searchParams.get("page")),
+    page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+  function updateFilter(key, value) {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(key, String(value));
+      else next.delete(key);
+      if (key !== "page") next.delete("page");
+      return next;
+    });
+  }
   const user = useAdmin(),
-    [q, Q] = useState(""),
-    [status, S] = useState(""),
-    [page, P] = useState(1),
     r = useAsyncResource(
       (signal) =>
         request(
@@ -37,24 +56,22 @@ export function AdminProductsPage() {
   return (
     <section className="panel admin-panel">
       <h2>Sản phẩm</h2>
+      <p>
+        Sản phẩm nháp được quản lý tại đây và chưa hiển thị ngoài cửa hàng. Thêm
+        phiên bản/SKU rồi chuyển sang “Đang bán” khi đã sẵn sàng.
+      </p>
       <div className="admin-toolbar">
         <FormField
           label="Tìm sản phẩm"
           value={q}
-          onChange={(e) => {
-            Q(e.target.value);
-            P(1);
-          }}
+          onChange={(e) => updateFilter("q", e.target.value)}
         />
         <label>
           Trạng thái
           <select
             aria-label="Trạng thái"
             value={status}
-            onChange={(e) => {
-              S(e.target.value);
-              P(1);
-            }}
+            onChange={(e) => updateFilter("status", e.target.value)}
           >
             <option value="">Tất cả</option>
             <option value="draft">Nháp</option>
@@ -64,6 +81,11 @@ export function AdminProductsPage() {
         </label>
         {can(user, "catalog.write") && (
           <ButtonLink to="/admin/products/new">Thêm sản phẩm</ButtonLink>
+        )}
+        {(q || status || page > 1) && (
+          <ButtonLink to="/admin/products" variant="outline">
+            Xóa bộ lọc
+          </ButtonLink>
         )}
       </div>
       <AdminState result={r}>
@@ -91,7 +113,7 @@ export function AdminProductsPage() {
                   <td>
                     {p.skus.length ? money(p.skus[0].price) : "Chưa có SKU"}
                   </td>
-                  <td>{p.status}</td>
+                  <td>{productStatuses[p.status] || p.status}</td>
                   <td>
                     <ButtonLink
                       variant="outline"
@@ -105,7 +127,17 @@ export function AdminProductsPage() {
             </tbody>
           </table>
         </div>
-        <Pager meta={r.data?.meta} page={page} onChange={P} />
+        {!r.data?.data.length && (
+          <p role="status">
+            Không có sản phẩm phù hợp. Thử xóa từ khóa hoặc chọn trạng thái “Tất
+            cả”.
+          </p>
+        )}
+        <Pager
+          meta={r.data?.meta}
+          page={page}
+          onChange={(p) => updateFilter("page", p)}
+        />
       </AdminState>
     </section>
   );
@@ -113,7 +145,9 @@ export function AdminProductsPage() {
 function ProductForm({ product, onSave, busy }) {
   const [category, C] = useState(product?.categoryId || ""),
     [brand, B] = useState(product?.brandId || ""),
-    [creatingBrand, CB] = useState(false);
+    [creatingBrand, CB] = useState(false),
+    [slug, SL] = useState(product?.slug || ""),
+    [slugEdited, SE] = useState(Boolean(product));
   return (
     <form
       className="admin-form"
@@ -149,17 +183,28 @@ function ProductForm({ product, onSave, busy }) {
         label="Tên sản phẩm"
         name="name"
         defaultValue={product?.name}
+        onChange={(e) => {
+          if (!slugEdited) SL(slugify(e.target.value).slice(0, 350));
+        }}
         required
         maxLength={300}
       />
       <FormField
         label="Đường dẫn sản phẩm"
         name="slug"
-        defaultValue={product?.slug}
+        value={slug}
+        onChange={(e) => {
+          SE(true);
+          SL(e.target.value);
+        }}
         required
         pattern="[a-z0-9]+(-[a-z0-9]+)*"
         maxLength={350}
       />
+      <p>
+        Đường dẫn phải riêng cho từng sản phẩm, ví dụ: aula-f75. Sản phẩm mới
+        được tự điền đường dẫn theo tên; bạn vẫn có thể sửa.
+      </p>
       <FormField
         label="Mô tả sản phẩm"
         name="description"
@@ -205,12 +250,14 @@ export function AdminProductEditor() {
       id,
     ),
     [error, E] = useState(""),
+    [duplicateId, D] = useState(""),
     [success, M] = useState(""),
     [busy, B] = useState(false),
     [sku, S] = useState(null);
   async function save(body) {
     B(true);
     E("");
+    D("");
     M("");
     try {
       const result = await adminMutation(
@@ -222,6 +269,11 @@ export function AdminProductEditor() {
       if (fresh) navigate("/admin/products/" + result.data.id);
       else r.retry();
     } catch (e) {
+      D(
+        e.code === "PRODUCT_SLUG_CONFLICT"
+          ? e.fields?.find((f) => f.path === "slug")?.existingProductId || ""
+          : "",
+      );
       E(e.fields?.map((x) => x.message).join("; ") || e.message);
     } finally {
       B(false);
@@ -253,6 +305,11 @@ export function AdminProductEditor() {
         Danh sách sản phẩm
       </ButtonLink>
       <AdminFeedback error={error} success={success} />
+      {duplicateId && (
+        <ButtonLink variant="outline" to={"/admin/products/" + duplicateId}>
+          Mở sản phẩm đang dùng đường dẫn này
+        </ButtonLink>
+      )}
       <AdminState result={r}>
         {can(user, "catalog.write") ? (
           <ProductForm

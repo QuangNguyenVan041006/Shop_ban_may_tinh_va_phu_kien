@@ -171,6 +171,104 @@ test("inline brand conflict keeps the product draft and cancellation does not cr
     form.getByRole("button", { name: "Tạo và chọn thương hiệu", exact: true }),
   ).toHaveCount(0);
 });
+test("product slug conflict shows the existing product and corrected draft is discoverable in admin", async ({
+  page,
+}) => {
+  const token = randomBytes(4).toString("hex"),
+    name = "Bàn phím AULA F75 " + token;
+  const category = await db.category.create({
+      data: {
+        name: "Draft keyboard " + token,
+        slug: "draft-keyboard-cat-" + token,
+      },
+    }),
+    brand = await db.brand.create({
+      data: { name: "Draft AULA " + token, slug: "draft-aula-" + token },
+    });
+  const existing = await db.product.create({
+    data: {
+      name: "Existing laptop " + token,
+      slug: "existing-laptop-" + token,
+      description: "Do not overwrite",
+      categoryId: category.id,
+      brandId: brand.id,
+      status: "draft",
+    },
+  });
+  await login(page, ownerEmail);
+  await page.goto("/#/admin/products/new");
+  const form = page.getByRole("form", { name: "Thông tin sản phẩm" });
+  await choose(form, "Danh mục sản phẩm", token, category.name);
+  await choose(form, "Thương hiệu sản phẩm", token, brand.name);
+  await form.getByLabel("Tên sản phẩm", { exact: true }).fill(name);
+  await expect(
+    form.getByLabel("Đường dẫn sản phẩm", { exact: true }),
+  ).toHaveValue("ban-phim-aula-f75-" + token);
+  await form
+    .getByLabel("Đường dẫn sản phẩm", { exact: true })
+    .fill(existing.slug);
+  await form
+    .getByLabel("Mô tả sản phẩm", { exact: true })
+    .fill("Keep keyboard description after conflict");
+  await form
+    .getByLabel("Lý do thay đổi sản phẩm", { exact: true })
+    .fill("Create draft keyboard");
+  await form.getByRole("button", { name: "Lưu sản phẩm", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText(existing.name);
+  await expect(
+    page.getByRole("link", {
+      name: "Mở sản phẩm đang dùng đường dẫn này",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", "#/admin/products/" + existing.id);
+  await expect(form.getByLabel("Tên sản phẩm", { exact: true })).toHaveValue(
+    name,
+  );
+  expect(await db.product.count({ where: { name } })).toBe(0);
+  await form
+    .getByLabel("Đường dẫn sản phẩm", { exact: true })
+    .fill("keyboard-fixed-" + token);
+  await form.getByRole("button", { name: "Lưu sản phẩm", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Chi tiết sản phẩm", exact: true }),
+  ).toBeVisible();
+  const saved = await db.product.findUniqueOrThrow({
+    where: { slug: "keyboard-fixed-" + token },
+  });
+  expect(saved.status).toBe("draft");
+  expect(
+    (await page.request.get("/api/v1/products/" + saved.slug)).status(),
+  ).toBe(404);
+  await page.goto("/#/admin/products?status=draft&q=" + saved.slug);
+  await expect(
+    page.locator("tbody tr").filter({ hasText: name }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Trạng thái", { exact: true })).toHaveValue(
+    "draft",
+  );
+  await page.reload();
+  await expect(
+    page.locator("tbody tr").filter({ hasText: name }),
+  ).toBeVisible();
+  await page.getByLabel("Trạng thái", { exact: true }).selectOption("active");
+  await expect(
+    page.getByText(
+      "Không có sản phẩm phù hợp. Thử xóa từ khóa hoặc chọn trạng thái “Tất cả”.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Xóa bộ lọc", exact: true }).click();
+  await expect(page.getByLabel("Tìm sản phẩm", { exact: true })).toHaveValue(
+    "",
+  );
+  await expect(
+    page.locator("tbody tr").filter({ hasText: name }),
+  ).toBeVisible();
+  expect(
+    (await db.product.findUniqueOrThrow({ where: { id: existing.id } }))
+      .description,
+  ).toBe("Do not overwrite");
+});
 async function login(page, email) {
   await page.goto("/");
   await page

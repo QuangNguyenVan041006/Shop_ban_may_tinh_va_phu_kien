@@ -44,6 +44,24 @@ export async function saveProduct(
     await checkReferences(tx, data);
     const old = id ? await tx.product.findUnique({ where: { id } }) : null;
     if (id) requireVersion(old, expectedVersion);
+    const duplicate = await tx.product.findUnique({
+      where: { slug: data.slug },
+      select: { id: true, name: true, status: true },
+    });
+    if (duplicate && duplicate.id !== id)
+      throw new AppError(
+        409,
+        "PRODUCT_SLUG_CONFLICT",
+        `Đường dẫn “${data.slug}” đã được dùng cho sản phẩm “${duplicate.name}”. Hãy chọn đường dẫn khác cho sản phẩm mới.`,
+        [
+          {
+            path: "slug",
+            message: `Đường dẫn “${data.slug}” đã được dùng cho sản phẩm “${duplicate.name}”. Hãy chọn đường dẫn khác cho sản phẩm mới.`,
+            existingProductId: duplicate.id,
+            existingProductStatus: duplicate.status,
+          },
+        ],
+      );
     if (
       old &&
       old.categoryId !== data.categoryId &&

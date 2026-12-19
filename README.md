@@ -30,6 +30,8 @@ Checkout chưa cấu hình sẽ trả `CHECKOUT_NOT_CONFIGURED`; xem cách nạp
 
 Thêm sản phẩm: ô tìm thương hiệu chỉ lọc dữ liệu đã có. Nếu chưa có, dùng **Thêm thương hiệu → Tạo và chọn thương hiệu** ngay tại form; hệ thống chọn thương hiệu mới và giữ các thông tin sản phẩm đang nhập. Mỗi phiên bản/màu/switch có thể dùng SKU riêng.
 
+Đường dẫn sản phẩm phải duy nhất (ví dụ `aula-f75`); form tự gợi ý theo tên sản phẩm mới. Nếu trùng, lỗi chỉ rõ sản phẩm đang dùng đường dẫn và có liên kết mở bản đó. Bản nháp xem tại **Quản trị → Sản phẩm → Trạng thái: Nháp**; bộ lọc/từ khóa được giữ trong URL khi tải lại. Bản nháp chưa xuất hiện ngoài cửa hàng.
+
 ## Dữ liệu và chế độ phát triển
 
 `npm run db:seed` tạo 6 sản phẩm mẫu có nhãn phát triển, 4 banner và 1 collection trong database local; tồn mẫu bằng 0, không dùng làm hàng thật. Seed lặp không reset giá/tồn đã sửa và bị từ chối ngoài development/test/local database được phép.
