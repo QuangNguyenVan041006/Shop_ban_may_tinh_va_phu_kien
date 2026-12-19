@@ -1,5 +1,9 @@
 ﻿import React, { useState, useEffect } from "react";
-import { Routes, Route, NavLink } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import {
+  AdminLayout,
+  AdminOverview,
+} from "../components/admin/AdminLayout.jsx";
 import { UserManagement } from "../components/account/UserManagement.jsx";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { request } from "../services/http.js";
@@ -71,50 +75,10 @@ export function AdminPage() {
         </PageState>
       </>
     );
-  const user = r.data,
-    menu = [
-      ["Sản phẩm", "/admin/products", "catalog.read"],
-      ["Bài viết và chính sách", "/admin/content", "content.write"],
-      ["Banner", "/admin/banners", "content.write"],
-      ["Bộ sưu tập ưu đãi", "/admin/deals", "content.write"],
-      ["Duyệt đánh giá", "/admin/reviews", "content.write"],
-      ["Cài đặt email", "/admin/email-settings", "email.configure"],
-      ["Danh mục", "/admin/categories", "catalog.read"],
-      ["Thương hiệu", "/admin/brands", "catalog.read"],
-      ["Thông số", "/admin/specifications", "catalog.read"],
-      ["Kho hàng", "/admin/inventory", "inventory.read"],
-      ["Đơn hàng", "/admin/orders", "orders.read"],
-      ["Cài đặt thanh toán", "/admin/payment-settings", "payments.configure"],
-      ["Thanh toán", "/admin/payments", "payments.reconcile"],
-      ["Ưu đãi", "/admin/promotions", "promotions.write"],
-      ["Vận đơn", "/admin/shipments", "orders.read"],
-      ["Hậu mãi", "/admin/after-sales", "support.read"],
-      [
-        "Giao hàng & chính sách",
-        "/admin/shipping-policy",
-        "shipping.configure",
-      ],
-      ["Báo cáo", "/admin/reports", "reports.read"],
-      ["Tài khoản", "/admin/users", "users.manage"],
-    ];
+  const user = r.data;
   return (
     <AdminContext.Provider value={user}>
-      <div className="admin-shell">
-        <header className="admin-title">
-          <h1 className="heading">Quản trị cửa hàng</h1>
-          <p>
-            {user.name} · {user.roles.join(", ")}
-          </p>
-        </header>
-        <nav className="admin-nav" aria-label="Điều hướng quản trị">
-          {menu
-            .filter(([, , p]) => user.permissions.includes(p))
-            .map(([label, to]) => (
-              <NavLink key={to} to={to}>
-                {label}
-              </NavLink>
-            ))}
-        </nav>
+      <AdminLayout user={user}>
         <div className="admin-content">
           <Routes>
             {["content", "banners", "deals"].map((kind) => (
@@ -224,15 +188,7 @@ export function AdminPage() {
                 </AdminGate>
               }
             />
-            <Route
-              index
-              element={
-                <section className="panel formpanel">
-                  <h2>Bàn làm việc</h2>
-                  <p>Chọn mục quản lý trong thanh điều hướng.</p>
-                </section>
-              }
-            />
+            <Route index element={<AdminOverview user={user} />} />
             <Route
               path="products"
               element={
@@ -306,7 +262,7 @@ export function AdminPage() {
             />
           </Routes>
         </div>
-      </div>
+      </AdminLayout>
     </AdminContext.Provider>
   );
 }

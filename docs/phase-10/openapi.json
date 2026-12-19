@@ -16912,7 +16912,7 @@
       "get": {
         "operationId": "phase8getadminbanktransfers",
         "summary": "Bank inbox and unresolved exception queue",
-        "description": "Permission: payments.reconcile. ",
+        "description": "Permission payments.reconcile required. Search, filter and sort bank transactions; returns paginated rows with related payment/order identifiers and meta.summary across all filtered rows in the same database snapshot. totalAmount is transaction volume, not account balance.",
         "security": [
           {
             "LocalSession": []
@@ -16945,8 +16945,13 @@
             "name": "status",
             "in": "query",
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "enum": [
+                "reconciled",
+                "needs_review"
+              ]
+            },
+            "description": "Raw transaction status, or aggregate reconciled/needs_review group."
           },
           {
             "name": "direction",
@@ -16956,6 +16961,51 @@
                 "in",
                 "out"
               ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Case-insensitive provider/reference/content/payment reference or order number search."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Inclusive start of Vietnam calendar day (UTC+07:00)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Inclusive end of Vietnam calendar day (UTC+07:00); must not precede from."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "date_desc",
+                "date_asc",
+                "amount_desc",
+                "amount_asc",
+                "reference_asc",
+                "reference_desc",
+                "order_asc",
+                "order_desc"
+              ],
+              "default": "date_desc"
             }
           }
         ],
@@ -16969,7 +17019,39 @@
                   "properties": {
                     "data": {},
                     "meta": {
-                      "type": "object"
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer"
+                        },
+                        "pageSize": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "totalPages": {
+                          "type": "integer"
+                        },
+                        "summary": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer"
+                            },
+                            "totalAmount": {
+                              "type": "integer",
+                              "description": "Sum of transaction values in VND, including incoming and outgoing volume."
+                            },
+                            "reconciled": {
+                              "type": "integer"
+                            },
+                            "needsReview": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }

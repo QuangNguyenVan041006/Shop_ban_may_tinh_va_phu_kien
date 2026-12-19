@@ -203,6 +203,84 @@ spec.paths["/admin/payment-settings"].put.description +=
   " Manual mode requires an existing uploaded QR image when enabled, no SePay keys; version and owner permissions are enforced. Existing orders keep their original image snapshot.";
 spec.paths["/orders/{id}/payment-link"].post.description +=
   " For manual_qr payments returns the stored company QR image, order amount/reference and confirmationMode=manual; displaying the image does not mark the order paid.";
+const bankList = spec.paths["/admin/bank-transfers"].get;
+bankList.description =
+  "Permission payments.reconcile required. Search, filter and sort bank transactions; returns paginated rows with related payment/order identifiers and meta.summary across all filtered rows in the same database snapshot. totalAmount is transaction volume, not account balance.";
+bankList.parameters = bankList.parameters.filter(
+  (parameter) => !["q", "from", "to", "sort"].includes(parameter.name),
+);
+bankList.parameters.push(
+  {
+    name: "q",
+    in: "query",
+    schema: { type: "string", maxLength: 200 },
+    description:
+      "Case-insensitive provider/reference/content/payment reference or order number search.",
+  },
+  ...["from", "to"].map((name) => ({
+    name,
+    in: "query",
+    schema: { type: "string", format: "date" },
+    description:
+      name === "from"
+        ? "Inclusive start of Vietnam calendar day (UTC+07:00)."
+        : "Inclusive end of Vietnam calendar day (UTC+07:00); must not precede from.",
+  })),
+  {
+    name: "sort",
+    in: "query",
+    schema: {
+      type: "string",
+      enum: [
+        "date_desc",
+        "date_asc",
+        "amount_desc",
+        "amount_asc",
+        "reference_asc",
+        "reference_desc",
+        "order_asc",
+        "order_desc",
+      ],
+      default: "date_desc",
+    },
+  },
+);
+const bankStatus = bankList.parameters.find(
+  (parameter) => parameter.name === "status",
+);
+if (bankStatus) {
+  bankStatus.schema.enum = [
+    ...new Set([
+      ...(bankStatus.schema.enum || []),
+      "reconciled",
+      "needs_review",
+    ]),
+  ];
+  bankStatus.description =
+    "Raw transaction status, or aggregate reconciled/needs_review group.";
+}
+bankList.responses["200"].content["application/json"].schema.properties.meta = {
+  type: "object",
+  properties: {
+    page: { type: "integer" },
+    pageSize: { type: "integer" },
+    total: { type: "integer" },
+    totalPages: { type: "integer" },
+    summary: {
+      type: "object",
+      properties: {
+        total: { type: "integer" },
+        totalAmount: {
+          type: "integer",
+          description:
+            "Sum of transaction values in VND, including incoming and outgoing volume.",
+        },
+        reconciled: { type: "integer" },
+        needsReview: { type: "integer" },
+      },
+    },
+  },
+};
 fs.mkdirSync("docs/phase-10", { recursive: true });
 fs.writeFileSync(
   "docs/phase-10/openapi.json",

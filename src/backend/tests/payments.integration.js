@@ -941,6 +941,94 @@ test("paid QR orders can be packed and generate non-COD carrier requests", async
   assert.equal(shipment.requestSnapshot.ORDER_PAYMENT, 1);
 });
 
+test("bank dashboard aggregates all filtered rows and supports order search, Vietnam dates, sorting and permissions", async () => {
+  const tag = "dashboard-" + suffix,
+    f = await order();
+  const accepted = await receive(f, { content: tag + " " + f.p.reference });
+  assert.equal(accepted.row.status, "accepted");
+  for (const [direction, amount] of [
+    ["in", 200000],
+    ["out", 50000],
+  ]) {
+    const row = await ingestBankTransfer(
+      db,
+      { ...config, SEPAY_ENV: "sandbox" },
+      normalizeWebhook(
+        transfer(f, {
+          id: randomUUID(),
+          content: tag + " unlinked",
+          transferType: direction,
+          transferAmount: amount,
+          transactionDate: bankTime(new Date(Date.now() - 86400000)),
+        }),
+      ),
+      "api",
+    );
+    await processBankTransfer(db, config, row.id);
+  }
+  const list = ok(
+    await owner
+      .get("/api/v1/admin/bank-transfers")
+      .query({ q: tag, pageSize: 1, sort: "amount_desc" }),
+  );
+  assert.equal(list.length, 1);
+  assert.equal(list[0].amount, 200000);
+  const response = await owner
+    .get("/api/v1/admin/bank-transfers")
+    .query({ q: tag, pageSize: 1 });
+  assert.deepEqual(response.body.meta.summary, {
+    total: 3,
+    totalAmount: 380000,
+    reconciled: 1,
+    needsReview: 2,
+  });
+  assert.equal(response.body.meta.totalPages, 3);
+  const linked = ok(
+    await owner.get("/api/v1/admin/bank-transfers").query({ q: f.o.number }),
+  );
+  assert.equal(linked.length, 1);
+  assert.equal(linked[0].payment.order.number, f.o.number);
+  assert.equal(
+    ok(
+      await owner
+        .get("/api/v1/admin/bank-transfers")
+        .query({ q: tag, status: "reconciled" }),
+    ).length,
+    1,
+  );
+  assert.equal(
+    ok(
+      await owner
+        .get("/api/v1/admin/bank-transfers")
+        .query({ q: tag, status: "needs_review" }),
+    ).length,
+    2,
+  );
+  const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+  assert.equal(
+    ok(
+      await owner
+        .get("/api/v1/admin/bank-transfers")
+        .query({ q: tag, from: today, to: today }),
+    ).length,
+    1,
+  );
+  for (const sort of ["reference_asc", "order_asc", "amount_asc"])
+    ok(await owner.get("/api/v1/admin/bank-transfers").query({ q: tag, sort }));
+  assert.equal(
+    (await buyer.get("/api/v1/admin/bank-transfers").query({ q: tag })).status,
+    403,
+  );
+  assert.equal(
+    (
+      await owner
+        .get("/api/v1/admin/bank-transfers")
+        .query({ from: "2026-02-30" })
+    ).status,
+    422,
+  );
+});
+
 test("uploaded company QR needs no SePay keys, appears before checkout and stays unpaid with immutable image per order", async () => {
   const manual = {
     mode: "manual",

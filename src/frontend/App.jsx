@@ -54,12 +54,14 @@ const BuildPCPage = lazy(() =>
 
 function App() {
   const location = useLocation();
+  const adminRoute =
+    location.pathname === "/admin" || location.pathname.startsWith("/admin/");
   const { notice, modal, setModal } = useStore();
   const closeModal = useCallback(() => setModal(""), [setModal]);
 
   return (
     <>
-      <Header />
+      {!adminRoute && <Header />}
       <ScrollToTop />
       <RouteMetadata />
       <a
@@ -72,14 +74,18 @@ function App() {
       >
         Đến nội dung chính
       </a>
-      {import.meta.env.DEV && (
+      {import.meta.env.DEV && !adminRoute && (
         <div className="development-notice">
           {useMockData
             ? "Chế độ mock • Dữ liệu tham khảo, không phải hàng kinh doanh"
             : "Môi trường phát triển • Dữ liệu API cần được kiểm duyệt trước khi mở bán"}
         </div>
       )}
-      <main className="wrap" id="main-content" tabIndex={-1}>
+      <main
+        className={adminRoute ? "admin-root" : "wrap"}
+        id="main-content"
+        tabIndex={-1}
+      >
         <RouteBoundary key={location.pathname}>
           <Suspense fallback={<div role="status">Đang tải trang…</div>}>
             <Routes>
@@ -128,7 +134,7 @@ function App() {
           </Suspense>
         </RouteBoundary>
       </main>
-      <Footer />
+      {!adminRoute && <Footer />}
       {notice && (
         <div role="status" className="toast">
           {notice}

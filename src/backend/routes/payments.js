@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { AppError } from "../utils/app-error.js";
-import { sendData } from "../utils/response.js";
+import { sendData, jsonSafe } from "../utils/response.js";
+import {
+  bankTransfersQuery,
+  bankTransferFilters,
+  bankTransferOrderBy,
+  reconciledBankStates,
+} from "../validators/bank-transfers.js";
 import {
   validate,
   uuidSchema,
@@ -286,45 +292,47 @@ export function paymentRoutes(router, db, sessions) {
       ),
   );
   router.get("/admin/bank-transfers", auth, perm, async (req, res) => {
-    const { page, pageSize, status, direction } = validate(
-        paginationSchema
-          .extend({
-            status: z
-              .enum([
-                "pending",
-                "accepted",
-                "late",
-                "unmatched",
-                "amount_mismatch",
-                "wrong_account",
-                "invalid_date",
-                "duplicate",
-                "duplicate_credit",
-                "debit",
-                "refund_recorded",
-                "exception_refunded",
-                "exception_refund",
-              ])
-              .optional(),
-            direction: z.enum(["in", "out"]).optional(),
-          })
-          .strict(),
-        req.query,
-      ),
-      where = {
-        ...(status ? { status } : {}),
-        ...(direction ? { direction } : {}),
-      };
-    const [rows, total] = await db.$transaction([
-      db.bankTransfer.findMany({
-        where,
-        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
-        skip: (page - 1) * pageSize,
-        take: pageSize,
-      }),
-      db.bankTransfer.count({ where }),
-    ]);
-    sendData(res, rows, 200, pageMeta(page, pageSize, total));
+    const input = validate(bankTransfersQuery, req.query),
+      where = bankTransferFilters(input);
+    const [rows, total, amount, groups] = await db.$transaction(
+      [
+        db.bankTransfer.findMany({
+          where,
+          orderBy: bankTransferOrderBy(input.sort),
+          skip: (input.page - 1) * input.pageSize,
+          take: input.pageSize,
+          include: {
+            payment: {
+              select: {
+                id: true,
+                reference: true,
+                order: { select: { id: true, number: true } },
+              },
+            },
+          },
+        }),
+        db.bankTransfer.count({ where }),
+        db.bankTransfer.aggregate({ where, _sum: { amount: true } }),
+        db.bankTransfer.groupBy({
+          by: ["status"],
+          where,
+          _count: { _all: true },
+        }),
+      ],
+      { isolationLevel: "RepeatableRead" },
+    );
+    const reconciled = groups
+      .filter((g) => reconciledBankStates.includes(g.status))
+      .reduce((n, g) => n + g._count._all, 0);
+    sendData(res, rows, 200, {
+      ...pageMeta(input.page, input.pageSize, total),
+      summary: {
+        total,
+        totalAmount: jsonSafe(amount._sum.amount || 0n),
+        reconciled,
+        needsReview: total - reconciled,
+      },
+    });
   });
   router.post(
     "/admin/bank-transfers/import",

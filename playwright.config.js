@@ -44,10 +44,19 @@ export default defineConfig({
         "cart-card.spec.js",
         "account-password.spec.js",
         "checkout-payment.spec.js",
+        "admin-workspace.spec.js",
       ],
       use: {
         baseURL: "http://127.0.0.1:4175",
         viewport: { width: 1440, height: 1000 },
+      },
+    },
+    {
+      name: "admin-mobile",
+      testMatch: "admin-workspace.spec.js",
+      use: {
+        baseURL: "http://127.0.0.1:4175",
+        viewport: { width: 390, height: 844 },
       },
     },
   ],
