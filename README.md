@@ -34,6 +34,10 @@ Thêm sản phẩm: ô tìm thương hiệu chỉ lọc dữ liệu đã có. N�
 
 ## Dữ liệu và chế độ phát triển
 
+### Tài khoản demo công khai
+
+Chạy `npm run accounts:demo -- --apply` để tạo 6 tài khoản local cho các vai trò owner, admin, sales, warehouse, support và customer. Email, mật khẩu demo và phạm vi quyền nằm trong [Tài khoản demo](docs/demo-accounts.md). Script không ghi đè tài khoản có sẵn và không chạy ngoài database local development/test.
+
 `npm run db:seed` tạo 6 sản phẩm mẫu có nhãn phát triển, 4 banner và 1 collection trong database local; tồn mẫu bằng 0, không dùng làm hàng thật. Seed lặp không reset giá/tồn đã sửa và bị từ chối ngoài development/test/local database được phép.
 
 Copy `.env.example` sang `.env.local` nếu cần đổi cấu hình frontend. `VITE_DATA_SOURCE=api` là mặc định. Chỉ đặt `mock` trong dev khi muốn xem bộ giao diện clone/fixture cũ; production luôn dùng API và không fallback dữ liệu giả khi API lỗi.
