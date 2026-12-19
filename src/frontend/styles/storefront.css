@@ -476,6 +476,10 @@ header {
 .buybutton:hover {
   color: var(--color-primary);
 }
+.buybutton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 .producttooltip {
   display: none;
   position: absolute;

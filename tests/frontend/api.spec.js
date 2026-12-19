@@ -81,7 +81,7 @@ test("production sends filters to server and renders canonical product URL", asy
     "href",
     "#/product/real-product",
   );
-  await expect(page.locator(".buybutton")).toBeDisabled();
+  await expect(page.locator(".buybutton")).toBeEnabled();
 });
 test("production login obtains CSRF and reports backend validation errors", async ({
   page,

@@ -96,9 +96,18 @@ function imageFor(candidate, categorySlug) {
       return candidate;
   }
   const slot = fallback[categorySlug]?.slot;
-  return slot === undefined
+  const asset = {
+    7: "cooler",
+    8: "case",
+    9: "psu",
+    11: "keyboard",
+    12: "mouse",
+    13: "headset",
+    15: "chair",
+  }[slot];
+  return asset === undefined
     ? "/assets/development-catalog.svg"
-    : `/assets/local-display-device-${slot}.svg`;
+    : `/assets/local-catalog-${asset}.webp`;
 }
 function choices(category) {
   const seen = new Set();
