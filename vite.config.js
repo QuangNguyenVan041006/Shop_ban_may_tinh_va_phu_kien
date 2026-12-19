@@ -3,6 +3,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
     server: {
+      port: 5173,
+      strictPort: true,
       proxy: {
         "/media": {
           target: env.BACKEND_PROXY_TARGET || "http://127.0.0.1:3001",

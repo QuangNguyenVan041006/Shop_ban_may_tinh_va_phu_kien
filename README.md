@@ -24,6 +24,8 @@ Setup tạo credential local ngẫu nhiên trong `src/backend/.env` được Git
 
 `npm run dev` vẫn chỉ chạy frontend; cần backend chạy ở terminal khác bằng `npm run dev:backend`. Frontend mặc định dùng API, Vite proxy `/api` tới cổng 3001.
 
+Frontend dev cố định cổng **5173** (`strictPort`). Nếu cổng đang dùng, mở instance hiện có hoặc dừng terminal cũ; Vite sẽ không tự đổi sang 5174 vì cổng đó không nằm trong origin backend được phép và làm các thao tác đăng nhập/đăng xuất bị từ chối.
+
 Checkout chưa cấu hình sẽ trả `CHECKOUT_NOT_CONFIGURED`; xem cách nạp chính sách đã duyệt và chạy tác vụ hết hạn tại [Phase 5](docs/phase-5/README.md). Seed không tự bật phí mẫu hoặc mở bán COD.
 
 ## Dữ liệu và chế độ phát triển
