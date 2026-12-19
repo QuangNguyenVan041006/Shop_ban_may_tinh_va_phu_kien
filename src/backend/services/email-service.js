@@ -49,7 +49,7 @@ export async function renderEmail(db, config, runtime, event) {
       : event.payload;
   if (payload.channel && payload.channel !== "email") return null;
   let to = encrypted ? payload.to : null,
-    lines = [];
+    lines;
   if (event.type === "order.access-code") {
     const ch = await db.orderChallenge.findUnique({
       where: { id: event.aggregateId },
@@ -302,7 +302,7 @@ export function startEmailWorker({ db, config, logger }) {
     running = null;
   const tick = () => {
     if (stopped || running) return;
-    running = dispatchEmails(db, config)
+    running = dispatchEmails(db, config, {limit:1})
       .catch((e) =>
         logger.error(
           { errorCode: e.code || "EMAIL_WORKER_ERROR" },

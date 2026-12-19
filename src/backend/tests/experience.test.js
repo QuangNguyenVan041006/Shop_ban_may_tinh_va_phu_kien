@@ -4,7 +4,6 @@ import { validateCompatibility } from "../services/build-compatibility.js";
 import {
   compatibilitySchema,
   selectionSchema,
-  bannerInput,
 } from "../validators/experience.js";
 import { sendResend } from "../services/email-service.js";
 export function completeParts() {

@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { request } from "../services/http.js";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { PageState } from "../components/common/PageState.jsx";
+import { usePageMetadata } from '../components/common/RouteMetadata.jsx';
 export function ContentPage() {
   const { slug } = useParams(),
     [sp, setSp] = useSearchParams(),
@@ -18,6 +19,7 @@ export function ContentPage() {
       ),
     slug || kind + ":" + page,
   );
+  usePageMetadata(slug?r.data?.data?.title:null,slug?r.data?.data?.excerpt:null);
   if (r.loading) return <PageState kind="loading" />;
   if (r.error)
     return (

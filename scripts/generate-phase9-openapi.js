@@ -36,7 +36,6 @@ const obj = (properties, required = Object.keys(properties)) => ({
   }),
   str = { type: "string" },
   uuid = { type: "string", format: "uuid" },
-  int = { type: "integer" },
   bool = { type: "boolean" },
   ref = (name) => ({ $ref: "#/components/schemas/" + name });
 spec.components.schemas.BuildCartInput = obj(

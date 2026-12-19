@@ -21,7 +21,7 @@ export function internalTarget(value) {
     if (
       !decoded.startsWith("/") ||
       decoded.startsWith("//") ||
-      /[\\\u0000-\u001f]/.test(decoded)
+      (decoded.includes('\\') || [...decoded].some(c=>c.charCodeAt(0)<32))
     )
       return null;
     const url = new URL(value, "https://store.invalid");

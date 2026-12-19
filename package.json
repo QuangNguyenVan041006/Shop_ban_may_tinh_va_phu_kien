@@ -4,6 +4,16 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "local:stage": "node scripts/local-stage.js",
+    "local:backup": "node scripts/local-backup.js backup",
+    "local:restore": "node scripts/local-backup.js restore",
+    "local:restore:check": "node scripts/check-local-restore.js",
+    "local:isolation": "node scripts/check-local-isolation.js",
+    "local:load": "node scripts/local-load-test.js",
+    "check:build": "node scripts/check-build.js",
+    "test:local": "playwright test --config playwright.local.config.js",
+    "verify:local": "node scripts/verify-local.js",
+    "lint": "eslint . --max-warnings=0",
     "payments:reconcile": "node scripts/reconcile-payments.js",
     "shipping:process-webhooks": "node scripts/process-carrier-webhooks.js",
     "dev": "vite",
@@ -44,14 +54,18 @@
     "pino": "10.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "7.18.8",
     "sharp": "0.35.6",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@playwright/test": "^1.66.0",
     "autoprefixer": "^10.4.20",
     "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
     "postcss": "^8.4.49",
     "prisma": "7.10.1",
     "supertest": "7.3.2",
@@ -60,5 +74,8 @@
   },
   "engines": {
     "node": "^24.11.0 || ^26.0.0"
+  },
+  "overrides": {
+    "effect": "3.22.6"
   }
 }

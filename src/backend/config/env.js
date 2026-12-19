@@ -12,6 +12,8 @@ const origin = z
     }
   }, "Must be an HTTP(S) origin without path/trailing slash");
 const schema = z.object({
+  OPS_TOKEN: z.string().min(32).max(500).optional(),
+  SHOP_CHECKOUT_ENABLED: z.enum(['true','false']).default('true').transform(v=>v==='true'),
   ONLINE_HOLD_SECONDS: z.coerce.number().int().min(300).max(3600).default(900),
   VTP_ENABLED: z
     .enum(["true", "false"])

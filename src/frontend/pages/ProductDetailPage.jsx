@@ -14,10 +14,12 @@ import { useStore } from "../context/StoreContext.jsx";
 import { money } from "../utils/money.js";
 import { useMockData } from "../config/runtime.js";
 import { ProductEngagement } from "../components/products/ProductEngagement.jsx";
+import { usePageMetadata } from '../components/common/RouteMetadata.jsx';
 export function ProductDetailPage() {
   const { id } = useParams(),
     navigate = useNavigate();
   const result = useAsyncResource((signal) => getProduct(id, signal), id);
+  usePageMetadata(result.data?.data?.name);
   const related = useAsyncResource(
     (signal) => getRelatedProducts(id, signal),
     id,

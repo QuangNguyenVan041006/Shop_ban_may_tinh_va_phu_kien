@@ -110,7 +110,7 @@ export function sessionService(db, config) {
       } else {
         const token = randomBytes(32).toString("base64url");
         csrfToken = hashToken(token + ":csrf", config.SESSION_SECRET);
-        session = await db.session.create({
+        await db.session.create({
           data: {
             kind: "guest",
             tokenHash: digest(token),

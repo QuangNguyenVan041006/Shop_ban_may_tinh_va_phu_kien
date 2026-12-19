@@ -11,13 +11,31 @@ import { originGuard } from "./middlewares/security.js";
 import { errorHandler, notFound } from "./middlewares/error-handler.js";
 import { sessionService } from "./services/session-service.js";
 import { createRoutes } from "./routes/index.js";
+import {
+  createOperationalMetrics,
+  opsGuard,
+  operationalSummary,
+} from "./services/operations-service.js";
 export function createApp({ db, config, logger, state = { stopping: false } }) {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", config.TRUST_PROXY_HOPS);
   app.use(requestContext(logger));
   app.use(helmet());
-  app.use("/api/v1/payment-webhooks", paymentCallbacks(db,config));
+  const metrics = createOperationalMetrics();
+  app.use(metrics.middleware);
+  app.get("/api/v1/ops/metrics", opsGuard(config), (req, res) =>
+    res
+      .set("Cache-Control", "no-store")
+      .type("text/plain")
+      .send(metrics.render()),
+  );
+  app.get("/api/v1/ops/summary", opsGuard(config), async (req, res) =>
+    res
+      .set("Cache-Control", "no-store")
+      .json({ data: await operationalSummary(db) }),
+  );
+  app.use("/api/v1/payment-webhooks", paymentCallbacks(db, config));
   // Carrier authentication is independent from browser Origin/CSRF/session cookies.
   app.use("/api/v1/webhooks", carrierWebhookRoutes(db, config));
   app.use(originGuard(config));
@@ -27,7 +45,12 @@ export function createApp({ db, config, logger, state = { stopping: false } }) {
         cb(null, origin ? config.allowedOrigins.includes(origin) : false),
       credentials: true,
       exposedHeaders: ["X-Request-Id"],
-      allowedHeaders: ["Content-Type", "X-CSRF-Token", "Idempotency-Key", "If-Match"],
+      allowedHeaders: [
+        "Content-Type",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match",
+      ],
       methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     }),
   );

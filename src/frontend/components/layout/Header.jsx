@@ -13,7 +13,6 @@ import {
   MapPin,
   Monitor,
   Headphones,
-  X,
 } from "lucide-react";
 import { CategoryMenu } from "./CategoryMenu.jsx";
 import { SearchSuggestions } from "./SearchSuggestions.jsx";

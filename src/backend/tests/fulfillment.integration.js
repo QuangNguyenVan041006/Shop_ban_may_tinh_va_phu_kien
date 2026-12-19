@@ -3,11 +3,9 @@ import assert from "node:assert/strict";
 import { randomUUID, randomBytes } from "node:crypto";
 import request from "supertest";
 import {
-  prepareShipment,
   shipmentAction,
   processCarrierWebhooks,
 } from "../services/fulfillment-service.js";
-import { createServiceCase } from "../services/aftersales-service.js";
 import { getConfig } from "../config/env.js";
 import { createDatabase } from "../database/client.js";
 import { createApp } from "../app.js";
@@ -932,7 +930,7 @@ test("carrier return requires a receiving case and inspection; marking returned 
   let s = await attached(f);
   ok(await transition(owner, f.order.id, "shipping", 4));
   s = ok(await shipAct(s, "event", { status: "returning" }));
-  s = ok(await shipAct(s, "event", { status: "returned" }));
+  ok(await shipAct(s, "event", { status: "returned" }));
   const reservation = await db.reservation.findFirstOrThrow({
       where: { orderId: f.order.id },
     }),
@@ -970,22 +968,7 @@ test("carrier return requires a receiving case and inspection; marking returned 
     ).onHand,
     8,
   );
-  c = ok(
-    await caseAct(
-      c,
-      "inspect",
-      {
-        receipts: [
-          {
-            balanceId: reservation.balanceId,
-            quantity: 2,
-            disposition: "saleable",
-          },
-        ],
-      },
-      warehouseUser,
-    ),
-  );
+  ok(await caseAct(c, "inspect", {receipts:[{balanceId:reservation.balanceId,quantity:2,disposition:'saleable'}]}, warehouseUser));
   assert.equal(
     (
       await db.inventoryBalance.findUnique({

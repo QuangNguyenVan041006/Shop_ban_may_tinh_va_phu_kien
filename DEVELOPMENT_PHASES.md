@@ -323,33 +323,35 @@ Từng tính năng có phạm vi nghiệm thu riêng. Build PC không báo chắ
 
 ## 13. Phase 10 — Nghiệm thu, triển khai và vận hành
 
+**Phạm vi đã chốt: chỉ chạy local, mức thử 50 người đồng thời.** Phần nghiệm thu/vận hành local đã có [tài liệu Phase 10](docs/phase-10/README.md), lệnh `npm run verify:local`, staging HTTPS loopback, backup/restore mã hóa và monitor. Không triển khai VPS/domain hoặc CI cloud. Các tiêu chí phát hành kinh doanh bên dưới là checklist tương lai, không phải điều kiện hoàn thành bản local.
+
 ### Kiểm thử frontend
 
-- [ ] Luồng tìm kiếm → sản phẩm → giỏ → checkout → đơn hàng.
-- [ ] Đăng nhập, phiên hết hạn, form lỗi, API chậm/mất kết nối và gửi lại yêu cầu.
-- [ ] Desktop/mobile, bàn phím, focus modal, trang rỗng và ảnh lỗi.
-- [ ] Kiểm tra bundle, ảnh, lazy loading và tải trang trên mạng chậm.
+- [x] Luồng tìm kiếm → sản phẩm → giỏ → checkout → đơn hàng.
+- [x] Đăng nhập, phiên hết hạn, form lỗi, API chậm/mất kết nối và gửi lại yêu cầu.
+- [x] Desktop/mobile, bàn phím, focus modal, trang rỗng và ảnh lỗi.
+- [x] Kiểm tra ngân sách bundle, ảnh, route lazy loading, title/description, fallback lỗi và tải chunk chậm.
 
 ### Kiểm thử backend
 
-- [ ] Integration test tài khoản, quyền sở hữu, quyền admin và validation.
-- [ ] Test transaction đơn hàng, tồn kho cạnh tranh, retry/idempotency và hoàn kho.
-- [ ] Kiểm tra migration trên database trống và database đã có dữ liệu.
-- [ ] Kiểm tra giới hạn request, truy vấn đầu vào, upload và log không lộ thông tin nhạy cảm.
+- [x] Integration test tài khoản, quyền sở hữu, quyền admin và validation.
+- [x] Test transaction đơn hàng, tồn kho cạnh tranh, retry/idempotency và hoàn kho.
+- [x] Kiểm tra đủ 13 migration trên database trống và chạy lặp trên database đã có dữ liệu.
+- [x] Kiểm tra giới hạn request, truy vấn đầu vào, upload và log dùng route template để không lộ token URL.
 
-### Triển khai
+### Cấu hình chạy local
 
-- [ ] Tạo môi trường development, staging, production và biến môi trường riêng.
-- [ ] CI chạy lint, build và các test quan trọng trước khi phát hành.
-- [ ] Cấu hình domain, HTTPS, reverse proxy, CORS và health check.
-- [ ] Giữ HashRouter nếu tiếp tục mô hình hiện tại; nếu chuyển BrowserRouter phải cấu hình fallback route trên hosting.
-- [ ] Không đưa secret backend vào biến `VITE_*` vì các giá trị này được đóng gói cho trình duyệt.
-- [ ] Cấu hình backup database, lưu ảnh bền vững và thực hành phục hồi.
-- [ ] Có log lỗi, cảnh báo downtime, hướng dẫn rollback và tài khoản vận hành.
-- [ ] Chuẩn hóa ảnh, nội dung, liên hệ, chính sách và cấu hình email cho website thực tế.
-- [ ] Nếu cần SEO sản phẩm, đánh giá cách render/prerender thay vì chỉ đổi router; có title, mô tả và sitemap phù hợp.
+- [x] Development/test và staging local riêng; staging chạy bản build với `NODE_ENV=production`, không dùng chung database/ảnh/secret dev.
+- [x] Pipeline local tự động chạy lint, audit, schema, unit, integration, build, kiểm bundle/secret và các bộ browser tuần tự; CI cloud không áp dụng theo yêu cầu chỉ local.
+- [x] HTTPS nội bộ, reverse proxy, CORS, CSP, health/readiness và cookie Secure; chỉ publish web trên `127.0.0.1`.
+- [x] Giữ HashRouter; có route error boundary, không fallback HTML cho file asset bị thiếu.
+- [x] Secret backend dùng file riêng/Docker secrets; kiểm bundle không chứa credential backend hoặc dữ liệu mock đang hoạt động.
+- [x] Backup database + ảnh + secret có mã hóa/xác thực; thực hành phục hồi vào project/volume riêng và đối chiếu checksum, số lượng, đăng nhập.
+- [x] Log có giới hạn, monitor local/readiness/queue, hướng dẫn dừng nhận đơn và rollback; role DB runtime không được tạo schema/sửa migration history.
+- [x] Đo burst 50 khách đồng thời đọc catalog: 150/150 request thành công, p95 515 ms trên máy kiểm thử; không coi là soak/50 checkout đồng thời.
+- [x] Title/description theo trang; local để noindex/robots disallow. Domain công khai, sitemap index và SSR SEO không áp dụng bản local.
 
-### Tiêu chí ra mắt website kinh doanh thực tế
+### Tiêu chí tương lai nếu phát hành website kinh doanh thực tế
 
 - [ ] Luồng mua khách/tài khoản, COD, thanh toán online, khuyến mãi, giao nhận, đổi trả/bảo hành, build PC và quản trị đều được nghiệm thu trên staging.
 - [ ] Kiểm tra tài khoản nhân viên theo vai trò: quản trị, bán hàng, kho, hỗ trợ; quyền nhạy cảm được kiểm soát trên server.

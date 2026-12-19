@@ -12,6 +12,7 @@ export function createLogger(config, stream) {
           "csrfToken",
           "DATABASE_URL",
           "SESSION_SECRET",
+          'OPS_TOKEN',
           "VTP_TOKEN",
           "VTP_WEBHOOK_SECRET",
           "apiToken",

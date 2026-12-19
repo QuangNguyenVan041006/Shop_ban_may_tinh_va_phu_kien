@@ -1,5 +1,4 @@
 import {
-  catalogService,
   publicCategories,
   listProductsInTransaction,
 } from "./catalog-service.js";

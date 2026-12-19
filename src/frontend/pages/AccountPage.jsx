@@ -1,7 +1,6 @@
 import { AddressBook } from "../components/account/AddressBook.jsx";
 import { SessionList } from "../components/account/SessionList.jsx";
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { currentUser, saveProfile, logout } from "../services/account.js";
 import { useStore } from "../context/StoreContext.jsx";

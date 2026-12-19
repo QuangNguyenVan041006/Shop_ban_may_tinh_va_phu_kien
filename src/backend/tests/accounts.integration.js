@@ -1,6 +1,6 @@
 ﻿import { test, before, beforeEach, after } from "node:test";
 import assert from "node:assert/strict";
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import request from "supertest";
 import { getConfig } from "../config/env.js";
 import { createDatabase } from "../database/client.js";

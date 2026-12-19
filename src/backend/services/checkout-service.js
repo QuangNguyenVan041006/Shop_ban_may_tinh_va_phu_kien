@@ -146,6 +146,7 @@ async function buildQuote(tx, config, session, cart, input) {
   };
 }
 export async function createQuote(db, config, session, input) {
+  if(config.SHOP_CHECKOUT_ENABLED===false) throw new AppError(503,'CHECKOUT_PAUSED','Cửa hàng đang tạm dừng nhận đơn mới. Vui lòng thử lại sau.');
   return commerceTransaction(db, async (tx) => {
     const cart = await ensureCart(tx, session);
     checkVersion(cart, input.cartVersion);
@@ -171,6 +172,7 @@ export async function createCodOrder(db, config, session, input, key) {
         );
       return { data: existing.response, replayed: true };
     }
+    if(config.SHOP_CHECKOUT_ENABLED===false) throw new AppError(503,'CHECKOUT_PAUSED','Cửa hàng đang tạm dừng nhận đơn mới. Vui lòng thử lại sau.');
     const quote = await tx.quote.findUnique({
       where: { id: input.quoteId },
       include: { cart: true, order: { select: { id: true } } },

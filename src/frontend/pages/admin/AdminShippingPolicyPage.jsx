@@ -63,9 +63,7 @@ export function AdminShippingPolicyPage() {
               fee: Number(f.getAll("fee")[i]),
               ...(f.getAll("wardNames")[i]?.trim()
                 ? {
-                    wardNames: f
-                      .getAll("wardNames")
-                      [i].split(",")
+                    wardNames: f.getAll("wardNames")[i].split(",")
                       .map((s) => s.trim())
                       .filter(Boolean),
                   }

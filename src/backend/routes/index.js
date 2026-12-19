@@ -18,6 +18,7 @@ import { sendData } from "../utils/response.js";
 export function createRoutes({ db, sessions, state }) {
   const router = Router();
   const health = healthController(db, state);
+  router.get('/shop/status',(req,res)=>sendData(res,{checkoutEnabled:sessions.config.SHOP_CHECKOUT_ENABLED!==false}));
   router.get("/health", health.live);
   router.get("/health/ready", health.ready);
   router.get("/auth/csrf", async (req, res) =>

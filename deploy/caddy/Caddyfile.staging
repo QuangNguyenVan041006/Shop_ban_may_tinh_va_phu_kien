@@ -1,0 +1,10 @@
+{
+  admin off
+  auto_https disable_redirects
+}
+import routes.caddy
+https://localhost {
+  tls internal
+  header X-Robots-Tag "noindex, nofollow"
+  import shop
+}

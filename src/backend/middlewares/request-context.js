@@ -9,7 +9,7 @@ export function requestContext(logger) {
       req.log.info(
         {
           method: req.method,
-          path: req.path,
+          path: req.route?.path ? (req.baseUrl||'')+req.route.path : '/[unmatched]',
           status: res.statusCode,
           durationMs: Math.round(performance.now() - start),
         },

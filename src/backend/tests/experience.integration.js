@@ -67,6 +67,8 @@ async function actor(role) {
 }
 before(async () => {
   assert.match(new URL(config.DATABASE_URL).pathname, /_test$/);
+  await db.banner.updateMany({where:{code:{startsWith:'experience-'}},data:{active:false}});
+  await db.deal.updateMany({where:{slug:{startsWith:'experience-'}},data:{active:false}});
   await db.$transaction(bootstrapRoles);
   await db.rateLimitBucket.deleteMany();
   owner = await actor("owner");
@@ -89,6 +91,8 @@ beforeEach(async () => {
   await db.emailSettings.deleteMany();
 });
 after(async () => {
+  await db.banner.updateMany({where:{code:prefix},data:{active:false}});
+  await db.deal.updateMany({where:{slug:prefix},data:{active:false}});
   await db.emailSettings.deleteMany();
   await db.brand.update({ where: { id: brand.id }, data: { active: false } });
   await db.$disconnect();

@@ -1,6 +1,5 @@
 import { Prisma } from "@prisma/client";
 import { AppError } from "../utils/app-error.js";
-import { jsonSafe } from "../utils/response.js";
 import { pageMeta } from "../validators/common.js";
 import { mediaUrl } from "./media-service.js";
 const activeSkuWhere = { active: true };
