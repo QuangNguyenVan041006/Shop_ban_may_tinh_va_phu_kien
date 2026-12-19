@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "catalog:populate-local": "node scripts/populate-local-catalog.js",
     "local:stage": "node scripts/local-stage.js",
     "local:backup": "node scripts/local-backup.js backup",
     "local:restore": "node scripts/local-backup.js restore",
