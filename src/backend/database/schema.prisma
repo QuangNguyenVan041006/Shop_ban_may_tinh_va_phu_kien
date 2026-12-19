@@ -683,6 +683,7 @@ model PromotionUse {
  @@index([promotionId,userId,releasedAt])
 }
 model Payment {
+ qrImageKey String?
  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
  orderId String @unique @db.Uuid
  order Order @relation(fields:[orderId],references:[id],onDelete:Restrict)

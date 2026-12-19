@@ -14,7 +14,6 @@ import {
 } from "../middlewares/security.js";
 import { findOrderGrant } from "../services/order-access-service.js";
 import {
-  paymentConfigured,
   sepayGet,
   normalizeApiTransfer,
   normalizeBank,
@@ -39,6 +38,8 @@ import {
 import { refundInput, refundActionInput } from "../validators/payments.js";
 import { bankTransferAction } from "../services/bank-transfer-service.js";
 import { checkoutPolicyReady } from "../services/checkout-policy-service.js";
+import { qrCheckoutConfigured } from "../services/qr-checkout-service.js";
+import { mediaUrl } from "../services/media-service.js";
 export function paymentRoutes(router, db, sessions) {
   const config = sessions.config,
     auth = requireUser(sessions),
@@ -61,9 +62,14 @@ export function paymentRoutes(router, db, sessions) {
     const enabled = configured && config.SHOP_CHECKOUT_ENABLED !== false;
     sendData(res, {
       cod: enabled,
-      bank_qr: enabled && paymentConfigured(runtime),
+      bank_qr: enabled && qrCheckoutConfigured(runtime),
       checkoutConfigured: configured,
-      qrConfigured: paymentConfigured(runtime),
+      qrConfigured: qrCheckoutConfigured(runtime),
+      qrMode: runtime.PAYMENT_MODE || "sepay",
+      qrImageUrl:
+        runtime.PAYMENT_MODE === "manual" && runtime.MANUAL_QR_ENABLED
+          ? mediaUrl(runtime.MANUAL_QR_IMAGE_KEY)
+          : null,
       localDemo: Boolean(
         policy?.testOnly && config.NODE_ENV === "development" && configured,
       ),

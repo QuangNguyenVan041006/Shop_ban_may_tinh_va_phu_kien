@@ -17,6 +17,7 @@ export function startPaymentWorker({ db, config, logger, intervalMs = 5000 }) {
       if (!runtime.SEPAY_API_TOKEN) return;
       const rows = await db.payment.findMany({
         where: {
+          provider: "sepay",
           status: { in: ["pending", "expired", "cancelled"] },
           createdAt: { gte: new Date(Date.now() - 86400000) },
           OR: [

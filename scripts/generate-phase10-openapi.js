@@ -139,6 +139,70 @@ spec.paths["/auth/change-password"] = {
     },
   },
 };
+const paymentInput = spec.components.schemas.PaymentSettingsInput;
+paymentInput.properties.mode = {
+  type: "string",
+  enum: ["sepay", "manual"],
+  default: "sepay",
+  description:
+    "manual displays an uploaded company QR image without API keys; omitted mode preserves the SePay API contract.",
+};
+paymentInput.properties.qrImageKey = {
+  type: "string",
+  pattern: "^/media/[a-f0-9]{64}\\.webp$",
+  description:
+    "Must reference an existing uploaded MediaAsset. Required when enabling manual image QR.",
+};
+paymentInput.required = [
+  "expectedVersion",
+  "reason",
+  "enabled",
+  "memoPrefix",
+  "onlineHoldSeconds",
+];
+paymentInput.allOf = [
+  {
+    if: { properties: { mode: { const: "manual" } }, required: ["mode"] },
+    then: {
+      allOf: [
+        {
+          if: {
+            properties: { enabled: { const: true } },
+            required: ["enabled"],
+          },
+          then: { required: ["qrImageKey"] },
+        },
+        {
+          not: {
+            anyOf: [
+              { required: ["apiToken"] },
+              { required: ["webhookSecret"] },
+            ],
+          },
+        },
+      ],
+    },
+    else: {
+      required: ["bankCode", "bankGateway", "accountNumber", "accountHolder"],
+    },
+  },
+];
+spec.paths["/payment-methods"].get.responses["200"].content[
+  "application/json"
+].schema.properties.data.properties.qrMode = {
+  type: "string",
+  enum: ["sepay", "manual"],
+};
+spec.paths["/payment-methods"].get.responses["200"].content[
+  "application/json"
+].schema.properties.data.properties.qrImageUrl = {
+  type: ["string", "null"],
+  description: "Uploaded company QR preview when manual image mode is enabled.",
+};
+spec.paths["/admin/payment-settings"].put.description +=
+  " Manual mode requires an existing uploaded QR image when enabled, no SePay keys; version and owner permissions are enforced. Existing orders keep their original image snapshot.";
+spec.paths["/orders/{id}/payment-link"].post.description +=
+  " For manual_qr payments returns the stored company QR image, order amount/reference and confirmationMode=manual; displaying the image does not mark the order paid.";
 fs.mkdirSync("docs/phase-10", { recursive: true });
 fs.writeFileSync(
   "docs/phase-10/openapi.json",

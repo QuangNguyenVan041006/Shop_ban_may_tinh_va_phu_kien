@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-for (const scenario of ["missing-policy", "cod", "prepaid-qr"]) {
+for (const scenario of ["missing-policy", "cod", "prepaid-qr", "manual-qr"]) {
   test(`checkout payment options: ${scenario}`, async ({ page }) => {
     let created = 0,
       polls = 0;
@@ -23,7 +23,8 @@ for (const scenario of ["missing-policy", "cod", "prepaid-qr"]) {
         },
       ],
     };
-    const method = scenario === "prepaid-qr" ? "bank_qr" : "cod";
+    const manual = scenario === "manual-qr";
+    const method = scenario === "prepaid-qr" || manual ? "bank_qr" : "cod";
     await page.route("**/api/v1/**", async (route) => {
       const path = new URL(route.request().url()).pathname;
       if (path.endsWith("/auth/me"))
@@ -40,7 +41,9 @@ for (const scenario of ["missing-policy", "cod", "prepaid-qr"]) {
           json: {
             data: {
               cod: scenario !== "missing-policy",
-              bank_qr: scenario === "prepaid-qr",
+              bank_qr: scenario === "prepaid-qr" || manual,
+              qrMode: manual ? "manual" : "sepay",
+              qrImageUrl: manual ? "/assets/local-catalog-keyboard.webp" : null,
               checkoutConfigured: scenario !== "missing-policy",
               localDemo: scenario === "cod",
               environment: "sandbox",
@@ -86,6 +89,7 @@ for (const scenario of ["missing-policy", "cod", "prepaid-qr"]) {
               orderStatus: polls > 1 ? "confirmed" : "pending",
               paymentStatus: polls > 1 ? "paid" : "pending",
               payment: {
+                provider: manual ? "manual_qr" : "sepay",
                 id: "payment",
                 amount: 100000,
                 status: polls > 1 ? "paid" : "pending",
@@ -134,7 +138,13 @@ for (const scenario of ["missing-policy", "cod", "prepaid-qr"]) {
       await expect(
         page.getByText(/Đang sử dụng biểu phí mẫu local/),
       ).toBeVisible();
-    } else await qr.check();
+    } else {
+      await qr.check();
+      if (manual)
+        await expect(
+          page.getByAltText("QR thanh toán của công ty"),
+        ).toBeVisible();
+    }
     await page.getByLabel("Họ và tên", { exact: true }).fill("Người thử");
     await page.getByLabel("Số điện thoại", { exact: true }).fill("0912345678");
     await page
@@ -168,9 +178,17 @@ for (const scenario of ["missing-policy", "cod", "prepaid-qr"]) {
       await expect(
         page.getByAltText("QR chuyển khoản cho đơn DEMO-ORDER"),
       ).toBeVisible();
-      await expect(
-        page.getByText("Đã nhận thanh toán", { exact: true }),
-      ).toBeVisible({ timeout: 10000 });
+      if (manual) {
+        await expect(
+          page.getByText("Chờ cửa hàng kiểm tra thanh toán", { exact: true }),
+        ).toBeVisible();
+        await expect(
+          page.getByText("Đã nhận thanh toán", { exact: true }),
+        ).toHaveCount(0);
+      } else
+        await expect(
+          page.getByText("Đã nhận thanh toán", { exact: true }),
+        ).toBeVisible({ timeout: 10000 });
     }
     expect(created).toBe(1);
   });

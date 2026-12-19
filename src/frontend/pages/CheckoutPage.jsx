@@ -282,9 +282,27 @@ export function CheckoutPage() {
               </label>
               <p>
                 {methods.bank_qr
-                  ? "Sau khi tạo đơn, bạn nhận mã QR để chuyển khoản trước khi giao hàng. Thanh toán được xác nhận tự động khi ngân hàng ghi nhận đúng số tiền và nội dung."
+                  ? methods.qrMode === "manual"
+                    ? "Ảnh QR do cửa hàng cung cấp. Website không tự động xác nhận đã nhận tiền."
+                    : "Sau khi tạo đơn, bạn nhận mã QR để chuyển khoản trước khi giao hàng. Thanh toán được xác nhận tự động khi ngân hàng ghi nhận đúng số tiền và nội dung."
                   : "Thanh toán trước bằng QR đang được cửa hàng thiết lập, hiện chưa nhận chuyển khoản qua website."}
               </p>
+              {payment === "bank_qr" &&
+                methods.qrMode === "manual" &&
+                methods.qrImageUrl && (
+                  <div className="checkout-summary">
+                    <h2>QR thanh toán của cửa hàng</h2>
+                    <img
+                      className="payment-qr"
+                      src={methods.qrImageUrl}
+                      alt="QR thanh toán của công ty"
+                    />
+                    <p>
+                      Vui lòng tạo đơn trước khi chuyển khoản để lấy tổng tiền
+                      và nội dung chuyển khoản chính xác.
+                    </p>
+                  </div>
+                )}
               {methods.checkoutConfigured === false && (
                 <Alert>
                   Cửa hàng chưa hoàn tất cấu hình đặt hàng. Vui lòng thử lại

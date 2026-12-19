@@ -132,10 +132,11 @@ test("owner enters encrypted SePay settings and promotion; customer scans per-or
   await page.goto("/#/admin/payment-settings");
   await expect(
     page.getByRole("heading", {
-      name: "Cài đặt thanh toán SePay",
+      name: "Cài đặt thanh toán",
       exact: true,
     }),
   ).toBeVisible();
+  await page.getByLabel("Chế độ QR", { exact: true }).selectOption("sepay");
   for (const [label, value] of [
     ["Mã ngân hàng để tạo QR", "ACB"],
     ["Tên ngân hàng trong webhook SePay", "ACB"],

@@ -15324,6 +15324,20 @@
                         },
                         "onlineHoldSeconds": {
                           "type": "integer"
+                        },
+                        "qrMode": {
+                          "type": "string",
+                          "enum": [
+                            "sepay",
+                            "manual"
+                          ]
+                        },
+                        "qrImageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Uploaded company QR preview when manual image mode is enabled."
                         }
                       }
                     },
@@ -15536,7 +15550,7 @@
       "put": {
         "operationId": "phase8putadminpaymentsettings",
         "summary": "Save SePay merchant settings and write-only secrets",
-        "description": "Permission: payments.configure. Optimistic expectedVersion (0 if absent). Omitted secrets retain existing values; supplying both can recover encrypted credentials after key rotation. AES-GCM storage; audit records changed flags only. Merchant account/environment changes blocked while pending/unresolved captured payments exist.",
+        "description": "Permission: payments.configure. Optimistic expectedVersion (0 if absent). Omitted secrets retain existing values; supplying both can recover encrypted credentials after key rotation. AES-GCM storage; audit records changed flags only. Merchant account/environment changes blocked while pending/unresolved captured payments exist. Manual mode requires an existing uploaded QR image when enabled, no SePay keys; version and owner permissions are enforced. Existing orders keep their original image snapshot.",
         "security": [
           {
             "LocalSession": []
@@ -16051,7 +16065,7 @@
       "post": {
         "operationId": "phase8postordersidpaymentlink",
         "summary": "Get bank QR image URL and immutable transfer details",
-        "description": "Empty JSON body only. Pending/unexpired order, payment and owner/guest proof required. Does not mark paid and does not create another order/payment.",
+        "description": "Empty JSON body only. Pending/unexpired order, payment and owner/guest proof required. Does not mark paid and does not create another order/payment. For manual_qr payments returns the stored company QR image, order amount/reference and confirmationMode=manual; displaying the image does not mark the order paid.",
         "security": [
           {
             "LocalSession": []
@@ -23828,22 +23842,89 @@
             "minLength": 32,
             "maxLength": 500,
             "writeOnly": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sepay",
+              "manual"
+            ],
+            "default": "sepay",
+            "description": "manual displays an uploaded company QR image without API keys; omitted mode preserves the SePay API contract."
+          },
+          "qrImageKey": {
+            "type": "string",
+            "pattern": "^/media/[a-f0-9]{64}\\.webp$",
+            "description": "Must reference an existing uploaded MediaAsset. Required when enabling manual image QR."
           }
         },
         "required": [
           "expectedVersion",
           "reason",
           "enabled",
-          "environment",
-          "bankCode",
-          "bankGateway",
-          "accountNumber",
-          "accountHolder",
           "memoPrefix",
-          "onlineHoldSeconds",
-          "webhookAuth"
+          "onlineHoldSeconds"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "manual"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            "then": {
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "enabled": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "enabled"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "qrImageKey"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "webhookSecret"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "else": {
+              "required": [
+                "bankCode",
+                "bankGateway",
+                "accountNumber",
+                "accountHolder"
+              ]
+            }
+          }
+        ]
       },
       "PromotionInput": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",

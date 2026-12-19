@@ -34,6 +34,8 @@ Thêm sản phẩm: ô tìm thương hiệu chỉ lọc dữ liệu đã có. N�
 
 ## Dữ liệu và chế độ phát triển
 
+Để hiển thị ảnh QR công ty mà không dùng SePay: đăng nhập owner → Quản trị → Cài đặt thanh toán → **Chỉ hiển thị ảnh QR công ty**, tải ảnh, bật hiển thị và lưu. Khách thấy ảnh ngay khi chọn QR ở bước đặt hàng; website không tự đánh dấu đã nhận tiền. Xem [hướng dẫn QR và tài khoản demo](docs/demo-accounts.md).
+
 ### Tài khoản demo công khai
 
 Chạy `npm run accounts:demo -- --apply` để tạo 6 tài khoản local cho các vai trò owner, admin, sales, warehouse, support và customer. Email, mật khẩu demo và phạm vi quyền nằm trong [Tài khoản demo](docs/demo-accounts.md). Script không ghi đè tài khoản có sẵn và không chạy ngoài database local development/test.

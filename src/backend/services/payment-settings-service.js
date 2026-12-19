@@ -63,9 +63,20 @@ export async function paymentRuntime(db, base) {
   });
   if (!row) return { ...base, SEPAY_ENABLED: false };
   const cfg = row.configuration;
+  if (cfg.mode === "manual")
+    return {
+      ...base,
+      PAYMENT_MODE: "manual",
+      SEPAY_ENABLED: false,
+      MANUAL_QR_ENABLED: cfg.enabled,
+      MANUAL_QR_IMAGE_KEY: cfg.qrImageKey,
+      SEPAY_MEMO_PREFIX: cfg.memoPrefix,
+      ONLINE_HOLD_SECONDS: cfg.onlineHoldSeconds,
+    };
   const secret = openPaymentSecrets(base, row.encryptedSecrets);
   return {
     ...base,
+    PAYMENT_MODE: "sepay",
     SEPAY_ENABLED: cfg.enabled,
     SEPAY_ENV: cfg.environment,
     SEPAY_BANK_CODE: cfg.bankCode,
@@ -121,13 +132,30 @@ export async function savePaymentSettings(db, config, actor, input) {
         "VERSION_CONFLICT",
         "Cài đặt đã thay đổi. Tải lại trước khi lưu.",
       );
+    const manual = input.mode === "manual";
+    if (
+      manual &&
+      input.qrImageKey &&
+      !(await tx.mediaAsset.findUnique({
+        where: { storageKey: input.qrImageKey },
+      }))
+    )
+      throw new AppError(
+        422,
+        "INVALID_QR_IMAGE",
+        "Ảnh QR phải được tải lên hệ thống trước khi lưu.",
+      );
     let secrets =
-      old && !(input.apiToken && input.webhookSecret)
+      !manual && old && !(input.apiToken && input.webhookSecret)
         ? openPaymentSecrets(config, old.encryptedSecrets)
         : {};
     if (input.apiToken) secrets.apiToken = input.apiToken;
     if (input.webhookSecret) secrets.webhookSecret = input.webhookSecret;
-    if (input.enabled && (!secrets.apiToken || !secrets.webhookSecret))
+    if (
+      !manual &&
+      input.enabled &&
+      (!secrets.apiToken || !secrets.webhookSecret)
+    )
       throw new AppError(
         422,
         "PAYMENT_CREDENTIALS_REQUIRED",
@@ -136,6 +164,7 @@ export async function savePaymentSettings(db, config, actor, input) {
     if (old) {
       const previous = old.configuration;
       if (
+        (previous.mode || "sepay") !== (input.mode || "sepay") ||
         previous.environment !== input.environment ||
         previous.accountNumber !== input.accountNumber ||
         previous.bankGateway !== input.bankGateway
@@ -172,7 +201,10 @@ export async function savePaymentSettings(db, config, actor, input) {
       },
       update: {
         configuration,
-        encryptedSecrets: sealPaymentSecrets(config, secrets),
+        encryptedSecrets:
+          manual && old
+            ? old.encryptedSecrets
+            : sealPaymentSecrets(config, secrets),
         updatedBy: actor.id,
         version: { increment: 1 },
       },

@@ -90,16 +90,26 @@ export function AdminPaymentsPage() {
               {paymentStatusLabels[p.order.paymentStatus]}
             </p>
             <p>
-              {p.bankCode} · {p.accountNumber} ·{" "}
-              {p.environment === "sandbox" ? "Test mode" : "Live"}
+              {p.provider === "manual_qr" ? (
+                "QR công ty — chỉ hiển thị ảnh, không tự xác nhận thanh toán"
+              ) : (
+                <>
+                  {p.bankCode} · {p.accountNumber} ·{" "}
+                  {p.environment === "sandbox" ? "Test mode" : "Live"}
+                </>
+              )}
             </p>
             {p.exception && <p role="alert">{p.exception}</p>}
-            <Button
-              busy={busy}
-              onClick={() => mutate("/admin/payments/" + id + "/reconcile", {})}
-            >
-              Đối soát lại từ SePay
-            </Button>
+            {p.provider !== "manual_qr" && (
+              <Button
+                busy={busy}
+                onClick={() =>
+                  mutate("/admin/payments/" + id + "/reconcile", {})
+                }
+              >
+                Đối soát lại từ SePay
+              </Button>
+            )}
             <ButtonLink variant="outline" to={"/admin/orders/" + p.orderId}>
               Đơn liên quan
             </ButtonLink>

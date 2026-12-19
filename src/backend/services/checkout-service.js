@@ -27,7 +27,7 @@ import {
   discountedLines,
   releasePromotion,
 } from "./promotion-service.js";
-import { requirePaymentConfig } from "./sepay-service.js";
+import { requireQrCheckoutConfig } from "./qr-checkout-service.js";
 import { paymentRuntime } from "./payment-settings-service.js";
 export async function commerceTransaction(db, operation) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -91,7 +91,7 @@ async function buildQuote(tx, config, session, cart, input) {
   const method = input.paymentMethod || "cod";
   if (method === "bank_qr") {
     config = await paymentRuntime(tx, config);
-    requirePaymentConfig(config);
+    requireQrCheckoutConfig(config);
   }
   const policy = await checkoutPolicy(tx, config),
     snapshot = await saleSnapshot(tx, cart),
@@ -146,7 +146,12 @@ async function buildQuote(tx, config, session, cart, input) {
   };
 }
 export async function createQuote(db, config, session, input) {
-  if(config.SHOP_CHECKOUT_ENABLED===false) throw new AppError(503,'CHECKOUT_PAUSED','Cửa hàng đang tạm dừng nhận đơn mới. Vui lòng thử lại sau.');
+  if (config.SHOP_CHECKOUT_ENABLED === false)
+    throw new AppError(
+      503,
+      "CHECKOUT_PAUSED",
+      "Cửa hàng đang tạm dừng nhận đơn mới. Vui lòng thử lại sau.",
+    );
   return commerceTransaction(db, async (tx) => {
     const cart = await ensureCart(tx, session);
     checkVersion(cart, input.cartVersion);
@@ -172,7 +177,12 @@ export async function createCodOrder(db, config, session, input, key) {
         );
       return { data: existing.response, replayed: true };
     }
-    if(config.SHOP_CHECKOUT_ENABLED===false) throw new AppError(503,'CHECKOUT_PAUSED','Cửa hàng đang tạm dừng nhận đơn mới. Vui lòng thử lại sau.');
+    if (config.SHOP_CHECKOUT_ENABLED === false)
+      throw new AppError(
+        503,
+        "CHECKOUT_PAUSED",
+        "Cửa hàng đang tạm dừng nhận đơn mới. Vui lòng thử lại sau.",
+      );
     const quote = await tx.quote.findUnique({
       where: { id: input.quoteId },
       include: { cart: true, order: { select: { id: true } } },
@@ -203,7 +213,7 @@ export async function createCodOrder(db, config, session, input, key) {
       );
     if (input.paymentMethod === "bank_qr") {
       config = await paymentRuntime(tx, config);
-      requirePaymentConfig(config);
+      requireQrCheckoutConfig(config);
     }
     if (quote.cart.status !== "active")
       throw new AppError(409, "CART_VERSION_CONFLICT", "Giỏ hàng đã thay đổi.");
@@ -337,11 +347,17 @@ export async function createCodOrder(db, config, session, input, key) {
           reference:
             config.SEPAY_MEMO_PREFIX +
             randomBytes(8).toString("hex").toUpperCase(),
-          environment: config.SEPAY_ENV,
-          accountNumber: config.SEPAY_ACCOUNT_NUMBER,
-          bankCode: config.SEPAY_BANK_CODE,
+          provider: config.PAYMENT_MODE === "manual" ? "manual_qr" : "sepay",
+          environment:
+            config.PAYMENT_MODE === "manual" ? "manual" : config.SEPAY_ENV,
+          accountNumber: config.SEPAY_ACCOUNT_NUMBER || "",
+          bankCode: config.SEPAY_BANK_CODE || "",
           bankGateway: config.SEPAY_BANK_GATEWAY,
-          accountHolder: config.SEPAY_ACCOUNT_HOLDER,
+          accountHolder: config.SEPAY_ACCOUNT_HOLDER || "",
+          qrImageKey:
+            config.PAYMENT_MODE === "manual"
+              ? config.MANUAL_QR_IMAGE_KEY
+              : null,
           amount: order.grandTotal,
           expiresAt,
         },
@@ -355,7 +371,7 @@ export async function createCodOrder(db, config, session, input, key) {
         reason:
           input.paymentMethod === "cod"
             ? "Khách đặt COD"
-            : "Khách đặt đơn chờ chuyển khoản QR SePay",
+            : "Khách đặt đơn chờ thanh toán QR",
       },
     });
     await tx.cart.update({
@@ -487,7 +503,10 @@ export async function expirePendingOrders(db, limit = 100) {
       )
         return;
       await cancelOrExpireOrder(tx, order, {
-        reason: order.paymentMethod === "bank_qr" ? "Hết thời hạn thanh toán QR" : "Hết thời hạn xác nhận COD",
+        reason:
+          order.paymentMethod === "bank_qr"
+            ? "Hết thời hạn thanh toán QR"
+            : "Hết thời hạn xác nhận COD",
         expire: true,
       });
       count++;

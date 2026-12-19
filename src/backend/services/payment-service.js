@@ -7,12 +7,12 @@ import { lockOrder, notify } from "./fulfillment-service.js";
 import { fingerprint } from "./checkout-policy-service.js";
 import { assertPermission } from "./admin-service.js";
 import {
-  qrDetails,
   normalizeBank,
   sepayGet,
   normalizeApiTransfer,
 } from "./sepay-service.js";
 import { paymentRuntime } from "./payment-settings-service.js";
+import { checkoutQrDetails } from "./qr-checkout-service.js";
 export const paymentView = (p) =>
   p
     ? {
@@ -112,6 +112,7 @@ export async function processBankTransfer(db, baseConfig, id) {
       payments = await tx.payment.findMany({
         where: {
           reference: { in: candidates },
+          provider: "sepay",
           environment: transfer.environment,
         },
         take: 2,
@@ -318,7 +319,10 @@ export async function customerPaymentLink(db, base, orderId, ip, authorize) {
         "PAYMENT_NOT_PAYABLE",
         "Giao dịch đã kết thúc hoặc hết hạn. Kiểm tra đơn trước khi chuyển tiền.",
       );
-    return qrDetails(await paymentRuntime(tx, base), p);
+    return checkoutQrDetails(
+      p.provider === "manual_qr" ? base : await paymentRuntime(tx, base),
+      p,
+    );
   });
 }
 export async function reconcilePayment(db, base, id, actor = null, fetcher) {
@@ -328,6 +332,12 @@ export async function reconcilePayment(db, base, id, actor = null, fetcher) {
     const found = await tx.payment.findUnique({ where: { id } });
     if (!found)
       throw new AppError(404, "NOT_FOUND", "Không tìm thấy giao dịch.");
+    if (found.provider !== "sepay")
+      throw new AppError(
+        409,
+        "MANUAL_QR_PAYMENT",
+        "QR này chỉ hiển thị ảnh; không đối soát tự động qua SePay.",
+      );
     await lockOrder(tx, found.orderId);
     const row = await tx.payment.findUnique({ where: { id } });
     if (row.lastQueriedAt && Date.now() - +row.lastQueriedAt < 60000)

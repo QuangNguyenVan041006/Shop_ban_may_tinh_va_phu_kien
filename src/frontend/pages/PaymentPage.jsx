@@ -41,7 +41,11 @@ export function PaymentPage() {
         if (stopped) return;
         D(r);
         E("");
-        if (r.payment?.status === "pending" && r.orderStatus === "pending")
+        if (
+          r.payment?.status === "pending" &&
+          r.orderStatus === "pending" &&
+          r.payment?.provider !== "manual_qr"
+        )
           timer = setTimeout(() => {
             if (document.hidden) timer = setTimeout(poll, 5000);
             else poll();
@@ -105,6 +109,7 @@ export function PaymentPage() {
     }
   }
   const p = data?.payment,
+    manual = p?.provider === "manual_qr",
     expired = p && new Date(p.expiresAt) <= new Date(),
     payable =
       p?.status === "pending" && data.orderStatus === "pending" && !expired;
@@ -130,7 +135,9 @@ export function PaymentPage() {
         <>
           <h2>Đơn {data.orderNumber}</h2>
           <p role="status">
-            {paymentStatusLabels[data.paymentStatus] || data.paymentStatus}
+            {manual && data.paymentStatus === "pending"
+              ? "Chờ cửa hàng kiểm tra thanh toán"
+              : paymentStatusLabels[data.paymentStatus] || data.paymentStatus}
           </p>
           <p>
             Tổng tiền: <strong>{money(p.amount)}</strong>
@@ -138,8 +145,9 @@ export function PaymentPage() {
           {payable && (
             <>
               <p>
-                Quét QR bằng ứng dụng ngân hàng. Giữ đúng số tiền và nội dung để
-                hệ thống tự xác nhận.
+                {manual
+                  ? "Đây là ảnh QR do cửa hàng cung cấp. Chuyển đúng tổng tiền và nhập nội dung của đơn bên dưới; website không tự xác nhận đã nhận tiền."
+                  : "Quét QR bằng ứng dụng ngân hàng. Giữ đúng số tiền và nội dung để hệ thống tự xác nhận."}
               </p>
               {qr ? (
                 <>
@@ -150,17 +158,23 @@ export function PaymentPage() {
                     referrerPolicy="no-referrer"
                     onError={() =>
                       F(
-                        "Không tải được ảnh QR. Bạn có thể dùng thông tin chuyển khoản bên dưới.",
+                        manual
+                          ? "Không tải được ảnh QR. Vui lòng tải lại trang hoặc liên hệ cửa hàng."
+                          : "Không tải được ảnh QR. Bạn có thể dùng thông tin chuyển khoản bên dưới.",
                       )
                     }
                   />
                   <dl className="payment-bank-info">
-                    <dt>Ngân hàng</dt>
-                    <dd>{qr.bankCode}</dd>
-                    <dt>Chủ tài khoản</dt>
-                    <dd>{qr.accountHolder}</dd>
-                    <dt>Số tài khoản</dt>
-                    <dd>{qr.accountNumber}</dd>
+                    {qr.accountNumber && (
+                      <>
+                        <dt>Ngân hàng</dt>
+                        <dd>{qr.bankCode}</dd>
+                        <dt>Chủ tài khoản</dt>
+                        <dd>{qr.accountHolder}</dd>
+                        <dt>Số tài khoản</dt>
+                        <dd>{qr.accountNumber}</dd>
+                      </>
+                    )}
                     <dt>Nội dung chuyển khoản</dt>
                     <dd>
                       <strong>{qr.content}</strong>
@@ -182,8 +196,9 @@ export function PaymentPage() {
                 hạn.
               </p>
               <p>
-                Trang tự kiểm tra trạng thái từ máy chủ. Có thể cần một khoảng
-                ngắn để ngân hàng gửi giao dịch.
+                {manual
+                  ? "Ảnh QR chỉ phục vụ thanh toán. Việc mở hoặc quét QR không đồng nghĩa đơn đã được thanh toán."
+                  : "Trang tự kiểm tra trạng thái từ máy chủ. Có thể cần một khoảng ngắn để ngân hàng gửi giao dịch."}
               </p>
               <Alert>{qrError}</Alert>
               <Button variant="outline" busy={busy} onClick={cancel}>

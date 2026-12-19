@@ -20,6 +20,7 @@ import {
 } from "../services/payment-service.js";
 import { normalizeWebhook } from "../services/sepay-service.js";
 import { expirePendingOrders } from "../services/checkout-service.js";
+import sharp from "sharp";
 const config = { ...getConfig(), NODE_ENV: "test", LOG_LEVEL: "silent" },
   db = createDatabase(config.DATABASE_URL),
   app = createApp({ db, config, logger: createLogger(config) }),
@@ -938,4 +939,152 @@ test("paid QR orders can be packed and generate non-COD carrier requests", async
   assert.equal(shipment.expectedCod, 0);
   assert.equal(shipment.requestSnapshot.MONEY_COLLECTION, 0);
   assert.equal(shipment.requestSnapshot.ORDER_PAYMENT, 1);
+});
+
+test("uploaded company QR needs no SePay keys, appears before checkout and stays unpaid with immutable image per order", async () => {
+  const manual = {
+    mode: "manual",
+    enabled: false,
+    environment: "production",
+    memoPrefix: "PC",
+    onlineHoldSeconds: 900,
+  };
+  // Fixture setup is confined to the isolated test database.
+  await db.paymentSettings.update({
+    where: { code: "current" },
+    data: {
+      configuration: manual,
+      encryptedSecrets: sealPaymentSecrets(config, {}),
+      version: { increment: 1 },
+    },
+  });
+  let saved = ok(await owner.get("/api/v1/admin/payment-settings"));
+  const body = {
+    ...manual,
+    enabled: true,
+    expectedVersion: saved.version,
+    reason,
+  };
+  assert.equal(
+    (await call(owner, "/admin/payment-settings", body, "put")).status,
+    422,
+  );
+  assert.equal(
+    (await call(admin, "/admin/payment-settings", body, "put")).status,
+    403,
+  );
+  const upload = async (color) => {
+    const png = await sharp({
+      create: { width: 300, height: 300, channels: 3, background: color },
+    })
+      .png()
+      .toBuffer();
+    return ok(
+      await owner
+        .post("/api/v1/admin/media")
+        .set("X-CSRF-Token", owner.csrf)
+        .set("Content-Type", "image/png")
+        .send(png),
+      201,
+    ).storageKey;
+  };
+  const first = await upload("#ffffff");
+  assert.equal(
+    (
+      await call(
+        owner,
+        "/admin/payment-settings",
+        { ...body, qrImageKey: "/media/" + "f".repeat(64) + ".webp" },
+        "put",
+      )
+    ).status,
+    422,
+  );
+  saved = ok(
+    await call(
+      owner,
+      "/admin/payment-settings",
+      { ...body, qrImageKey: first },
+      "put",
+    ),
+  );
+  assert.equal(saved.hasApiToken, false);
+  assert.equal(saved.hasWebhookSecret, false);
+  const methods = ok(await buyer.get("/api/v1/payment-methods"));
+  assert.equal(methods.bank_qr, true);
+  assert.equal(methods.qrMode, "manual");
+  assert.equal(methods.qrImageUrl, first);
+  const f = await order();
+  assert.equal(f.p.provider, "manual_qr");
+  assert.equal(f.p.qrImageKey, first);
+  const link = ok(await call(buyer, "/orders/" + f.o.id + "/payment-link", {}));
+  assert.equal(link.qrImageUrl, first);
+  assert.equal(link.confirmationMode, "manual");
+  assert.equal(link.amount, 130000);
+  assert.equal(link.content, f.p.reference);
+  assert.equal(
+    (await call(other, "/orders/" + f.o.id + "/payment-link", {})).status,
+    404,
+  );
+  const second = await upload("#eeeeee");
+  saved = ok(
+    await call(
+      owner,
+      "/admin/payment-settings",
+      { ...body, expectedVersion: saved.version, qrImageKey: second },
+      "put",
+    ),
+  );
+  assert.equal(
+    ok(await call(buyer, "/orders/" + f.o.id + "/payment-link", {})).qrImageUrl,
+    first,
+  );
+  assert.equal(
+    ok(await buyer.get("/api/v1/payment-methods")).qrImageUrl,
+    second,
+  );
+  assert.equal(
+    ok(await buyer.get("/api/v1/orders/" + f.o.id + "/payment")).paymentStatus,
+    "pending",
+  );
+  let networkCalls = 0;
+  await assert.rejects(
+    () =>
+      reconcilePayment(db, config, f.p.id, owner.user, async () => {
+        networkCalls++;
+        throw Error("Must not call SePay");
+      }),
+    (error) => error.code === "MANUAL_QR_PAYMENT",
+  );
+  assert.equal(networkCalls, 0);
+  assert.equal(
+    (await db.payment.findUnique({ where: { id: f.p.id } })).status,
+    "pending",
+  );
+  assert.equal(await db.cashEvent.count({ where: { paymentId: f.p.id } }), 0);
+  ok(
+    await call(
+      owner,
+      "/admin/payment-settings",
+      {
+        ...body,
+        enabled: false,
+        expectedVersion: saved.version,
+        qrImageKey: second,
+      },
+      "put",
+    ),
+  );
+  assert.equal(ok(await buyer.get("/api/v1/payment-methods")).bank_qr, false);
+  assert.equal(
+    ok(await call(buyer, "/orders/" + f.o.id + "/payment-link", {})).qrImageUrl,
+    first,
+  );
+  const current = ok(await buyer.get("/api/v1/orders/" + f.o.id));
+  ok(
+    await call(buyer, "/orders/" + f.o.id + "/cancel", {
+      expectedVersion: current.version,
+      reason,
+    }),
+  );
 });

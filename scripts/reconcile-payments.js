@@ -9,7 +9,11 @@ const config = getConfig(),
 try {
   const processed = await processPendingTransfers(db, config),
     rows = await db.payment.findMany({
-      where: { status: { in: ["pending", "expired", "cancelled"] } },
+      where: {
+        provider: "sepay",
+        status: { in: ["pending", "expired", "cancelled"] },
+      },
+      // Manual image QR orders must never be submitted to SePay.
       orderBy: [
         { lastQueriedAt: { sort: "asc", nulls: "first" } },
         { createdAt: "asc" },
