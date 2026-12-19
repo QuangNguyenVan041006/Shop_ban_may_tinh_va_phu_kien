@@ -1,0 +1,270 @@
+.store-banner-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 88% 30%, #11787e 0, transparent 57%),
+    linear-gradient(115deg, #002327, #003d43);
+}
+.store-banner-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.17;
+  background-image:
+    linear-gradient(#9ef5e022 1px, transparent 1px),
+    linear-gradient(90deg, #9ef5e022 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: skewX(-12deg);
+}
+.store-banner-copy {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  padding: 4.5% 0 4.5% 5%;
+}
+.store-banner-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(10px, 1vw, 15px);
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #8fe4d9;
+}
+.store-banner-copy strong {
+  display: block;
+  font-size: clamp(26px, 3.5vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -1.6px;
+  margin: 22px 0 18px;
+  max-width: 620px;
+}
+.store-banner-copy p {
+  font-size: clamp(12px, 1.15vw, 17px);
+  line-height: 1.7;
+  color: #c4dfe0;
+  max-width: 470px;
+  margin: 0 0 25px;
+}
+.store-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  background: #ff602f;
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px #ff602f25;
+  transition: background 0.2s;
+}
+a:hover .store-banner-cta {
+  background: #e94a1a;
+}
+.store-banner-caption {
+  display: block;
+  margin-top: 27px;
+  color: #83b5b6;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+.store-banner-visual {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42%;
+  padding: 3% 4% 3% 0;
+}
+.store-banner-orbit {
+  position: absolute;
+  width: 83%;
+  aspect-ratio: 1;
+  border: 1px solid #92e2db55;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px #92e2db08,
+    0 0 0 65px #92e2db05;
+}
+.store-banner-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-height: 390px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 20px 18px #0006);
+  transition: transform 0.3s;
+}
+a:hover .store-banner-visual img {
+  transform: translateY(-4px);
+}
+.store-banner-tag {
+  position: absolute;
+  bottom: 7%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #8fe4d944;
+  background: #002e35cc;
+  border-radius: 25px;
+  padding: 9px 16px;
+  color: #d2f6f1;
+  letter-spacing: 1.6px;
+  font-size: 10px;
+}
+.store-banner-tag > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff723d;
+}
+.store-banner-art--promo {
+  min-height: 190px;
+  aspect-ratio: 526/235;
+}
+.store-banner-art--promo .store-banner-copy {
+  width: 62%;
+  padding: 8% 0 8% 6%;
+}
+.store-banner-art--promo .store-banner-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1px;
+  gap: 6px;
+}
+.store-banner-art--promo .store-banner-copy strong {
+  font-size: clamp(20px, 1.7vw, 27px);
+  letter-spacing: -0.7px;
+  margin: 14px 0 10px;
+}
+.store-banner-art--promo .store-banner-copy p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 17px;
+}
+.store-banner-art--promo .store-banner-cta {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 12px;
+  gap: 9px;
+  color: #ffad7e;
+}
+.store-banner-art--promo .store-banner-visual {
+  width: 38%;
+  padding: 5% 2% 5% 0;
+}
+.store-banner-art--components {
+  background:
+    radial-gradient(ellipse at right, #3d4086, transparent 80%), #171d40;
+}
+.store-banner-art--display {
+  background:
+    radial-gradient(ellipse at right, #1b737e, transparent 80%), #103b4a;
+}
+@media (max-width: 900px) {
+  .store-banner-copy strong {
+    margin: 12px 0;
+  }
+  .store-banner-caption {
+    margin-top: 15px;
+    font-size: 8px;
+  }
+  .store-banner-copy p {
+    margin-bottom: 16px;
+  }
+  .store-banner-cta {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+  .store-banner-art--promo {
+    min-height: 180px;
+  }
+  .store-banner-art--promo .store-banner-copy {
+    width: 70%;
+  }
+  .store-banner-art--promo .store-banner-visual {
+    width: 30%;
+  }
+  .store-banner-art--promo .store-banner-copy strong {
+    font-size: 20px;
+  }
+  .store-banner-art--promo .store-banner-copy p {
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) {
+  .hero .banner:has(.store-banner-art--hero) {
+    aspect-ratio: auto;
+    min-height: 370px;
+  }
+  .store-banner-art--hero {
+    min-height: 370px;
+    align-items: flex-start;
+  }
+  .store-banner-art--hero .store-banner-copy {
+    width: 72%;
+    padding: 27px 0 30px 6%;
+  }
+  .store-banner-art--hero .store-banner-copy strong {
+    font-size: 33px;
+    letter-spacing: -1px;
+    margin: 20px 0 14px;
+  }
+  .store-banner-art--hero .store-banner-copy p {
+    font-size: 12px;
+    max-width: 210px;
+  }
+  .store-banner-art--hero .store-banner-visual {
+    position: absolute;
+    right: -8%;
+    bottom: 0;
+    height: 58%;
+    width: 51%;
+    padding: 0;
+    opacity: 0.85;
+  }
+  .store-banner-tag {
+    display: none;
+  }
+  .store-banner-caption {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 22px;
+  }
+  .hero .promos {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .store-banner-art--promo {
+    min-height: 165px;
+    aspect-ratio: 526/210;
+  }
+  .store-banner-art--promo .store-banner-copy {
+    width: 63%;
+    padding: 6%;
+  }
+  .store-banner-art--promo .store-banner-copy strong {
+    font-size: 23px;
+  }
+  .store-banner-art--promo .store-banner-visual {
+    width: 37%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-banner-visual img,
+  .store-banner-cta {
+    transition: none;
+  }
+}

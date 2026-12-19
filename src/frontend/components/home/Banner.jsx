@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  isPlaceholderBanner,
+  StoreBannerArtwork,
+} from "./StoreBannerArtwork.jsx";
 export function Banner({ slides = [] }) {
   const [index, I] = useState(0),
     [paused, P] = useState(false);
@@ -31,13 +35,17 @@ export function Banner({ slides = [] }) {
       }}
     >
       <Link to={current.target}>
-        <img
-          src={current.image}
-          alt={current.title}
-          width="1600"
-          height="578"
-          fetchPriority="high"
-        />
+        {isPlaceholderBanner(current.image) ? (
+          <StoreBannerArtwork hero target={current.target} />
+        ) : (
+          <img
+            src={current.image}
+            alt={current.title}
+            width="1600"
+            height="578"
+            fetchPriority="high"
+          />
+        )}
       </Link>
       {count > 1 && (
         <>

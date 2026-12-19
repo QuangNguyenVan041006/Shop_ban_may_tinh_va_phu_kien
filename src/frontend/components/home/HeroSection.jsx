@@ -1,6 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Banner } from "./Banner.jsx";
+import {
+  isPlaceholderBanner,
+  StoreBannerArtwork,
+} from "./StoreBannerArtwork.jsx";
 export function HeroSection({ banners = [] }) {
   if (!banners.length) return null;
   return (
@@ -12,13 +16,17 @@ export function HeroSection({ banners = [] }) {
           .slice(0, 3)
           .map((b) => (
             <Link key={b.id} to={b.target}>
-              <img
-                src={b.image}
-                alt={b.title}
-                width="526"
-                height="274"
-                loading="lazy"
-              />
+              {isPlaceholderBanner(b.image) ? (
+                <StoreBannerArtwork target={b.target} />
+              ) : (
+                <img
+                  src={b.image}
+                  alt={b.title}
+                  width="526"
+                  height="274"
+                  loading="lazy"
+                />
+              )}
             </Link>
           ))}
       </div>
