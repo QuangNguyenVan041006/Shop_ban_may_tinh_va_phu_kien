@@ -43,7 +43,7 @@ import {
   caseAction,
   warrantyEnd,
 } from "../services/aftersales-service.js";
-import { findOrderGrant } from "../services/order-access-service.js";
+import { requireOrderOwner } from "../services/customer-order-access.js";
 export function fulfillmentRoutes(router, db, sessions) {
   const config = sessions.config,
     auth = requireUser(sessions),
@@ -52,11 +52,7 @@ export function fulfillmentRoutes(router, db, sessions) {
     id = (req) => validate(uuidSchema, req.params.id),
     key = (req) => validate(uuidSchema, req.get("Idempotency-Key"));
   async function customer(req, tx, order) {
-    const session = await sessions.find(req),
-      grant = await findOrderGrant(tx, config, req, order.id);
-    if (!grant && (!session?.userId || order.userId !== session.userId))
-      throw new AppError(404, "NOT_FOUND", "Không tìm thấy đơn.");
-    return session?.userId || "guest:" + order.id;
+    return requireOrderOwner(await sessions.find(req), order);
   }
   router.get("/fulfillment-policy", async (req, res) => {
     const policy = await fulfillmentPolicy(db, config);

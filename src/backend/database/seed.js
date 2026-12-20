@@ -53,7 +53,7 @@ export async function seedDevelopment(db, mode) {
           code: "DEV-CPU-001",
           name: "Development CPU",
           price: 1000000n,
-          warrantyMonths: 0,
+          warrantyMonths: 12,
           active: false,
         },
         update: {},

@@ -8,18 +8,18 @@ Trạng thái: đã lập thiết kế kỹ thuật và nghiệp vụ nền tả
 - Cửa hàng ở Hà Nội; lấy Hà Nội làm khu vực phục vụ chính. Chưa xác nhận phạm vi giao ngoài Hà Nội.
 - Backend: Node.js + Express, PostgreSQL và Prisma — đã được chủ dự án chọn.
 - Giữ frontend React/Vite hiện có, cấu trúc `src/frontend` và `src/backend`.
-- Phát triển theo các phase trong [lộ trình](../../DEVELOPMENT_PHASES.md); không phát hành trước khi nghiệm thu các chức năng đã chốt.
+- Phát triển theo các phase trong [lộ trình](../DEVELOPMENT_PHASES.md); không phát hành trước khi nghiệm thu các chức năng đã chốt.
 
 ## Tài liệu thực hiện
 
-| Tài liệu | Nội dung |
-| --- | --- |
-| [BUSINESS_RULES.md](BUSINESS_RULES.md) | Người dùng, quyền, giá, kho, đơn, thanh toán và hậu mãi |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Kiến trúc, công nghệ, module, bảo mật và môi trường |
-| [DATA_MODEL.md](DATA_MODEL.md) | ERD, thực thể, constraint, transaction và index |
-| [API_CONTRACT.md](API_CONTRACT.md) | Quy ước API và request/response các luồng cốt lõi |
-| [ACCEPTANCE.md](ACCEPTANCE.md) | Ca nghiệm thu, bàn giao các phase sau và quyết định còn mở |
-| [asset-inventory.json](asset-inventory.json) | Kiểm kê dữ liệu và tài nguyên hiện có để chuyển đổi |
+| Tài liệu                                     | Nội dung                                                   |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| [BUSINESS_RULES.md](BUSINESS_RULES.md)       | Người dùng, quyền, giá, kho, đơn, thanh toán và hậu mãi    |
+| [ARCHITECTURE.md](ARCHITECTURE.md)           | Kiến trúc, công nghệ, module, bảo mật và môi trường        |
+| [DATA_MODEL.md](DATA_MODEL.md)               | ERD, thực thể, constraint, transaction và index            |
+| [API_CONTRACT.md](API_CONTRACT.md)           | Quy ước API và request/response các luồng cốt lõi          |
+| [ACCEPTANCE.md](ACCEPTANCE.md)               | Ca nghiệm thu, bàn giao các phase sau và quyết định còn mở |
+| [asset-inventory.json](asset-inventory.json) | Kiểm kê dữ liệu và tài nguyên hiện có để chuyển đổi        |
 
 ## Kết quả Phase 0
 

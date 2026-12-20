@@ -1,0 +1,193 @@
+.floating-support {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.floating-support-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.floating-support-channel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  color: #fff;
+  box-shadow: 0 4px 16px #00343d24;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  text-decoration: none;
+}
+.floating-support-messenger {
+  background: #1479f4;
+}
+.floating-support-channel.floating-support-zalo {
+  background: #0874eb;
+}
+.floating-support-zalo:not(.floating-support-channel) {
+  background: #fff;
+  color: #0874eb;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  line-height: 25px;
+  padding: 0 3px;
+}
+.floating-support-channel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px #00343d36;
+  color: #fff;
+}
+.floating-support-channel:focus-visible,
+.floating-support-toggle:focus-visible {
+  outline: 3px solid #ff774c;
+  outline-offset: 4px;
+}
+.floating-support-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #00383f;
+  color: #fff;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px #00272e1a;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.floating-support-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin-top: -5px;
+  border: 5px solid transparent;
+  border-left-color: #00383f;
+}
+.floating-support-tooltip small {
+  display: block;
+  color: #b8d8db;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.floating-support-channel:hover .floating-support-tooltip,
+.floating-support-channel:focus-visible .floating-support-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+.floating-support-pending {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #f6ae44;
+}
+.floating-support-toggle {
+  display: none;
+}
+.floating-support-notice {
+  position: absolute;
+  right: 68px;
+  bottom: 0;
+  width: 240px;
+  max-width: calc(100vw - 100px);
+  padding: 12px 30px 12px 14px;
+  background: #fff;
+  border: 1px solid #dce8e8;
+  border-radius: 10px;
+  box-shadow: 0 5px 24px #00383f22;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #25494f;
+}
+.floating-support-notice > button {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  padding: 3px;
+  color: #59767a;
+}
+@media (max-width: 640px) {
+  .floating-support {
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .floating-support-channels {
+    display: none;
+    gap: 10px;
+  }
+  .floating-support.is-open .floating-support-channels {
+    display: flex;
+  }
+  .floating-support-channel {
+    width: 48px;
+    height: 48px;
+    border-width: 2px;
+  }
+  .floating-support-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: 24px;
+    background: #005861;
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 16px #00343d29;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .floating-support-channel .floating-support-tooltip {
+    visibility: visible;
+    opacity: 1;
+    font-size: 11px;
+    padding: 7px 11px;
+    right: calc(100% + 10px);
+  }
+  .floating-support-notice {
+    right: 60px;
+    bottom: 58px;
+    max-width: calc(100vw - 90px);
+  }
+  body:has(
+      input:focus,
+      textarea:focus,
+      select:focus,
+      [contenteditable="true"]:focus
+    )
+    .floating-support {
+    display: none;
+  }
+  body:has(.floating-support) footer {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-support-channel,
+  .floating-support-tooltip {
+    transition: none;
+  }
+}

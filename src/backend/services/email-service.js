@@ -115,8 +115,8 @@ export async function renderEmail(db, config, runtime, event) {
       "Xem đơn và yêu cầu hỗ trợ: " +
         runtime.appUrl.replace(/\/$/, "") +
         "/#/" +
-        (order.userId ? "orders/" + order.id : "track-order"),
-      "Bạn cần đăng nhập hoặc xác minh email để xem thông tin đơn.",
+        (order.userId ? "orders/" + order.id : "orders"),
+      "Bạn cần đăng nhập tài khoản đã đặt hàng để xem thông tin đơn.",
     ];
   }
   if (!z.email().safeParse(to).success) return null;
@@ -302,7 +302,7 @@ export function startEmailWorker({ db, config, logger }) {
     running = null;
   const tick = () => {
     if (stopped || running) return;
-    running = dispatchEmails(db, config, {limit:1})
+    running = dispatchEmails(db, config, { limit: 1 })
       .catch((e) =>
         logger.error(
           { errorCode: e.code || "EMAIL_WORKER_ERROR" },

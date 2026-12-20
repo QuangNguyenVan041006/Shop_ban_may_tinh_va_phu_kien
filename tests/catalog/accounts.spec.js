@@ -66,7 +66,7 @@ test("signed-in customer changes password with confirmation and signs in again",
     page.getByRole("status").filter({ hasText: "Đã đổi mật khẩu thành công" }),
   ).toContainText("Đã đổi mật khẩu thành công");
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập để quản lý tài khoản" }),
+    page.getByRole("heading", { name: "Đăng nhập để tiếp tục" }),
   ).toBeVisible();
   await login(page, email, "new123");
   await expect(page.getByLabel("Email", { exact: true })).toHaveValue(email);
@@ -177,7 +177,7 @@ test("customer admin URL is denied and blocked session returns to login", async 
   ).toBeVisible();
 });
 
-test("guest order OTP unlocks only verified order and links it to the matching account", async ({
+test("legacy lookup redirects to account orders and cannot claim an unowned guest order", async ({
   page,
 }) => {
   const email = await register(page),
@@ -208,39 +208,17 @@ test("guest order OTP unlocks only verified order and links it to the matching a
         policyVersion: "browser-test",
       },
     });
-  await page.goto("/#/track-order");
-  await page.getByLabel("Mã đơn hàng", { exact: true }).fill(order.number);
-  await page
-    .getByLabel("Email hoặc số điện thoại đặt hàng", { exact: true })
-    .fill(email);
-  await page
-    .getByRole("button", { name: "Gửi mã xác minh", exact: true })
-    .click();
-  await expect(page.getByLabel("Mã xác minh", { exact: true })).toBeVisible();
-  const challenge = await db.orderChallenge.findFirstOrThrow({
-      where: { orderId: order.id },
-      orderBy: { createdAt: "desc" },
-    }),
-    event = await db.outboxEvent.findFirstOrThrow({
-      where: { aggregateId: challenge.id, type: "order.access-code" },
-    }),
-    payload = openNotification(event.payload, process.env.SESSION_SECRET);
-  await page.getByLabel("Mã xác minh", { exact: true }).fill(payload.code);
-  await page.getByRole("button", { name: "Xác minh", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Đơn " + order.number, exact: true }),
-  ).toBeVisible();
-  await page.goto("/");
   await login(page, email);
-  await page.goto("/#/orders/" + order.id);
-  await page
-    .getByRole("button", { name: "Liên kết đơn với tài khoản" })
-    .click();
-  await expect(
-    page.getByText("Đã liên kết đơn với tài khoản.", { exact: true }),
-  ).toBeVisible();
-  await page.goto("/#/orders");
-  await expect(
-    page.getByRole("heading", { name: "Đơn " + order.number, exact: true }),
-  ).toBeVisible();
+  await page.goto("/#/track-order");
+  await expect(page).toHaveURL(/#\/orders$/);
+  await expect(page.locator("main form")).toHaveCount(0);
+  expect((await page.request.get("/api/v1/orders/" + order.id)).status()).toBe(
+    404,
+  );
+  expect(
+    (await page.request.post("/api/v1/orders/" + order.id + "/claim")).status(),
+  ).toBe(404);
+  expect(
+    (await db.order.findUniqueOrThrow({ where: { id: order.id } })).userId,
+  ).toBeNull();
 });

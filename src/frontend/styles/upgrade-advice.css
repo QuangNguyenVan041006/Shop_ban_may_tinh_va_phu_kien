@@ -1,0 +1,346 @@
+.upgrade-entry {
+  display: block;
+  padding: 15px 20px;
+  margin-bottom: 18px;
+  border: 1px solid #badcd1;
+  border-radius: 12px;
+  background: #e8f7f0;
+  color: #086448;
+  font-weight: 650;
+  font-size: 13px;
+}
+.upgrade-header-entry {
+  font-weight: 650;
+  flex-shrink: 0;
+  color: #18694e;
+}
+.upgrade-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.upgrade-controls,
+.upgrade-results {
+  background: white;
+  border: 1px solid #dfe9e9;
+  padding: 20px;
+  border-radius: 15px;
+  min-width: 0;
+}
+.upgrade-controls h2 {
+  font-size: 17px;
+  font-weight: 750;
+  margin-bottom: 15px;
+  color: #135d51;
+}
+.upgrade-controls h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 22px 0 10px;
+}
+.upgrade-kind {
+  display: flex;
+  gap: 10px;
+}
+.upgrade-kind button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 9px;
+  font-size: 12px;
+  border: 1px solid #cfdfda;
+  border-radius: 9px;
+  flex: 1;
+}
+.upgrade-kind button[aria-pressed="true"] {
+  background: #e1f6ed;
+  color: #006750;
+  border-color: #77c7a9;
+  font-weight: 650;
+}
+.upgrade-help {
+  font-size: 11px;
+  color: #667e79;
+  line-height: 1.7;
+  margin: 9px 0;
+}
+.upgrade-board {
+  border: 1px solid #dbe8e3;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+.upgrade-board .build-part-row {
+  padding: 10px;
+  min-height: 80px;
+}
+.upgrade-board .build-part-label,
+.upgrade-board .build-part-detail strong {
+  display: none;
+}
+.upgrade-board .build-part-detail img {
+  width: 42px;
+  height: 42px;
+}
+.upgrade-board .build-part-detail p {
+  font-size: 11px;
+}
+.upgrade-board-guide {
+  color: #27695b;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 13px 0 20px;
+}
+.upgrade-board-guide summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.upgrade-board-guide p {
+  margin-top: 9px;
+}
+.upgrade-board-guide a {
+  text-decoration: underline;
+}
+.upgrade-controls form {
+  display: grid;
+  gap: 12px;
+}
+.upgrade-controls fieldset {
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid #e4edeb;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.upgrade-controls legend {
+  font-size: 13px;
+  padding: 0 8px 0 0;
+  color: #27695b;
+}
+.upgrade-controls fieldset > label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+}
+.upgrade-controls input,
+.upgrade-controls select {
+  font-size: 12px;
+}
+.upgrade-controls .primary,
+.upgrade-controls .outline {
+  width: 100%;
+  font-size: 12px;
+}
+.upgrade-results-heading h2 {
+  color: #135d51;
+  font-size: 20px;
+  margin-bottom: 9px;
+  font-weight: 750;
+}
+.upgrade-results-heading p {
+  color: #667e79;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.upgrade-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+.upgrade-status {
+  display: inline-block;
+  font-size: 10px;
+  padding: 6px 9px;
+  line-height: 1.5;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.upgrade-compatible {
+  background: #ddf5e8;
+  color: #13613b;
+}
+.upgrade-unknown {
+  background: #fff1ce;
+  color: #7d5916;
+}
+.upgrade-incompatible {
+  background: #ffe6e0;
+  color: #9d3028;
+}
+.upgrade-results > .alert {
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.upgrade-card .pic {
+  display: block;
+  height: 175px;
+  aspect-ratio: auto;
+}
+.upgrade-card > .upgrade-status {
+  align-self: flex-start;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+.upgrade-card .pricewrap {
+  margin-top: 0;
+}
+.upgrade-card .productbottom {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.upgrade-card-advice {
+  width: 100%;
+  flex-basis: 100%;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.upgrade-card-advice dl {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.upgrade-card-advice dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.upgrade-card-advice dt {
+  color: #71827d;
+}
+.upgrade-card-advice dd {
+  font-weight: 650;
+  margin: 0;
+  text-align: right;
+}
+.upgrade-card-advice ul {
+  padding-left: 17px;
+  list-style: disc;
+  margin: 11px 0;
+  color: #476958;
+}
+.upgrade-card-advice details {
+  background: #f1f7f5;
+  padding: 9px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+.upgrade-card-advice summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #24715b;
+}
+.upgrade-card-advice p {
+  color: #6a7e76;
+  font-size: 10px;
+}
+.upgrade-card-advice > a {
+  display: block;
+  color: #126b56;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+.upgrade-card .stock {
+  width: 100%;
+  font-size: 11px;
+}
+.upgrade-card .buybutton {
+  padding: 6px;
+}
+.upgrade-card .buybutton span {
+  display: none;
+}
+.upgrade-card .buybutton svg {
+  background: none;
+}
+@media (max-width: 1000px) {
+  .upgrade-layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .upgrade-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .upgrade-layout {
+    grid-template-columns: 1fr;
+  }
+  .upgrade-controls,
+  .upgrade-results {
+    padding: 16px;
+  }
+  .upgrade-card .pic {
+    height: 200px;
+  }
+  .upgrade-card h3 {
+    font-size: 13px;
+    height: 41px;
+  }
+  .upgrade-entry {
+    padding: 14px;
+    font-size: 12px;
+  }
+}
+html[data-store-theme="dark"] :is(.upgrade-controls, .upgrade-results) {
+  background: #1c2531;
+  border-color: #405064;
+}
+html[data-store-theme="dark"]
+  :is(.upgrade-controls h2, .upgrade-results-heading h2) {
+  color: #d4f2e5;
+}
+html[data-store-theme="dark"]
+  :is(
+    .upgrade-help,
+    .upgrade-results-heading p,
+    .upgrade-card-advice dt,
+    .upgrade-card-advice p
+  ) {
+  color: #bccdc7;
+}
+html[data-store-theme="dark"]
+  :is(
+    .upgrade-entry,
+    .upgrade-kind button[aria-pressed="true"],
+    .upgrade-card-advice details
+  ) {
+  background: #24493c;
+  color: #c6efdb;
+  border-color: #507c68;
+}
+html[data-store-theme="dark"]
+  :is(
+    .upgrade-board-guide,
+    .upgrade-controls legend,
+    .upgrade-card-advice summary,
+    .upgrade-card-advice > a,
+    .upgrade-header-entry
+  ) {
+  color: #b9eacd;
+}
+html[data-store-theme="dark"]
+  :is(.upgrade-board, .upgrade-controls fieldset, .upgrade-kind button) {
+  border-color: #53685f;
+}
+html[data-store-theme="dark"] .upgrade-compatible {
+  background: #244f38;
+  color: #c9f0d9;
+}
+html[data-store-theme="dark"] .upgrade-unknown {
+  background: #4d3b21;
+  color: #ffdf9e;
+}
+html[data-store-theme="dark"] .upgrade-incompatible {
+  background: #51312e;
+  color: #ffc4b8;
+}
+html[data-store-theme="dark"] .upgrade-card-advice ul {
+  color: #d4e6dc;
+}

@@ -11,7 +11,7 @@ import { getPreviewCatalog } from "../services/preview-data.js";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { useMockData } from "../config/runtime.js";
 export function BuildPCPage() {
-  const { add, setNotice } = useStore(),
+  const { add, setNotice, requireAccount } = useStore(),
     [selected, S] = useState({});
   const preview = useAsyncResource(getPreviewCatalog, "build-preview");
   const { groups = [], products = [] } = preview.data || {};
@@ -22,7 +22,8 @@ export function BuildPCPage() {
       setNotice("Hãy chọn ít nhất một linh kiện.");
       return;
     }
-    for (const id of chosen) await add(id);
+    if (!(await requireAccount())) return;
+    for (const id of chosen) if (!(await add(id))) return;
     setNotice("Đã thêm " + chosen.length + " linh kiện vào giỏ tham khảo.");
   }
   return (

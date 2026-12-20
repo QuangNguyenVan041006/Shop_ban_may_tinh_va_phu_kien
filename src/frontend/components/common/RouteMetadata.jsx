@@ -20,6 +20,8 @@ export function RouteMetadata() {
     "/": "Cửa hàng PC và phụ kiện Hà Nội",
     "/catalog": "Danh sách sản phẩm",
     "/build": "Xây dựng cấu hình PC",
+    "/pc-advisor": "Gợi ý PC theo nhu cầu và ngân sách",
+    "/upgrade-advice": "Tư vấn nâng cấp RAM và SSD",
     "/cart": "Giỏ hàng",
     "/checkout": "Đặt hàng",
     "/orders": "Đơn hàng",

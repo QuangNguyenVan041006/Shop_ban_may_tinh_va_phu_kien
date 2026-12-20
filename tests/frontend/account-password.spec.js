@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 
 test("registration requires matching password confirmation before sending", async ({
   page,
@@ -27,7 +27,10 @@ test("registration requires matching password confirmation before sending", asyn
     });
   });
   await page.goto("/#/account");
-  await page.getByRole("button", { name: "Đăng ký", exact: true }).click();
+  await page
+    .locator(".top-account")
+    .getByRole("button", { name: "Đăng ký", exact: true })
+    .click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Họ và tên", { exact: true }).fill("Test");
   await dialog.getByLabel("Email", { exact: true }).fill("test@example.test");
@@ -120,7 +123,7 @@ test("account password form validates confirmation, reports incorrect current pa
     page.getByRole("status").filter({ hasText: "Đã đổi mật khẩu thành công" }),
   ).toContainText("Đã đổi mật khẩu thành công");
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập để quản lý tài khoản" }),
+    page.getByRole("heading", { name: "Đăng nhập để tiếp tục" }),
   ).toBeVisible();
   expect(writes).toBe(2);
 });

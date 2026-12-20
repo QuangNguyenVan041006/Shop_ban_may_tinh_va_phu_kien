@@ -1,0 +1,2187 @@
+{
+  "source": "public-product-facts-v1",
+  "sampleOnly": true,
+  "products": [
+    {
+      "sourceId": "e58c5e9ce23c024c745c2f53",
+      "category": "ban-phim",
+      "name": "Bàn phím gaming ASUS ROG Azoth 96 HE White",
+      "brand": "ASUS",
+      "price": 8190000,
+      "facts": [
+        {
+          "label": "Kích thước/Layout",
+          "value": "96%"
+        },
+        {
+          "label": "Phương thức kết nối",
+          "value": "Bluetooth 5.0, Wireless 2.4GHz, USB Type-C to Type-A"
+        },
+        {
+          "label": "Chất liệu vỏ",
+          "value": "Kim loại"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/e58c5e9ce23c024c745c2f53-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-gaming-asus-rog-azoth-96-he-white-1_a55dfa663d2c4919ac0c08f9cc18d36c.jpg"
+        },
+        {
+          "local": "/assets/catalog/e58c5e9ce23c024c745c2f53-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-gaming-asus-rog-azoth-96-he-white-2_62d03802fdc040838d749167f48293ca.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ban-phim-gaming-asus-rog-azoth-96-he-white",
+      "collectionUrl": "https://gearvn.com/collections/ban-phim-co",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "2880221410be3be3cf857112",
+      "category": "ban-phim",
+      "name": "Bàn phím gaming ASUS ROG Azoth 96 HE Black",
+      "brand": "ASUS",
+      "price": 9590000,
+      "facts": [
+        {
+          "label": "Kích thước/Layout",
+          "value": "96%"
+        },
+        {
+          "label": "Phương thức kết nối",
+          "value": "Wireless 2.4GHz, USB Type-C to Type-A, Bluetooth 5.0"
+        },
+        {
+          "label": "Chất liệu vỏ",
+          "value": "Kim loại"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/2880221410be3be3cf857112-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-gaming-asus-rog-azoth-96-he-black-2_dd879173c9dd43caa2611bf50c9de0b9.jpg"
+        },
+        {
+          "local": "/assets/catalog/2880221410be3be3cf857112-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-gaming-asus-rog-azoth-96-he-black-10_d3058f7cdb394356ab5312ddfc196070.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ban-phim-gaming-asus-rog-azoth-96-he-black",
+      "collectionUrl": "https://gearvn.com/collections/ban-phim-co",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "ffa85305dc119c88325df8de",
+      "category": "ban-phim",
+      "name": "Bàn phím ASUS M709 ROG AZOTH EXTREME E20 NX Snow",
+      "brand": "ASUS",
+      "price": 17990000,
+      "facts": [
+        {
+          "label": "Kích thước/Layout",
+          "value": "75%"
+        },
+        {
+          "label": "Số lượng phím",
+          "value": "81 phím"
+        },
+        {
+          "label": "Phương thức kết nối",
+          "value": "2.4GHz (ROG SpeedNova), Bluetooth 5.1, USB Type-C"
+        },
+        {
+          "label": "Chất liệu Keycap",
+          "value": "PBT Double Shot"
+        },
+        {
+          "label": "Chất liệu vỏ",
+          "value": "Nhôm CNC + Carbon fiber (plate)"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB per-key (AURA Sync)"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/ffa85305dc119c88325df8de-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-asus-m709-rog-azoth-extreme-e20-nx-snow-1_76392623d727434ea5feb0de029cc875.jpg"
+        },
+        {
+          "local": "/assets/catalog/ffa85305dc119c88325df8de-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-asus-m709-rog-azoth-extreme-e20-nx-snow-3_6718c8a57ab34133ae98fa7684ba606b.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ban-phim-asus-m709-rog-azoth-extreme-e20-nx-snow",
+      "collectionUrl": "https://gearvn.com/collections/ban-phim-co",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "14a594a49fea2d7eebce65ee",
+      "category": "ban-phim",
+      "name": "Bàn phím AULA S102 Pro TM (Xanh lá be) S10204",
+      "brand": "AULA",
+      "price": 790000,
+      "facts": [
+        {
+          "label": "Kích thước/Layout",
+          "value": "Fullsize (100%)"
+        },
+        {
+          "label": "Số lượng phím",
+          "value": "105 phím"
+        },
+        {
+          "label": "Phương thức kết nối",
+          "value": "Bluetooth, Có dây, Wireless 2.4GHz"
+        },
+        {
+          "label": "Chất liệu Keycap",
+          "value": "PBT"
+        },
+        {
+          "label": "Chất liệu vỏ",
+          "value": "Nhựa"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/14a594a49fea2d7eebce65ee-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-aula-s102-pro-tm-xanh-la-be-s10204-1_1fbfd1a03efc48719577eee437e2fc01.jpg"
+        },
+        {
+          "local": "/assets/catalog/14a594a49fea2d7eebce65ee-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-aula-s102-pro-tm-xanh-la-be-s10204-3_f8333708f37e453381f5d0f3cfb1957c.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ban-phim-aula-s102-pro-tm-xanh-la-be-s10204",
+      "collectionUrl": "https://gearvn.com/collections/ban-phim-co",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "0ad68a1e39408684a3815a6e",
+      "category": "ban-phim",
+      "name": "Bàn phím AULA S102 Pro TM (Xám be xanh ngọc) S10206",
+      "brand": "AULA",
+      "price": 790000,
+      "facts": [
+        {
+          "label": "Kích thước/Layout",
+          "value": "Fullsize (100%)"
+        },
+        {
+          "label": "Số lượng phím",
+          "value": "105 phím"
+        },
+        {
+          "label": "Phương thức kết nối",
+          "value": "Bluetooth, Wireless 2.4GHz, Có dây"
+        },
+        {
+          "label": "Chất liệu Keycap",
+          "value": "PBT"
+        },
+        {
+          "label": "Chất liệu vỏ",
+          "value": "Nhựa"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "150"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/0ad68a1e39408684a3815a6e-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-aula-s102-pro-tm-xam-be-xanh-ngoc-s10206-1_c2d7d96893314a09bcd6c8444f597181.jpg"
+        },
+        {
+          "local": "/assets/catalog/0ad68a1e39408684a3815a6e-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-aula-s102-pro-tm-xam-be-xanh-ngoc-s10206-3_f92f62674ff0441aad4cb8463cc9e172.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ban-phim-aula-s102-pro-tm-xam-be-xanh-ngoc-s10206",
+      "collectionUrl": "https://gearvn.com/collections/ban-phim-co",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "aee893199311fa32390b6f74",
+      "category": "ban-phim",
+      "name": "Bàn phím AULA S99 Pro TM (Xanh dương be tím) S9904",
+      "brand": "AULA",
+      "price": 790000,
+      "facts": [
+        {
+          "label": "Kích thước/Layout",
+          "value": "99"
+        },
+        {
+          "label": "Số lượng phím",
+          "value": "99 phím"
+        },
+        {
+          "label": "Phương thức kết nối",
+          "value": "Bluetooth, Có dây, Wireless 2.4GHz"
+        },
+        {
+          "label": "Chất liệu Keycap",
+          "value": "ABS"
+        },
+        {
+          "label": "Chất liệu vỏ",
+          "value": "Nhựa"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/aee893199311fa32390b6f74-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ban-phim-aula-s99-pro-tm-xanh-duong-be-tim-s9904-1_c7a4a79d936e45c49015e7ea85ffea25.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ban-phim-aula-s99-pro-tm-xanh-duong-be-tim-s9904",
+      "collectionUrl": "https://gearvn.com/collections/ban-phim-co",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "fdc84d7dbe512bf57bf1a241",
+      "category": "chuot",
+      "name": "Chuột ASUS ROG Strix Impact III Wireless",
+      "brand": "ASUS",
+      "price": 790000,
+      "facts": [
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Bluetooth, Không dây 2.4GHz"
+        },
+        {
+          "label": "Cảm biến (Sensor)",
+          "value": "Quang học"
+        },
+        {
+          "label": "Độ phân giải (DPI)",
+          "value": "1 - 36000 DPI"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "57 g"
+        },
+        {
+          "label": "Loại pin",
+          "value": "Pin AA, Pin AAA"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/fdc84d7dbe512bf57bf1a241-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/rog-strix-impact-iii-wireless-01_10840e27a1e3424a968ad1aa1164707e.jpg"
+        },
+        {
+          "local": "/assets/catalog/fdc84d7dbe512bf57bf1a241-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/impact-iii-wireless-1_b43da959481841769eb1899d9ce1e32e_1024x1024_thumb_56af8e8918cb40a48d3b2c92ec9e0139.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/chuot-asus-rog-strix-impact-iii-wireless",
+      "collectionUrl": "https://gearvn.com/collections/chuot-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "39901f0ebf6475afa134f76e",
+      "category": "chuot",
+      "name": "Chuột Asus TUF Gaming M3 Gen II",
+      "brand": "ASUS",
+      "price": 380000,
+      "facts": [
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Có dây USB"
+        },
+        {
+          "label": "Cảm biến (Sensor)",
+          "value": "PAW3318"
+        },
+        {
+          "label": "Độ phân giải (DPI)",
+          "value": "200 - 8000 DPI"
+        },
+        {
+          "label": "Polling Rate",
+          "value": "1000 Hz"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "60 g"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/39901f0ebf6475afa134f76e-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tuf_m3_gen2_5_7ddd4bb4514f4e5894f6197b2bb1ada0.webp"
+        },
+        {
+          "local": "/assets/catalog/39901f0ebf6475afa134f76e-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1_7c8fb33f317a498a8bf440d4e1cfe7e1.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/chuot-asus-tuf-gaming-m3-gen-ii",
+      "collectionUrl": "https://gearvn.com/collections/chuot-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "be3044c79ce10983027f2293",
+      "category": "chuot",
+      "name": "Chuột Logitech G102 LightSync Black",
+      "brand": "Logitech",
+      "price": 400000,
+      "facts": [
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Có dây USB"
+        },
+        {
+          "label": "Cảm biến (Sensor)",
+          "value": "Quang học"
+        },
+        {
+          "label": "Độ phân giải (DPI)",
+          "value": "200 - 8000 DPI"
+        },
+        {
+          "label": "Polling Rate",
+          "value": "1000 Hz"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "85 g"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "RGB 16.8 triệu màu"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/be3044c79ce10983027f2293-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/logitech-g102-lightsync-rgb-black-1_bf4f5774229c4a0f81b8e8a2feebe4d8_aeb4ae49ee844c3e9d315883d4e482d4.jpg"
+        },
+        {
+          "local": "/assets/catalog/be3044c79ce10983027f2293-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/logitech-g102-lightsync-rgb-black-2_7788492f5ed748248bd8cb2e967f9cc3_705d7bb9777440eab14aedb8e3975545.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/chuot-logitech-g102-lightsync-rgb-black",
+      "collectionUrl": "https://gearvn.com/collections/chuot-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "7053838e4bd34b2d8109f1ec",
+      "category": "chuot",
+      "name": "Chuột Razer DeathAdder Essential (RZ01-03850100-R3M1)",
+      "brand": "Razer",
+      "price": 370000,
+      "facts": [
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Có dây USB"
+        },
+        {
+          "label": "Cảm biến (Sensor)",
+          "value": "Quang học"
+        },
+        {
+          "label": "Độ phân giải (DPI)",
+          "value": "6400 DPI"
+        },
+        {
+          "label": "Polling Rate",
+          "value": "1000 Hz"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "96 g"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "LED đơn sắc"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/7053838e4bd34b2d8109f1ec-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/thumbchuot_7445abea69bf461e881eeba2b6cbbd8d.jpg"
+        },
+        {
+          "local": "/assets/catalog/7053838e4bd34b2d8109f1ec-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/tttttt_a3febd70c7f74160abf2441546d1a8c0_95c2516690034447b7b8b4bf44b6c631.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/razer-deathadder-essential",
+      "collectionUrl": "https://gearvn.com/collections/chuot-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "cfcd4426ed01f02e2790f5d5",
+      "category": "chuot",
+      "name": "Chuột Logitech G304 Wireless",
+      "brand": "Logitech",
+      "price": 725000,
+      "facts": [
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Wireless"
+        },
+        {
+          "label": "Cảm biến (Sensor)",
+          "value": "HERO (High Efficiency Rated Optical)"
+        },
+        {
+          "label": "Độ phân giải (DPI)",
+          "value": "200 - 12000 DPI"
+        },
+        {
+          "label": "Polling Rate",
+          "value": "1000 Hz"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "99 g"
+        },
+        {
+          "label": "Loại pin",
+          "value": "Pin AA"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/cfcd4426ed01f02e2790f5d5-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/gvn_log_g304_3df28cd60a48412b8fb1d2ff762dc6a9_1f12340f2e6b4b8892163de0a06676f2.png"
+        },
+        {
+          "local": "/assets/catalog/cfcd4426ed01f02e2790f5d5-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g304-lightspeed-wireless-1_a4790c21da6c4b66ab7696072d1170ce.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/chuot-logitech-g304-lightspeed-wireless",
+      "collectionUrl": "https://gearvn.com/collections/chuot-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "ed9bf3afc845bdbab5e6da91",
+      "category": "chuot",
+      "name": "Chuột không dây Logitech M331 Silent Black",
+      "brand": "Logitech",
+      "price": 360000,
+      "facts": [
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Wireless"
+        },
+        {
+          "label": "Cảm biến (Sensor)",
+          "value": "Quang học"
+        },
+        {
+          "label": "Độ phân giải (DPI)",
+          "value": "1000 - 1000 DPI"
+        },
+        {
+          "label": "Polling Rate",
+          "value": "125 Hz"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "91 g"
+        },
+        {
+          "label": "Loại pin",
+          "value": "Pin AA"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/ed9bf3afc845bdbab5e6da91-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/m331n_graphite_top_91cef3d27a5240fbb196cd44c2c18914.png"
+        },
+        {
+          "local": "/assets/catalog/ed9bf3afc845bdbab5e6da91-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/m331n_black_profile_fd2dd77ff5d84a358051ac14aa7c99d6.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/chuot-khong-day-logitech-m331-silent",
+      "collectionUrl": "https://gearvn.com/collections/chuot-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "cc57c4b130f040ea18556bf9",
+      "category": "tai-nghe",
+      "name": "Tai nghe Asus ROG Cetra II Core",
+      "brand": "ASUS",
+      "price": 730000,
+      "facts": [
+        {
+          "label": "Phương thức kết nối",
+          "value": "Kết nối có dây"
+        },
+        {
+          "label": "Kiểu tai nghe",
+          "value": "In-ear"
+        },
+        {
+          "label": "Tương thích",
+          "value": "PC/Laptop, Mobile/Smartphone, Nintendo Switch, PS4, PS48"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "Không"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "28 g"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/cc57c4b130f040ea18556bf9-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/rog-cetra-ii-core-07_00ee357bf55a4cb7acab9c8a274c59ff.jpg"
+        },
+        {
+          "local": "/assets/catalog/cc57c4b130f040ea18556bf9-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/rog-cetra-ii-core-03_72ce1a95f207491cba8fa94ecdf350c5.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tai-nghe-asus-rog-cetra-ii-core",
+      "collectionUrl": "https://gearvn.com/collections/tai-nghe-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "af072db3effdc617b3b7f9a6",
+      "category": "tai-nghe",
+      "name": "Tai nghe Logitech PRO X3 Lightspeed Magenta",
+      "brand": "Logitech",
+      "price": 5490000,
+      "facts": [
+        {
+          "label": "Phương thức kết nối",
+          "value": "Không dây 2.4GHz, Bluetooth, Có dây"
+        },
+        {
+          "label": "Kiểu tai nghe",
+          "value": "Over-ear"
+        },
+        {
+          "label": "Tương thích",
+          "value": "PC, Mac, PlayStation"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "356 g"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Hồng"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/af072db3effdc617b3b7f9a6-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-logitech-pro-x3-lightspeed-magenta-1_d6796962d52e431298fa481ebf6be041.jpg"
+        },
+        {
+          "local": "/assets/catalog/af072db3effdc617b3b7f9a6-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-logitech-pro-x3-lightspeed-magenta-6_ad7103daea814ed1a686d5251801a8e4.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tai-nghe-logitech-pro-x3-lightspeed-magenta",
+      "collectionUrl": "https://gearvn.com/collections/tai-nghe-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "862ee2fc7df8567ad4276950",
+      "category": "tai-nghe",
+      "name": "Tai nghe Logitech PRO X3 Lightspeed White",
+      "brand": "Logitech",
+      "price": 5490000,
+      "facts": [
+        {
+          "label": "Phương thức kết nối",
+          "value": "Không dây 2.4GHz, Bluetooth, Có dây"
+        },
+        {
+          "label": "Kiểu tai nghe",
+          "value": "Over-ear"
+        },
+        {
+          "label": "Tương thích",
+          "value": "PC, Mac, PlayStation"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "356 g"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Trắng"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/862ee2fc7df8567ad4276950-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-logitech-pro-x3-lightspeed-white-1_b7783259cc164d35a97e6c10e9debf4b.jpg"
+        },
+        {
+          "local": "/assets/catalog/862ee2fc7df8567ad4276950-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-logitech-pro-x3-lightspeed-white-6_5e59654d07004c2dad877459cd7668cf.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tai-nghe-logitech-pro-x3-lightspeed-white",
+      "collectionUrl": "https://gearvn.com/collections/tai-nghe-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "6a6eee4e5841b9e4695ff9a9",
+      "category": "tai-nghe",
+      "name": "Tai nghe Logitech PRO X3 Lightspeed Black",
+      "brand": "Logitech",
+      "price": 5490000,
+      "facts": [
+        {
+          "label": "Phương thức kết nối",
+          "value": "Không dây 2.4GHz, Bluetooth, Có dây"
+        },
+        {
+          "label": "Kiểu tai nghe",
+          "value": "Over-ear"
+        },
+        {
+          "label": "Tương thích",
+          "value": "PC, Mac, PlayStation"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "356 g"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/6a6eee4e5841b9e4695ff9a9-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-logitech-pro-x3-lightspeed-black-1_07fc74080ec74857b6edb743312366a9.jpg"
+        },
+        {
+          "local": "/assets/catalog/6a6eee4e5841b9e4695ff9a9-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-logitech-pro-x3-lightspeed-black-6_19741970f5d3470d81fc1dc6cc26288a.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tai-nghe-logitech-pro-x3-lightspeed-black",
+      "collectionUrl": "https://gearvn.com/collections/tai-nghe-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "50ca8a498d243b2af9306381",
+      "category": "tai-nghe",
+      "name": "Tai nghe HyperX Cloud Stinger Core II",
+      "brand": "HyperX",
+      "price": 790000,
+      "facts": [
+        {
+          "label": "Phương thức kết nối",
+          "value": "Có dây"
+        },
+        {
+          "label": "Kiểu tai nghe",
+          "value": "Over-ear"
+        },
+        {
+          "label": "Tương thích",
+          "value": "PC/Laptop, Mobile/Smartphone, Nintendo Switch, PS4, PS12"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "Không"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "244 g"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/50ca8a498d243b2af9306381-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/thumbtainghe_499f42bf16fe47d28ab00bffb7bd5748_47730811ddaf40a0a969f4e4d49c7b27.png"
+        },
+        {
+          "local": "/assets/catalog/50ca8a498d243b2af9306381-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/_cloud_stinger_2_core_5_extended_900x_e48069d81fed4099aa18b29b624be928_5832fe76ef4e4b7eadad773d5a3726d0.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tai-nghe-hyperx-cloud-stinger-core-ii",
+      "collectionUrl": "https://gearvn.com/collections/tai-nghe-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "31928a4592fae862d816bcc8",
+      "category": "tai-nghe",
+      "name": "Tai nghe HP HYPERX Cloud Earbuds III Black",
+      "brand": "HyperX",
+      "price": 990000,
+      "facts": [
+        {
+          "label": "Phương thức kết nối",
+          "value": "Có dây"
+        },
+        {
+          "label": "Kiểu tai nghe",
+          "value": "In-ear"
+        },
+        {
+          "label": "Tương thích",
+          "value": "PC, Nintendo Switch, Tay cầm chơi game"
+        },
+        {
+          "label": "Đèn LED",
+          "value": "Không"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "21.2 g"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/31928a4592fae862d816bcc8-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-hp-hyperx-cloud-earbuds-iii-black-1_bd1f96282e75416188b62a1e1fa1bb69.jpg"
+        },
+        {
+          "local": "/assets/catalog/31928a4592fae862d816bcc8-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/tai-nghe-hp-hyperx-cloud-earbuds-iii-black-2_390f9d5c571a452a80d53a5e39768e9e.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tai-nghe-hp-hyperx-cloud-earbuds-iii-black",
+      "collectionUrl": "https://gearvn.com/collections/tai-nghe-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "fb2acda0a173b3e69e94568c",
+      "category": "ghe-gaming",
+      "name": "Ghế Acer Predator Gaming PGC331 Black",
+      "brand": "ACER",
+      "price": 8990000,
+      "facts": [
+        {
+          "label": "Kiểu thiết kế",
+          "value": "Gaming"
+        },
+        {
+          "label": "Chất liệu lưng",
+          "value": "Da Pleather"
+        },
+        {
+          "label": "Chất liệu đệm ngồi",
+          "value": "Mút đúc mật độ cao bọc da Pleather"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Độ ngả lưng",
+          "value": "90-135 °"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/fb2acda0a173b3e69e94568c-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-acer-predator-gaming-pgc331-black-1_22c764515cbd458da7445c252731f6dc.jpg"
+        },
+        {
+          "local": "/assets/catalog/fb2acda0a173b3e69e94568c-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-acer-predator-gaming-pgc331-black-2_623997b7312642dc87e733c3d0a343b1.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ghe-acer-predator-gaming-pgc331-black",
+      "collectionUrl": "https://gearvn.com/collections/ghe-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "93dccf1636e15f54fca94de1",
+      "category": "ghe-gaming",
+      "name": "Ghế gaming E-Dra EGC2026LUX",
+      "brand": "E-Dra",
+      "price": 7290000,
+      "facts": [
+        {
+          "label": "Kiểu thiết kế",
+          "value": "Gaming"
+        },
+        {
+          "label": "Chất liệu chân ghế",
+          "value": "Kim loại"
+        },
+        {
+          "label": "Chất liệu lưng",
+          "value": "Da Nappa cao cấp"
+        },
+        {
+          "label": "Chất liệu đệm ngồi",
+          "value": "Da Nappa cao cấp"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Độ ngả lưng",
+          "value": "170 °"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/93dccf1636e15f54fca94de1-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-e-dra-egc2026lux-1_723ed93cedbd486e8d6c626eaa0e053e.jpg"
+        },
+        {
+          "local": "/assets/catalog/93dccf1636e15f54fca94de1-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-e-dra-egc2026lux-5_bbf48566b3fd43b5bd8b294580c217e0.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ghe-gaming-e-dra-egc2026lux",
+      "collectionUrl": "https://gearvn.com/collections/ghe-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "56f808a01a23d7706f9739b9",
+      "category": "ghe-gaming",
+      "name": "Ghế gaming Razer Iskur V2 X NewGen Quartz (RZ38-05311000-R3CA)",
+      "brand": "Razer",
+      "price": 8900000,
+      "facts": [
+        {
+          "label": "Kiểu thiết kế",
+          "value": "Gaming"
+        },
+        {
+          "label": "Chất liệu lưng",
+          "value": "Da EPU (Gen-2 EPU Leather - Mát & bền)"
+        },
+        {
+          "label": "Chất liệu đệm ngồi",
+          "value": "Đệm mút đúc mật độ cao (Cold-cured foam)"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Hồng"
+        },
+        {
+          "label": "Độ ngả lưng",
+          "value": "152 °"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/56f808a01a23d7706f9739b9-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-x-newgen-quartz-1_5c814fd25fae46858abf73bacae63b75.jpg"
+        },
+        {
+          "local": "/assets/catalog/56f808a01a23d7706f9739b9-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-x-newgen-quartz-2_bdc9451c059949579c23c70d3ec6144d.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ghe-gaming-razer-iskur-v2-x-newgen-quartz-rz38-05311000-r3ca",
+      "collectionUrl": "https://gearvn.com/collections/ghe-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "52fbf021050be96c01d3bd4f",
+      "category": "ghe-gaming",
+      "name": "Ghế gaming Razer Iskur V2 X NewGen Black Green (RZ38-05310700-R3CA)",
+      "brand": "Razer",
+      "price": 8900000,
+      "facts": [
+        {
+          "label": "Kiểu thiết kế",
+          "value": "Gaming"
+        },
+        {
+          "label": "Chất liệu lưng",
+          "value": "Da EPU (Gen-2 EPU Leather - Mát & bền)"
+        },
+        {
+          "label": "Chất liệu đệm ngồi",
+          "value": "Đệm mút đúc mật độ cao (Cold-cured foam)"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen, Xanh lá"
+        },
+        {
+          "label": "Độ ngả lưng",
+          "value": "152 °"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/52fbf021050be96c01d3bd4f-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-x-newgen-black-green-1_f9e8c91c1f474faa9466e50beaaae75d.jpg"
+        },
+        {
+          "local": "/assets/catalog/52fbf021050be96c01d3bd4f-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-x-newgen-black-green-2_f6a954a22e2e4ff48c4b63a939be0c97.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ghe-gaming-razer-iskur-v2-x-newgen-black-green-rz38-05310700-r3ca",
+      "collectionUrl": "https://gearvn.com/collections/ghe-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "c17c16c0aa47c667465636ac",
+      "category": "ghe-gaming",
+      "name": "Ghế gaming Razer Iskur V2 NewGen Quartz (RZ38-04900900-R3CA)",
+      "brand": "Razer",
+      "price": 17090000,
+      "facts": [
+        {
+          "label": "Kiểu thiết kế",
+          "value": "Gaming"
+        },
+        {
+          "label": "Chất liệu lưng",
+          "value": "Da EPU (Gen-2 EPU Leather - Chống bong tróc 13 lần da PU)"
+        },
+        {
+          "label": "Chất liệu đệm ngồi",
+          "value": "Đệm đúc mật độ kép (Dual-density foam - Êm hơn bản X)"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Hồng"
+        },
+        {
+          "label": "Độ ngả lưng",
+          "value": "152 độ (Reactive Seat Tilt - Ngả lưng phản hồi theo trọng lượng) °"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/c17c16c0aa47c667465636ac-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-newgen-quartz-rz38-04900900-r3ca-1_1bf5a001537b45eeb1cd1403b4389d37.jpg"
+        },
+        {
+          "local": "/assets/catalog/c17c16c0aa47c667465636ac-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-newgen-quartz-rz38-04900900-r3ca-2_8dbfca486e2b4758b43bcb69a36c4497.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ghe-gaming-razer-iskur-v2-newgen-quartz-rz38-04900900-r3ca",
+      "collectionUrl": "https://gearvn.com/collections/ghe-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "945314a7d02cb6848185d2c1",
+      "category": "ghe-gaming",
+      "name": "Ghế gaming Razer Iskur V2 NewGen Gray (RZ38-04901000-R3CA)",
+      "brand": "Razer",
+      "price": 17090000,
+      "facts": [
+        {
+          "label": "Kiểu thiết kế",
+          "value": "Gaming"
+        },
+        {
+          "label": "Chất liệu lưng",
+          "value": "Da EPU (Gen-2 EPU Leather - Chống bong tróc 13 lần da PU)"
+        },
+        {
+          "label": "Chất liệu đệm ngồi",
+          "value": "Đệm đúc mật độ kép (Dual-density foam - Êm hơn bản X)"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Xám"
+        },
+        {
+          "label": "Độ ngả lưng",
+          "value": "152 độ (Reactive Seat Tilt - Ngả lưng phản hồi theo trọng lượng) °"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/945314a7d02cb6848185d2c1-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-newgen-gray-rz38-04901000-r3ca-1_175898df9e4a408ba6ea24e9cb2018cd.jpg"
+        },
+        {
+          "local": "/assets/catalog/945314a7d02cb6848185d2c1-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/ghe-gaming-razer-iskur-v2-newgen-gray-rz38-04901000-r3ca-2_3d84ee652ed648508c609a2783758cea.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/ghe-gaming-razer-iskur-v2-newgen-gray-rz38-04901000-r3ca",
+      "collectionUrl": "https://gearvn.com/collections/ghe-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "a8b76523fb43e0a882bfafec",
+      "category": "tan-nhiet",
+      "name": "Tản nhiệt AIO MSI MAG CORELIQUID I360 BLACK",
+      "brand": "MSI",
+      "price": 3990000,
+      "facts": [
+        {
+          "label": "Loại sản phẩm",
+          "value": "Tản nhiệt nước"
+        },
+        {
+          "label": "Số quạt",
+          "value": "3"
+        },
+        {
+          "label": "LED",
+          "value": "ARGB"
+        },
+        {
+          "label": "Kích thước quạt tản",
+          "value": "120 mm"
+        },
+        {
+          "label": "Tốc độ quạt",
+          "value": "2350 RPM"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/a8b76523fb43e0a882bfafec-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024_7abc33bad81f4ec6ae271a23224c21e6.png"
+        },
+        {
+          "local": "/assets/catalog/a8b76523fb43e0a882bfafec-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024__1__46986fa2d46a48a5ab7a3970cd20138d.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tan-nhiet-aio-msi-mag-coreliquid-i360-black",
+      "collectionUrl": "https://gearvn.com/collections/tan-nhiet-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "6cd447eb82ca85ccd3124553",
+      "category": "tan-nhiet",
+      "name": "Tản nhiệt AIO MSI MAG CORELIQUID I240 WHITE",
+      "brand": "MSI",
+      "price": 2890000,
+      "facts": [
+        {
+          "label": "Loại sản phẩm",
+          "value": "Tản nhiệt nước"
+        },
+        {
+          "label": "Số quạt",
+          "value": "2"
+        },
+        {
+          "label": "LED",
+          "value": "RGB"
+        },
+        {
+          "label": "Kích thước quạt tản",
+          "value": "120 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Trắng"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/6cd447eb82ca85ccd3124553-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024__11__0bf8ea5cfbc54228b18d2e32d36dd648.png"
+        },
+        {
+          "local": "/assets/catalog/6cd447eb82ca85ccd3124553-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024__12__05b4117683e349e18a94d7f53b87229a.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tan-nhiet-aio-msi-mag-coreliquid-i240-white",
+      "collectionUrl": "https://gearvn.com/collections/tan-nhiet-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "656b2c772c1382d2c0dba581",
+      "category": "tan-nhiet",
+      "name": "Tản nhiệt AIO Cooler Master MasterLiquid 360 Atmos Stealth",
+      "brand": "Cooler Master",
+      "price": 2790000,
+      "facts": [
+        {
+          "label": "Loại sản phẩm",
+          "value": "Tản nhiệt nước"
+        },
+        {
+          "label": "Số quạt",
+          "value": "3"
+        },
+        {
+          "label": "LED",
+          "value": "Không"
+        },
+        {
+          "label": "Kích thước quạt tản",
+          "value": "120 mm"
+        },
+        {
+          "label": "Tốc độ quạt",
+          "value": "0-2400 RPM"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/656b2c772c1382d2c0dba581-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-tan-nhiet-aio-cooler-master-masterliquid-360-atmos-stealth-1_7261bfeb16f94ad19900a400174b701c.png"
+        },
+        {
+          "local": "/assets/catalog/656b2c772c1382d2c0dba581-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-tan-nhiet-aio-cooler-master-masterliquid-360-atmos-stealth-2_cdc99f3dad864c6b9d4e96b364d57eb6.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tan-nhiet-aio-cooler-master-masterliquid-360-atmos-stealth",
+      "collectionUrl": "https://gearvn.com/collections/tan-nhiet-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "b6a29a39c14a71586e1f92df",
+      "category": "tan-nhiet",
+      "name": "Tản nhiệt Cooler Master Hyper 612 Apex",
+      "brand": "Cooler Master",
+      "price": 1590000,
+      "facts": [
+        {
+          "label": "Loại sản phẩm",
+          "value": "Tản nhiệt khí"
+        },
+        {
+          "label": "Số quạt",
+          "value": "2"
+        },
+        {
+          "label": "LED",
+          "value": "Không"
+        },
+        {
+          "label": "Kích thước quạt tản",
+          "value": "120 mm"
+        },
+        {
+          "label": "Tốc độ quạt",
+          "value": "0-2400 RPM"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen, Trắng"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/b6a29a39c14a71586e1f92df-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-tan-nhiet-cooler-master-hyper-612-apex-1_bdba4650133148d0b825492223899340.png"
+        },
+        {
+          "local": "/assets/catalog/b6a29a39c14a71586e1f92df-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-tan-nhiet-cooler-master-hyper-612-apex-2_f8dc3bfdf4704d5d91d1d9a0269df1ee.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tan-nhiet-cooler-master-hyper-612-apex",
+      "collectionUrl": "https://gearvn.com/collections/tan-nhiet-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "2b86442a5275028fe8f4a6a2",
+      "category": "tan-nhiet",
+      "name": "Tản nhiệt AIO Lian Li HydroShift LCD 360TL Wireless Fan Black (G89.GHS2LCD36TB.00)",
+      "brand": "Lian Li",
+      "price": 7990000,
+      "facts": [
+        {
+          "label": "Loại sản phẩm",
+          "value": "Tản nhiệt nước"
+        },
+        {
+          "label": "Số quạt",
+          "value": "3"
+        },
+        {
+          "label": "LED",
+          "value": "ARGB"
+        },
+        {
+          "label": "Kích thước quạt tản",
+          "value": "120 mm"
+        },
+        {
+          "label": "Tốc độ quạt",
+          "value": "200-2600RPM"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/2b86442a5275028fe8f4a6a2-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/o-lian-li-hydroshift-lcd-360tl-wireless-fan-black-g89-ghs2lcd36tb-00-1_3fff502210c649e08d9df4ccf7f54fcb.jpg"
+        },
+        {
+          "local": "/assets/catalog/2b86442a5275028fe8f4a6a2-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/o-lian-li-hydroshift-lcd-360tl-wireless-fan-black-g89-ghs2lcd36tb-00-2_2d4bb0d4812d4d3081f40051e30ddc0d.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tan-nhiet-aio-lian-li-hydroshift-lcd-360tl-wireless-fan-black-g89-ghs2lcd36tb-00",
+      "collectionUrl": "https://gearvn.com/collections/tan-nhiet-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "8c35cc9fd49992d3ae682170",
+      "category": "tan-nhiet",
+      "name": "Tản nhiệt AIO Lian Li HydroShift LCD 360TL Wireless Fan White (G89.GHS2LCD36TW.00)",
+      "brand": "Lian Li",
+      "price": 7990000,
+      "facts": [
+        {
+          "label": "Loại sản phẩm",
+          "value": "Tản nhiệt nước"
+        },
+        {
+          "label": "Số quạt",
+          "value": "3"
+        },
+        {
+          "label": "LED",
+          "value": "ARGB"
+        },
+        {
+          "label": "Kích thước quạt tản",
+          "value": "120 mm"
+        },
+        {
+          "label": "Tốc độ quạt",
+          "value": "2600 RPM"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Trắng"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/8c35cc9fd49992d3ae682170-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/o-lian-li-hydroshift-lcd-360tl-wireless-fan-white-g89-ghs2lcd36tw-00-1_730fc8103c6d42dcb06232331a307494.jpg"
+        },
+        {
+          "local": "/assets/catalog/8c35cc9fd49992d3ae682170-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/o-lian-li-hydroshift-lcd-360tl-wireless-fan-white-g89-ghs2lcd36tw-00-2_2ad82322e3604e9796c62c8eb527d324.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/tan-nhiet-aio-lian-li-hydroshift-lcd-360tl-wireless-fan-white-g89-ghs2lcd36tw-00",
+      "collectionUrl": "https://gearvn.com/collections/tan-nhiet-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "4639985f2124b7327cef05cb",
+      "category": "vo-case",
+      "name": "Vỏ máy tính ASUS ROG Hyperion GR701",
+      "brand": "ASUS",
+      "price": 10990000,
+      "facts": [
+        {
+          "label": "Hỗ trợ main",
+          "value": "E-ATX, ATX, Micro-ATX, Mini-ITX"
+        },
+        {
+          "label": "Kích thước case",
+          "value": "659 x 268 x 639 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Chất liệu",
+          "value": "Thép, Kính cường lực, Nhôm"
+        },
+        {
+          "label": "Hỗ trợ nguồn (PSU)",
+          "value": "ATX PSU"
+        },
+        {
+          "label": "Hỗ trợ tản nhiệt nước (Radiator)",
+          "value": "120, 140, 240, 280, 360, 420 mm"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/4639985f2124b7327cef05cb-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/mau_c1d28e0cf491493286fe013d786612e9.webp"
+        },
+        {
+          "local": "/assets/catalog/4639985f2124b7327cef05cb-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/gr701-rog-hyperion-01_b032c50983544031b5239c3e69b56455.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/case-asus-rog-hyperion-gr701",
+      "collectionUrl": "https://gearvn.com/collections/case-thung-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "71e77416c49ef51253c28694",
+      "category": "vo-case",
+      "name": "Vỏ máy tính ASUS ROG Hyperion GR701 White",
+      "brand": "ASUS",
+      "price": 11390000,
+      "facts": [
+        {
+          "label": "Hỗ trợ main",
+          "value": "E-ATX, Micro-ATX, ATX, Mini-ITX"
+        },
+        {
+          "label": "Kích thước case",
+          "value": "639 x 268 x 659 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Trắng"
+        },
+        {
+          "label": "Chất liệu",
+          "value": "Thép, Kính cường lực, Nhôm, Nhựa ABS"
+        },
+        {
+          "label": "Hỗ trợ nguồn (PSU)",
+          "value": "ATX PSU"
+        },
+        {
+          "label": "Hỗ trợ tản nhiệt nước (Radiator)",
+          "value": "420 mm"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/71e77416c49ef51253c28694-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/rog-hyperion-gr701-white-edition-01_6a286f4e84174f1ba540354d5ebe8ceb.jpg"
+        },
+        {
+          "local": "/assets/catalog/71e77416c49ef51253c28694-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/h732__15__7b6a970b494f454db8846e6b753a3dd0.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/vo-may-tinh-asus-rog-hyperion-gr701-white",
+      "collectionUrl": "https://gearvn.com/collections/case-thung-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "65412f855d31d37e945f5d53",
+      "category": "vo-case",
+      "name": "Vỏ máy tính MSI MEG MAESTRO 700L PZ",
+      "brand": "Không thương hiệu",
+      "price": 11990000,
+      "facts": [
+        {
+          "label": "Hỗ trợ main",
+          "value": "ATX, E-ATX, Mini-ITX, Micro-ATX"
+        },
+        {
+          "label": "Kích thước case",
+          "value": "470 x 300 x 474 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Chất liệu",
+          "value": "Thép, Kính cường lực, Nhựa ABS"
+        },
+        {
+          "label": "Hỗ trợ nguồn (PSU)",
+          "value": "ATX, tối đa 220mm"
+        },
+        {
+          "label": "Hỗ trợ tản nhiệt nước (Radiator)",
+          "value": "360, 240 mm"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/65412f855d31d37e945f5d53-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024_6de1196f04314817876f6e40bdf0a39f.png"
+        },
+        {
+          "local": "/assets/catalog/65412f855d31d37e945f5d53-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024__3__be7b849acd9d47e8b357149d02daf83b.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/vo-may-tinh-msi-meg-maestro-700l-pz",
+      "collectionUrl": "https://gearvn.com/collections/case-thung-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "907ec4c212ed73218787e1d1",
+      "category": "vo-case",
+      "name": "Vỏ máy tính Lian Li O11D Mini V2 White",
+      "brand": "Không thương hiệu",
+      "price": 2790000,
+      "facts": [
+        {
+          "label": "Hỗ trợ main",
+          "value": "ATX, Micro-ATX, Mini-ITX"
+        },
+        {
+          "label": "Kích thước case",
+          "value": "423.6 x 273.3 x 391.95 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Trắng"
+        },
+        {
+          "label": "Chất liệu",
+          "value": "Thép, Kính cường lực"
+        },
+        {
+          "label": "Hỗ trợ nguồn (PSU)",
+          "value": "ATX (Under 200mm)"
+        },
+        {
+          "label": "Hỗ trợ tản nhiệt nước (Radiator)",
+          "value": "240, 280, 360 mm"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/907ec4c212ed73218787e1d1-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-vo-may-tinh-lian-li-o11d-mini-v2-white-1_9d2efe29d3c44e51ba1d2a8b801be725.jpg"
+        },
+        {
+          "local": "/assets/catalog/907ec4c212ed73218787e1d1-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-vo-may-tinh-lian-li-o11d-mini-v2-white-2_88086955d2944cb5adc26e5bca24eebd.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/vo-may-tinh-lian-li-o11d-mini-v2-white",
+      "collectionUrl": "https://gearvn.com/collections/case-thung-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "195c3dd0a617f0a051c8bf27",
+      "category": "vo-case",
+      "name": "Vỏ máy tính TRYX Luca L70 Mid Tower Black",
+      "brand": "TRYX",
+      "price": 5490000,
+      "facts": [
+        {
+          "label": "Hỗ trợ main",
+          "value": "ATX"
+        },
+        {
+          "label": "Kích thước case",
+          "value": "420 x 200 x 470 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Đen"
+        },
+        {
+          "label": "Chất liệu",
+          "value": "Thép, Kính cường lực"
+        },
+        {
+          "label": "Hỗ trợ nguồn (PSU)",
+          "value": "ATX PSU"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/195c3dd0a617f0a051c8bf27-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-vo-may-tinh-tryx-luca-l70-mid-tower-black-1_ca13bb22803f4fa7a741754cc8cae512.png"
+        },
+        {
+          "local": "/assets/catalog/195c3dd0a617f0a051c8bf27-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-vo-may-tinh-tryx-luca-l70-mid-tower-black-2_2bab8dcaad1a4de8a632135ad7785a39.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/vo-may-tinh-tryx-luca-l70-mid-tower-black",
+      "collectionUrl": "https://gearvn.com/collections/case-thung-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "02be13185201d4877fbc4639",
+      "category": "vo-case",
+      "name": "Vỏ máy tính TRYX Luca L70 Mid Tower White",
+      "brand": "TRYX",
+      "price": 5490000,
+      "facts": [
+        {
+          "label": "Hỗ trợ main",
+          "value": "ATX"
+        },
+        {
+          "label": "Kích thước case",
+          "value": "420 x 210 x 450 mm"
+        },
+        {
+          "label": "Màu sắc",
+          "value": "Trắng"
+        },
+        {
+          "label": "Chất liệu",
+          "value": "Thép, Kính cường lực"
+        },
+        {
+          "label": "Hỗ trợ nguồn (PSU)",
+          "value": "ATX PSU"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/02be13185201d4877fbc4639-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-vo-may-tinh-tryx-luca-l70-mid-tower-white-1_5bc6f11df8884b2bacc229f272db2319.png"
+        },
+        {
+          "local": "/assets/catalog/02be13185201d4877fbc4639-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/gearvn-vo-may-tinh-tryx-luca-l70-mid-tower-white-2_65645ffce9624123a87a41cea8a13e13.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/vo-may-tinh-tryx-luca-l70-mid-tower-white",
+      "collectionUrl": "https://gearvn.com/collections/case-thung-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "0554382392530dd00014a3de",
+      "category": "nguon-psu",
+      "name": "Nguồn máy tính FSP VIC WD 650W - 80 Plus White (650W)",
+      "brand": "FSP",
+      "price": 990000,
+      "facts": [
+        {
+          "label": "Chuẩn chứng nhận",
+          "value": "80 Plus White"
+        },
+        {
+          "label": "Chuẩn nguồn",
+          "value": "ATX"
+        },
+        {
+          "label": "Công suất",
+          "value": "650 w"
+        },
+        {
+          "label": "Kiểu dây nguồn",
+          "value": "Dây dẹp"
+        },
+        {
+          "label": "Loại modular",
+          "value": "Non-Modular"
+        },
+        {
+          "label": "Điện áp đầu vào",
+          "value": "200-240V"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/0554382392530dd00014a3de-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/nguon-may-tinh-fsp-vic-wd-650w-80-plus-white-650w-1_0cab9bb172c3458590310839e97778b6.jpg"
+        },
+        {
+          "local": "/assets/catalog/0554382392530dd00014a3de-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/nguon-may-tinh-fsp-vic-wd-650w-80-plus-white-650w-5_35fd46c3f6c84740a2010ea88ff71fbd.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/nguon-may-tinh-fsp-vic-wd-650w-80-plus-white-650w",
+      "collectionUrl": "https://gearvn.com/collections/psu-nguon-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "22c78fab9807ff6e595f4ad6",
+      "category": "nguon-psu",
+      "name": "Nguồn máy tính FSP VIC BD 750W - 80 Plus Bronze (750W)",
+      "brand": "FSP",
+      "price": 1490000,
+      "facts": [
+        {
+          "label": "Chuẩn chứng nhận",
+          "value": "80 Plus Bronze"
+        },
+        {
+          "label": "Chuẩn nguồn",
+          "value": "ATX"
+        },
+        {
+          "label": "Công suất",
+          "value": "750 w"
+        },
+        {
+          "label": "Điện áp đầu vào",
+          "value": "200-240V"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/22c78fab9807ff6e595f4ad6-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/nguon-may-tinh-fsp-vic-bd-750w-80-plus-bronze-750w-1_d2fc9ad27c36402abbbf2371a3496652.jpg"
+        },
+        {
+          "local": "/assets/catalog/22c78fab9807ff6e595f4ad6-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/nguon-may-tinh-fsp-vic-bd-750w-80-plus-bronze-750w-4_a7a9996b993b4a548e451eedd86d8a63.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/nguon-may-tinh-fsp-vic-bd-750w-80-plus-bronze-750w",
+      "collectionUrl": "https://gearvn.com/collections/psu-nguon-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "527fe588e58730fc880fb7ff",
+      "category": "nguon-psu",
+      "name": "Nguồn ASUS ROG THOR 1600T3 ATX 3.1, PCIe 5.0, 80 Plus Titanium, Full Modular (1600W)",
+      "brand": "ASUS",
+      "price": 24490000,
+      "facts": [
+        {
+          "label": "Chuẩn chứng nhận",
+          "value": "80 Plus Titanium"
+        },
+        {
+          "label": "Chuẩn nguồn",
+          "value": "ATX 3.1"
+        },
+        {
+          "label": "Công suất",
+          "value": "1600 w"
+        },
+        {
+          "label": "Kiểu dây nguồn",
+          "value": "Dây da cá (Sleeved Cable)"
+        },
+        {
+          "label": "Loại modular",
+          "value": "Full Modular"
+        },
+        {
+          "label": "Điện áp đầu vào",
+          "value": "100-240"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/527fe588e58730fc880fb7ff-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/51350_0028_6205a2bf86d34a4284e37b71ed1ce725.jpg"
+        },
+        {
+          "local": "/assets/catalog/527fe588e58730fc880fb7ff-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/51350_0028_5_513ddce2ae014590923c33a5ee07acd8.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/nguon-asus-rog-thor-1600t3-atx-3-1-pcie-5-0-80-plus-titanium-full-modular-1600w",
+      "collectionUrl": "https://gearvn.com/collections/psu-nguon-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "a6a5555e92c4b851c6f24289",
+      "category": "nguon-psu",
+      "name": "Nguồn Máy Tính ASUS ROG THOR 1200 P3 1200W PLATINUM III ( PCIe Gen 5.0)",
+      "brand": "ASUS",
+      "price": 13990000,
+      "facts": [
+        {
+          "label": "Chuẩn chứng nhận",
+          "value": "80 Plus Platinum"
+        },
+        {
+          "label": "Chuẩn nguồn",
+          "value": "ATX 3.1"
+        },
+        {
+          "label": "Công suất",
+          "value": "2000 w"
+        },
+        {
+          "label": "Kiểu dây nguồn",
+          "value": "Dây da cá (Sleeved Cable)"
+        },
+        {
+          "label": "Loại modular",
+          "value": "Full Modular"
+        },
+        {
+          "label": "Điện áp đầu vào",
+          "value": "100-240"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/a6a5555e92c4b851c6f24289-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/nguon-may-tinh-asus-rog-thor-1200-p3-1200w-platinum-iii-pcie-gen-5-0-1_fc071ebf74f546a59bcb499be93f7a4e.jpg"
+        },
+        {
+          "local": "/assets/catalog/a6a5555e92c4b851c6f24289-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/nguon-may-tinh-asus-rog-thor-1200-p3-1200w-platinum-iii-pcie-gen-5-0-2_6c74218b04cc4cbe9df79ef2f4055412.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/nguon-may-tinh-asus-rog-thor-1200-p3-1200w-platinum-iii-pcie-gen-5-0",
+      "collectionUrl": "https://gearvn.com/collections/psu-nguon-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "61340dca428a0a800507dff4",
+      "category": "nguon-psu",
+      "name": "Nguồn máy tính Cooler Master V Platinum 1600 V2 - 1600W - 80 Plus Platinum - Full Modular",
+      "brand": "Cooler Master",
+      "price": 7890000,
+      "facts": [
+        {
+          "label": "Chuẩn chứng nhận",
+          "value": "80 Plus Platinum"
+        },
+        {
+          "label": "Chuẩn nguồn",
+          "value": "ATX"
+        },
+        {
+          "label": "Công suất",
+          "value": "1600 w"
+        },
+        {
+          "label": "Kiểu dây nguồn",
+          "value": "Dây cao su"
+        },
+        {
+          "label": "Loại modular",
+          "value": "Full Modular"
+        },
+        {
+          "label": "Điện áp đầu vào",
+          "value": "100-240"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/61340dca428a0a800507dff4-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/-coolermaster-v-platinum-1600-v2-1600w-80-plus-platinum-full-modular-1_b282385dec434843831bc0da47fa0555.png"
+        },
+        {
+          "local": "/assets/catalog/61340dca428a0a800507dff4-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/-coolermaster-v-platinum-1600-v2-1600w-80-plus-platinum-full-modular-2_aea2fe1a212147d988cf941faaffab49.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/nguon-may-tinh-cooler-master-coolermaster-v-platinum-1600-v2-1600w-80-plus-platinum-full-modular",
+      "collectionUrl": "https://gearvn.com/collections/psu-nguon-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "4bfef439bb71dba09f747728",
+      "category": "nguon-psu",
+      "name": "Nguồn máy tính MSI MEG AI1600T PCIE5 - 80 Plus Titanium (1600W)",
+      "brand": "MSI",
+      "price": 13990000,
+      "facts": [
+        {
+          "label": "Chuẩn chứng nhận",
+          "value": "80 Plus Gold"
+        },
+        {
+          "label": "Chuẩn nguồn",
+          "value": "ATX 3.1"
+        },
+        {
+          "label": "Công suất",
+          "value": "1600 w"
+        },
+        {
+          "label": "Kiểu dây nguồn",
+          "value": "Dây bọc lưới"
+        },
+        {
+          "label": "Loại modular",
+          "value": "Full Modular"
+        },
+        {
+          "label": "Điện áp đầu vào",
+          "value": "100-240"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/4bfef439bb71dba09f747728-1.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024__13__1c85060d3858404088281432885050ed.png"
+        },
+        {
+          "local": "/assets/catalog/4bfef439bb71dba09f747728-2.webp",
+          "source": "https://product.hstatic.net/200000722513/product/1024__17__569ae07e50c441d7b479a5f16c2c3959.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/nguon-may-tinh-msi-meg-ai1600t-pcie5-80-plus-titanium-1600w",
+      "collectionUrl": "https://gearvn.com/collections/psu-nguon-may-tinh",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "d2ff4b65e0f5b73cd8d85848",
+      "category": "laptop",
+      "name": "Laptop gaming Acer Aspire 7 A715-59G-59RD (Core 5-210H/ RTX 3050 4GB/ 16GB/ 512GB/ 15.6\" FHD/ Win 11)",
+      "brand": "ACER",
+      "price": 22690000,
+      "facts": [
+        {
+          "label": "Dòng CPU",
+          "value": "Core 5"
+        },
+        {
+          "label": "Dung lượng RAM",
+          "value": "16 GB"
+        },
+        {
+          "label": "Dung lượng SSD",
+          "value": "512 GB"
+        },
+        {
+          "label": "Dòng GPU",
+          "value": "RTX 3050"
+        },
+        {
+          "label": "Kích thước màn hình",
+          "value": "15.6 inch"
+        },
+        {
+          "label": "Độ phân giải",
+          "value": "Full HD (1920x1080)"
+        },
+        {
+          "label": "Tần số quét",
+          "value": "144 Hz"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/d2ff4b65e0f5b73cd8d85848-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/aspire-7-a715-59g-non-fingerprint-with-backlit-on-wp-titanium-black-01_07be39d40c6c4c1c8022e1b52959befc.png"
+        },
+        {
+          "local": "/assets/catalog/d2ff4b65e0f5b73cd8d85848-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/aspire-7-a715-59g-non-fingerprint-with-backlit-on-wp-titanium-black-02_e8b1f518a8674b008439423dec84f0eb.png"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/laptop-gaming-acer-aspire-7-a715-59g-59rd",
+      "collectionUrl": "https://gearvn.com/collections/laptop-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "22bb71d13dc4baf69bfd2415",
+      "category": "laptop",
+      "name": "Laptop gaming Acer Nitro ProPanel ANV16-I12-53VH (Core 5-205H/ RTX 3050 4GB/ 16GB/ 512GB/ 16\" FHD 165Hz/ Win 11)",
+      "brand": "ACER",
+      "price": 25490000,
+      "facts": [
+        {
+          "label": "Dòng CPU",
+          "value": "Core 5 200"
+        },
+        {
+          "label": "Dung lượng RAM",
+          "value": "16 GB"
+        },
+        {
+          "label": "Dung lượng SSD",
+          "value": "512 GB"
+        },
+        {
+          "label": "Dòng GPU",
+          "value": "RTX 3050"
+        },
+        {
+          "label": "Kích thước màn hình",
+          "value": "16 inch"
+        },
+        {
+          "label": "Độ phân giải",
+          "value": "Full HD (1920 x 1200)"
+        },
+        {
+          "label": "Tần số quét",
+          "value": "165 Hz"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/22bb71d13dc4baf69bfd2415-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/v16-i12-53vh-core-5-205h-rtx-3050-4gb-16gb-512gb-16-fhd-165hz-win-11-1_aedf7af2046542ee99563941c73f37a0.jpg"
+        },
+        {
+          "local": "/assets/catalog/22bb71d13dc4baf69bfd2415-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/v16-i12-53vh-core-5-205h-rtx-3050-4gb-16gb-512gb-16-fhd-165hz-win-11-2_728d00ddf2cc415f982aa52f0b2c447c.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/laptop-gaming-acer-nitro-propanel-anv16-i12-53vh-core-5-205h-rtx-3050-4gb-16gb-512gb-16-fhd-165hz-win-11",
+      "collectionUrl": "https://gearvn.com/collections/laptop-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "8097e0aa1059da8c3947d49e",
+      "category": "laptop",
+      "name": "Laptop gaming Acer Nitro ProPanel ANV15-52-50RB (Core 5-210H/ RTX 4050 6GB/ 16GB/ 512GB/ 15.6\" FHD/ Win 11)",
+      "brand": "ACER",
+      "price": 29990000,
+      "facts": [
+        {
+          "label": "Dòng CPU",
+          "value": "Core 5"
+        },
+        {
+          "label": "Dung lượng RAM",
+          "value": "16 GB"
+        },
+        {
+          "label": "Dung lượng SSD",
+          "value": "512 GB"
+        },
+        {
+          "label": "Dòng GPU",
+          "value": "RTX 4050"
+        },
+        {
+          "label": "Kích thước màn hình",
+          "value": "15.6 inch"
+        },
+        {
+          "label": "Độ phân giải",
+          "value": "Full HD (1920x1080)"
+        },
+        {
+          "label": "Tần số quét",
+          "value": "180 Hz"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/8097e0aa1059da8c3947d49e-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/acer-nitro-v-15-anv15-52-non-fingerprint-with-backlit-on-wp-black-01_0fc84af92a2f4d368ffaaa80f738b514.png"
+        },
+        {
+          "local": "/assets/catalog/8097e0aa1059da8c3947d49e-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/laptop-gaming-acer-nitro-v-15-propanel-anv15-52-50rb-1_503670f64592431e83b95a4a3b856894.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/laptop-gaming-acer-nitro-v-15-propanel-anv15-52-50rb",
+      "collectionUrl": "https://gearvn.com/collections/laptop-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "a0869b16d858d7420f19c024",
+      "category": "laptop",
+      "name": "Laptop gaming ASUS V16 V3607VJ-TK189W (Core 5-210H/ RTX 3050 6GB/ 16GB/ 512GB/ 16\" WUXGA 144Hz/ Win 11)",
+      "brand": "ASUS",
+      "price": 27490000,
+      "facts": [
+        {
+          "label": "Dòng CPU",
+          "value": "Core 5"
+        },
+        {
+          "label": "Dung lượng RAM",
+          "value": "16 GB"
+        },
+        {
+          "label": "Dung lượng SSD",
+          "value": "512 GB"
+        },
+        {
+          "label": "Dòng GPU",
+          "value": "RTX 3050"
+        },
+        {
+          "label": "Kích thước màn hình",
+          "value": "16 inch"
+        },
+        {
+          "label": "Độ phân giải",
+          "value": "WUXGA (1920x1200)"
+        },
+        {
+          "label": "Tần số quét",
+          "value": "144 Hz"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/a0869b16d858d7420f19c024-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/7vj-tk189w-core-5-210h-rtx-3050-6gb-16gb-512gb-16-wuxga-144hz-win-11-1_36b9dbe6e4634789bff08e7f71105335.jpg"
+        },
+        {
+          "local": "/assets/catalog/a0869b16d858d7420f19c024-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/7vj-tk189w-core-5-210h-rtx-3050-6gb-16gb-512gb-16-wuxga-144hz-win-11-2_1ad6e6d7e6a74f76b9b724db096e68f0.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/laptop-gaming-asus-v16-v3607vj-tk189w-core-5-210h-rtx-3050-6gb-16gb-512gb-16-wuxga-144hz-win-11",
+      "collectionUrl": "https://gearvn.com/collections/laptop-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "1d9b7a39e588080a728ec643",
+      "category": "laptop",
+      "name": "Laptop gaming Acer Aspire 7 A715-59G-53RH (Core 5-210H/ RTX 4050 6GB/ 16GB/ 512GB/ 15.6\" FHD IPS 144Hz/ Win 11)",
+      "brand": "ACER",
+      "price": 27390000,
+      "facts": [
+        {
+          "label": "Dòng CPU",
+          "value": "Core 5"
+        },
+        {
+          "label": "Dung lượng RAM",
+          "value": "16 GB"
+        },
+        {
+          "label": "Dung lượng SSD",
+          "value": "512 GB"
+        },
+        {
+          "label": "Dòng GPU",
+          "value": "RTX 4050"
+        },
+        {
+          "label": "Kích thước màn hình",
+          "value": "15.6 inch"
+        },
+        {
+          "label": "Độ phân giải",
+          "value": "Full HD (1920x1080)"
+        },
+        {
+          "label": "Tần số quét",
+          "value": "144 Hz"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/1d9b7a39e588080a728ec643-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/a715-59g-53rh-core-5-210h-rtx-4050-6gb-16gb-512gb-15-6-fhd-ips-144hz-1_349aeb5158a14113b7ed63338ec7baf6.jpg"
+        },
+        {
+          "local": "/assets/catalog/1d9b7a39e588080a728ec643-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/a715-59g-53rh-core-5-210h-rtx-4050-6gb-16gb-512gb-15-6-fhd-ips-144hz-3_6c7153e9427e478bbf16d34d75df72de.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/laptop-gaming-acer-aspire-7-a715-59g-53rh-core-5-210h-rtx-4050-6gb-16gb-512gb-15-6-fhd-ips-144hz",
+      "collectionUrl": "https://gearvn.com/collections/laptop-gaming",
+      "retrievedAt": "2026-12-19"
+    },
+    {
+      "sourceId": "e4b041f01169fe887f12d2c1",
+      "category": "laptop",
+      "name": "Laptop gaming Acer Nitro ProPanel ANV16-I12-72G0 (Core 7-230H/ RTX 3050 4GB/ 16GB/ 512GB/ 16\" FHD 165Hz/ Win 11)",
+      "brand": "ACER",
+      "price": 31490000,
+      "facts": [
+        {
+          "label": "Dòng CPU",
+          "value": "Core 7"
+        },
+        {
+          "label": "Dung lượng RAM",
+          "value": "16 GB"
+        },
+        {
+          "label": "Dung lượng SSD",
+          "value": "512 GB"
+        },
+        {
+          "label": "Dòng GPU",
+          "value": "RTX 3050"
+        },
+        {
+          "label": "Kích thước màn hình",
+          "value": "16 inch"
+        },
+        {
+          "label": "Độ phân giải",
+          "value": "Full HD (1920 x 1200)"
+        },
+        {
+          "label": "Tần số quét",
+          "value": "165 Hz"
+        }
+      ],
+      "images": [
+        {
+          "local": "/assets/catalog/e4b041f01169fe887f12d2c1-1.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/v16-i12-72g0-core-7-230h-rtx-3050-4gb-16gb-512gb-16-fhd-165hz-win-11-1_67169cc4864c4cc780b97c3ed4543d8e.jpg"
+        },
+        {
+          "local": "/assets/catalog/e4b041f01169fe887f12d2c1-2.webp",
+          "source": "https://cdn.hstatic.net/products/200000722513/v16-i12-72g0-core-7-230h-rtx-3050-4gb-16gb-512gb-16-fhd-165hz-win-11-2_5a83230dc1264e1596a92c3d65cb0c6e.jpg"
+        }
+      ],
+      "sourceUrl": "https://gearvn.com/products/laptop-gaming-acer-nitro-propanel-anv16-i12-72g0-core-7-230h-rtx-3050-4gb-16gb-512gb-16-fhd-165hz-win-11",
+      "collectionUrl": "https://gearvn.com/collections/laptop-gaming",
+      "retrievedAt": "2026-12-19"
+    }
+  ],
+  "failures": []
+}

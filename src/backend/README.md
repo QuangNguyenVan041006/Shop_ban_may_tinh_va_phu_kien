@@ -1,6 +1,6 @@
-﻿# Backend
+# Backend
 
-Express + Prisma/PostgreSQL. Xem [hướng dẫn Phase 2](../../docs/phase-2/README.md) để setup, migrate, seed, chạy server và test.
+Express + Prisma + PostgreSQL. Chạy lệnh từ thư mục gốc repository:
 
 ```sh
 npm run setup:backend
@@ -11,16 +11,36 @@ npm run db:seed
 npm run dev:backend
 ```
 
-Các lệnh chạy từ thư mục gốc dự án. Backend đọc `src/backend/.env` (được Git bỏ qua); không lưu secret ở cấu hình VITE.
+Cấu hình nằm trong `src/backend/.env` (không đưa lên Git); mẫu ở [.env.example](.env.example). API mặc định `http://127.0.0.1:3001/api/v1`, PostgreSQL local cổng 15432. Không đặt secret vào biến frontend `VITE_*`.
 
-- `app.js`: ghép middleware/router, không tự mở cổng.
-- `server.js`: kết nối database, listen và shutdown.
-- `config/`: dotenv, validate môi trường, logger.
-- `database/`: client, schema, migration, seed và bootstrap quyền.
-- `middlewares/`: request ID/log, lỗi, Origin/CORS/security và rate limit.
-- `routes/`, `controllers/`, `services/`, `validators/`, `utils/`: các lớp ứng dụng.
-- `tests/`: unit và integration database test riêng.
+## Các lớp mã nguồn
 
-Phase 2 triển khai health/readiness và nền session/CSRF/quyền. Phase 3 đã bổ sung API sản phẩm/taxonomy/storefront; login/register và xử lý đơn hàng triển khai ở các phase sau.
+| Thư mục/file               | Vai trò                                                         |
+| -------------------------- | --------------------------------------------------------------- |
+| `app.js`, `server.js`      | Khởi tạo Express, kết nối và đóng dịch vụ                       |
+| `config/`, `middlewares/`  | Cấu hình, log, xác thực, Origin/CSRF, quyền và giới hạn request |
+| `routes/`, `controllers/`  | Endpoint và điều phối request                                   |
+| `services/`, `validators/` | Nghiệp vụ, giao dịch và kiểm tra đầu vào                        |
+| `database/`                | Prisma schema, migration, seed và dữ liệu tham khảo             |
+| `assets/fonts/`            | Font tiếng Việt cùng giấy phép để xuất PDF                      |
+| `tests/`                   | Unit và integration                                             |
 
-Xem [Phase 3](../../docs/phase-3/README.md) và [OpenAPI hiện tại](../../docs/phase-3/openapi.json) cho catalog.
+## API và nghiệp vụ
+
+- [Catalog và dữ liệu sản phẩm](../../docs/catalog-content.md)
+- [Tài khoản, giỏ và quyền khách](../../docs/customer-access.md)
+- [Build PC](../../docs/pc-builder.md) · [Báo giá PDF](../../docs/build-quote-pdf.md)
+- [Gợi ý PC](../../docs/pc-advisor.md) · [Tư vấn nâng cấp](../../docs/upgrade-advice.md)
+- [Quản trị và vai trò](../../docs/role-workspaces.md)
+- [Thanh toán](../../docs/phase-8/README.md), [vận chuyển/hậu mãi](../../docs/phase-7/README.md), [email/nội dung](../../docs/phase-9/README.md)
+
+API sản phẩm và các công cụ tư vấn công khai chỉ trả dữ liệu được công bố. Đơn hàng, cấu hình đã lưu và giỏ được kiểm tra tài khoản/quyền sở hữu. Tích hợp ngân hàng, vận chuyển và email thật cần cấu hình riêng.
+
+## Kiểm thử
+
+```sh
+npm run test:backend
+npm run test:backend:integration
+```
+
+Integration dùng database `_test` riêng; không chạy đồng thời với E2E catalog trên cùng database test. [Mục lục tài liệu](../../docs/README.md) có hướng dẫn setup, dữ liệu demo và vận hành local.

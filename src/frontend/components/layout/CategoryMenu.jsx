@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Monitor, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { categoryIcon } from "./category-icons.js";
 import { url } from "../../utils/catalog.js";
 import { Button } from "../common/Button.jsx";
 export function CategoryMenu({ categories = [], loading, error, onRetry }) {
@@ -33,28 +34,37 @@ export function CategoryMenu({ categories = [], loading, error, onRetry }) {
     <aside className="categories">
       {categories
         .filter((c) => !c.parentId)
-        .map((category) => (
-          <div className="catrow" key={category.id || category.slug}>
-            <Link to={url(category.slug)}>
-              <Monitor size={15} />
-              {category.name}
-              <ChevronRight size={14} className="ml-auto" />
-            </Link>
-            {categories.some((c) => c.parentId === category.id) && (
-              <div className="submenu">
-                <h3>{category.name}</h3>
-                {categories
-                  .filter((c) => c.parentId === category.id)
-                  .map((child) => (
-                    <Link key={child.id || child.slug} to={url(child.slug)}>
-                      {child.name}
-                      <ChevronRight size={13} />
-                    </Link>
-                  ))}
-              </div>
-            )}
-          </div>
-        ))}
+        .map((category) => {
+          const Icon = categoryIcon(category.slug);
+          return (
+            <div className="catrow" key={category.id || category.slug}>
+              <Link to={url(category.slug)}>
+                <Icon size={15} aria-hidden="true" />
+                <span>{category.name}</span>
+                {categories.some((c) => c.parentId === category.id) && (
+                  <ChevronRight
+                    size={13}
+                    className="ml-auto"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+              {categories.some((c) => c.parentId === category.id) && (
+                <div className="submenu">
+                  <h3>{category.name}</h3>
+                  {categories
+                    .filter((c) => c.parentId === category.id)
+                    .map((child) => (
+                      <Link key={child.id || child.slug} to={url(child.slug)}>
+                        {child.name}
+                        <ChevronRight size={13} />
+                      </Link>
+                    ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
     </aside>
   );
 }

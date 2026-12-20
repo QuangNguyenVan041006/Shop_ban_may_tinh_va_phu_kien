@@ -13,6 +13,9 @@ import { skuAvailability } from "./catalog-service.js";
 import { validateCompatibility } from "./build-compatibility.js";
 import { jsonSafe } from "../utils/response.js";
 import { commerceTransaction } from "./checkout-service.js";
+import { mediaUrl } from "./media-service.js";
+const partImage = (sku) =>
+  mediaUrl(sku.images[0]?.storageKey || sku.product.images[0]?.storageKey);
 export async function evaluateBuild(tx, selection) {
   const ids = Object.values(selection);
   if (new Set(ids).size !== ids.length)
@@ -46,6 +49,7 @@ export async function evaluateBuild(tx, selection) {
       skuId: id,
       name: sku.product.name + " — " + sku.name,
       slug: sku.product.slug,
+      image: partImage(sku),
       price: Number(sku.price),
       ...skuAvailability(sku),
       compatibility: sku.compatibility,
@@ -86,6 +90,7 @@ export async function buildOptions(db, { slot, q = "", page = 1 }) {
       id: s.id,
       name: s.product.name + " — " + s.name,
       price: Number(s.price),
+      image: partImage(s),
       compatibility: s.compatibility,
       ...skuAvailability(s),
     })),

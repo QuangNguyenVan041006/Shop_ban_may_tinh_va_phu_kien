@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { Sparkles, ArrowRight } from "lucide-react";
 import { getStorefront } from "../services/catalog.js";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { PageState } from "../components/common/PageState.jsx";
@@ -26,6 +28,14 @@ export function HomePage() {
   return (
     <>
       <HeroSection banners={data.banners} />
+      <Link className="advisor-home-entry" to="/pc-advisor">
+        <Sparkles size={25} aria-hidden="true" />
+        <span>
+          <strong>Chọn PC theo nhu cầu & ngân sách</strong>
+          <small>Khám phá PC lắp sẵn từ sản phẩm hiện có của cửa hàng.</small>
+        </span>
+        <ArrowRight size={22} aria-hidden="true" />
+      </Link>
       <DealsSection
         collections={data.deals}
         headingImage={data.dealHeadingImage}

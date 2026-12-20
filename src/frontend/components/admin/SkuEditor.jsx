@@ -152,7 +152,7 @@ export function SkuEditor({ product, sku, onSaved, onClose }) {
         type="number"
         min={0}
         max={120}
-        defaultValue={sku.warrantyMonths ?? 0}
+        defaultValue={sku.warrantyMonths ?? 12}
         required
       />
       <label className="admin-check">

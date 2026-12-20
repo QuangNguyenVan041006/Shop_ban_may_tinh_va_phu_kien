@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 
 for (const scenario of ["single", "multiple", "sold-out", "failure"]) {
   test(`catalog add to cart: ${scenario}`, async ({ page }) => {
@@ -59,8 +59,14 @@ for (const scenario of ["single", "multiple", "sold-out", "failure"]) {
         });
       else if (p.endsWith("/auth/me"))
         return route.fulfill({
-          status: 401,
-          json: { error: { message: "Guest" } },
+          json: {
+            data: {
+              id: "customer",
+              name: "Customer",
+              email: "customer@example.test",
+              permissions: [],
+            },
+          },
         });
       else data = [];
       return route.fulfill({ json: { data } });

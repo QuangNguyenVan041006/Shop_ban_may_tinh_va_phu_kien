@@ -69,9 +69,6 @@ export function AccountPage() {
             <ButtonLink variant="outline" to="/orders">
               Đơn hàng của tôi
             </ButtonLink>
-            <ButtonLink variant="outline" to="/track-order">
-              Tra cứu đơn khách
-            </ButtonLink>
             <Button
               variant="outline"
               onClick={() => {

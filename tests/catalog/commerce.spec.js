@@ -1,6 +1,7 @@
 ﻿import { test, expect } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 import { createDatabase } from "../../src/backend/database/client.js";
+import { hashPassword } from "../../src/backend/services/password-service.js";
 const db = createDatabase(process.env.DATABASE_URL),
   key = randomBytes(5).toString("hex");
 let category,
@@ -34,13 +35,29 @@ test.beforeAll(async () => {
     },
   });
 });
-test.beforeEach(async () => {
+test.beforeEach(async ({ page }) => {
   await db.rateLimitBucket.deleteMany();
   await db.checkoutPolicy.upsert({
     where: { code: "current" },
     create: { code: "current", configuration: policy, testOnly: true },
     update: { configuration: policy, testOnly: true },
   });
+  const password = "CheckoutPolicyTest@2026";
+  const user = await db.user.create({
+    data: {
+      emailNormalized:
+        "checkout-" + randomBytes(8).toString("hex") + "@example.test",
+      name: "Checkout test",
+      passwordHash: await hashPassword(password),
+    },
+  });
+  const csrf = (await (await page.request.get("/api/v1/auth/csrf")).json()).data
+    .csrfToken;
+  const signedIn = await page.request.post("/api/v1/auth/login", {
+    headers: { "X-CSRF-Token": csrf },
+    data: { email: user.emailNormalized, password },
+  });
+  expect(signedIn.status()).toBe(200);
 });
 test.afterAll(async () => {
   await db.brand.update({ where: { id: brand.id }, data: { active: false } });
@@ -95,7 +112,7 @@ async function quote(page) {
     page.getByText("Tổng thanh toán: 1.030.000 VNĐ", { exact: true }),
   ).toBeVisible();
 }
-test("guest COD checkout creates real snapshots, clears cart only after confirmation and permits cancellation", async ({
+test("signed-in COD checkout creates real snapshots, clears cart only after confirmation and permits cancellation", async ({
   page,
 }, info) => {
   const sku = await product();

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { createBuildQuote } from "../services/build-quote-service.js";
+import { renderBuildQuotePdf } from "../services/build-quote-pdf.js";
 import { randomBytes } from "node:crypto";
 import {
   validate,
@@ -17,6 +19,26 @@ import {
 export function buildRoutes(router, db, sessions) {
   const auth = requireUser(sessions),
     csrf = csrfGuard(sessions);
+  for (const pdf of [false, true])
+    router.post(
+      pdf ? "/builds/quote/pdf" : "/builds/quote",
+      async (req, res) => {
+        const input = validate(buildInput, req.body);
+        const quote = await createBuildQuote(
+          db,
+          input.selection,
+          sessions.config?.STORE_NAME,
+        );
+        res.set("Cache-Control", "no-store");
+        if (!pdf) return sendData(res, quote);
+        const bytes = await renderBuildQuotePdf(quote);
+        sendData(res, {
+          quote,
+          filename: "bao-gia-cau-hinh-pc.pdf",
+          pdfBase64: bytes.toString("base64"),
+        });
+      },
+    );
   router.get("/builds/options", async (req, res) => {
     const input = validate(
       z

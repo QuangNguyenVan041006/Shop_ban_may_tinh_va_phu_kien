@@ -161,8 +161,8 @@ export function CheckoutPage() {
       <PageState title={"Đã tạo đơn " + order.number}>
         <p>Đơn được máy chủ xác nhận. Bạn có thể theo dõi tiến độ xử lý.</p>
         <ButtonLink to={"/orders/" + order.id}>Xem đơn hàng</ButtonLink>
-        <ButtonLink variant="outline" to="/track-order">
-          Tra cứu đơn khách
+        <ButtonLink variant="outline" to="/orders">
+          Đơn hàng của tôi
         </ButtonLink>
       </PageState>
     );

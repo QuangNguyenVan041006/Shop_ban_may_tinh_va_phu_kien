@@ -91,6 +91,8 @@ export const compatibilitySchema = z.discriminatedUnion("type", [
   z
     .object({
       type: z.literal("storage"),
+      deviceType: z.enum(["SSD","HDD"]).optional(),
+      capacityGB: positive.optional(),
       interface: text.optional(),
       powerW: positive.optional(),
     })

@@ -1,0 +1,568 @@
+.tet-offer-overlay {
+  background: #160a0cc9;
+  backdrop-filter: blur(6px);
+  padding: 22px;
+  z-index: 150;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tet-offer-dialog.panel.formpanel {
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-weight: 500;
+  z-index: 1;
+  position: relative;
+  isolation: isolate;
+  width: min(640px, 100%);
+  max-width: 640px;
+  margin: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 44px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff3e5;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #e9ad68 #8c0717;
+}
+.tet-offer-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 32px 30px 26px;
+}
+.tet-offer-dialog::before {
+  content: none;
+}
+.tet-offer-silhouette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 9px 14px #22020d66);
+}
+.tet-offer-dialog .modal-close {
+  position: absolute;
+  float: none;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #64071a55;
+  color: #ffe5b0;
+  border: 1px solid #ffda7f66;
+  z-index: 3;
+}
+.tet-offer-dialog .modal-close:hover {
+  background: #510616;
+}
+.tet-offer-accessible-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.tet-offer-content {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+.tet-offer-brand {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #fff4dc;
+  margin: 0 0 15px;
+}
+.tet-offer-brand span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  margin-left: 6px;
+  color: #ffdfcd;
+}
+.tet-offer-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #ffe7ae;
+}
+.tet-offer-dialog h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4.3vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  color: #fff2d5;
+  margin: 12px 0 10px;
+  text-shadow: 0 2px 8px #690b2440;
+}
+.tet-offer-dialog h3 strong {
+  display: block;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-weight: 700;
+  color: #ffdc83;
+  font-size: clamp(23px, 2.8vw, 32px);
+  line-height: 1.35;
+  letter-spacing: 0.3px;
+  margin-top: 7px;
+  text-shadow: 0 2px 8px #6d091f40;
+}
+.tet-offer-description {
+  font-size: 13px;
+  color: #ffebde;
+  margin: 0 0 24px;
+  line-height: 1.8;
+}
+.tet-offer-showcase {
+  position: relative;
+  padding: 24px 12px 15px;
+  background: linear-gradient(130deg, #ffebbd, #fff5db 55%, #f7d58e);
+  border: 1px solid #ffefc8;
+  border-radius: 42px 20px 42px 20px;
+  box-shadow: 0 8px 18px #64081833;
+}
+.tet-offer-badge {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  padding: 8px 24px;
+  background: linear-gradient(#ffe69b, #f3b44d);
+  color: #7c2438;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid #fff0b8;
+  box-shadow: 0 3px 0 #9e15212b;
+  letter-spacing: 0.8px;
+}
+.tet-offer-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tet-offer-product-image {
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.tet-offer-product-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 5px #80482915);
+}
+.tet-offer-products strong {
+  display: block;
+  color: #742b40;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tet-offer-products span {
+  display: block;
+  font-size: 10px;
+  color: #79513e;
+  margin-top: 5px;
+}
+.tet-offer-benefit {
+  font-size: 22px;
+  font-weight: 700;
+  color: #a01923;
+  margin: 2px 0 18px;
+  line-height: 1.4;
+}
+.tet-offer-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-width: 65%;
+  padding: 12px 22px;
+  margin-top: 18px;
+  border: 1px solid #ffe6a8;
+  border-radius: 999px;
+  background: linear-gradient(#ffdb79, #f7b448);
+  color: #702039;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 0 #6e091d55;
+  transition: filter 0.2s;
+}
+.tet-offer-cta:hover {
+  filter: brightness(1.06);
+  color: #68101b;
+}
+.tet-offer-terms {
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: #ffe6d6;
+  margin: 15px auto 0;
+  max-width: 490px;
+}
+.tet-offer-later {
+  display: inline-block;
+  background: none;
+  border: 0;
+  color: #ffe9db;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px;
+  margin-top: 3px;
+}
+.tet-offer-dismiss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 14px;
+  margin-top: 10px;
+}
+.tet-offer-dismiss-actions .tet-offer-later {
+  margin: 0;
+}
+.tet-offer-snooze {
+  border: 1px solid #f5c57880;
+  border-radius: 7px;
+  background: #690d2255;
+  color: #fff0c3;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 9px 12px;
+}
+.tet-offer-snooze:hover {
+  background: #620b21;
+  color: #fff0c9;
+}
+.tet-offer-dialog a:focus-visible,
+.tet-offer-dialog button:focus-visible {
+  outline: 2px solid #fff5b4;
+  outline-offset: 4px;
+}
+.tet-lantern {
+  position: absolute;
+  width: 39px;
+  height: 53px;
+  top: 46px;
+  border: 2px solid #f4bc62;
+  border-radius: 44%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f13f34 0,
+    #f13f34 7px,
+    #c31625 8px,
+    #c31625 13px
+  );
+  opacity: 0.8;
+  transform: rotate(-10deg);
+}
+.tet-lantern::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 48px;
+  background: #edb35b;
+  bottom: 100%;
+  left: 50%;
+}
+.tet-lantern::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 28px;
+  border-left: 3px solid #f3c16b;
+  border-right: 3px solid #f3c16b;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+}
+.tet-lantern-left {
+  left: 25px;
+}
+.tet-lantern-right {
+  right: 25px;
+  transform: rotate(10deg);
+}
+.tet-blossom-left {
+  left: -23px;
+  top: 155px;
+  transform: rotate(20deg);
+}
+@media (max-width: 640px) {
+  .tet-offer-dialog .modal-close {
+    width: 44px;
+    height: 44px;
+    top: 10px;
+    right: 10px;
+  }
+  .tet-offer-overlay {
+    padding: 20px;
+  }
+  .tet-offer-dialog.panel.formpanel {
+    padding: 0;
+    border-radius: 0;
+    max-height: calc(100dvh - 40px);
+  }
+  .tet-offer-shell {
+    padding: 30px 16px 22px;
+  }
+  .tet-offer-brand {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .tet-offer-brand span {
+    display: block;
+    font-size: 8px;
+    margin: 4px 0 0;
+  }
+  .tet-offer-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+    gap: 6px;
+  }
+  .tet-offer-dialog h3 {
+    font-size: clamp(28px, 8.4vw, 35px);
+    letter-spacing: 0;
+  }
+  .tet-offer-dialog h3 strong {
+    font-size: clamp(19px, 5.8vw, 24px);
+    letter-spacing: 0;
+  }
+  .tet-offer-description {
+    font-size: 11px;
+    margin-bottom: 23px;
+    padding: 0 8px;
+  }
+  .tet-offer-showcase {
+    padding: 23px 7px 12px;
+    border-radius: 28px 13px 28px 13px;
+  }
+  .tet-offer-badge {
+    font-size: 10px;
+    padding: 7px 16px;
+  }
+  .tet-offer-product-image {
+    height: 72px;
+    margin-bottom: 10px;
+  }
+  .tet-offer-products {
+    gap: 7px;
+  }
+  .tet-offer-products strong {
+    font-size: 11px;
+  }
+  .tet-offer-products span {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+  .tet-offer-cta {
+    min-width: 90%;
+    font-size: 14px;
+    padding: 13px 14px;
+    margin-top: 18px;
+  }
+  .tet-offer-terms {
+    font-size: 10px;
+    margin-top: 13px;
+  }
+  .tet-lantern {
+    width: 23px;
+    height: 35px;
+    top: 61px;
+    opacity: 0.45;
+  }
+  .tet-lantern-left {
+    left: 10px;
+  }
+  .tet-lantern-right {
+    right: 10px;
+  }
+  .tet-lantern::after {
+    height: 17px;
+  }
+  .tet-blossom-right {
+    width: 38px;
+    height: 38px;
+    right: -10px;
+    bottom: 35px;
+  }
+  .tet-offer-benefit {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tet-offer-cta {
+    transition: none;
+  }
+}
+
+.tet-festive-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tet-fireworks,
+.tet-floating-flowers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tet-floating-flower {
+  position: absolute;
+  top: -50px;
+  opacity: 0.7;
+  filter: drop-shadow(0 2px 4px #b15a3b33);
+  animation: tet-flower-fall 14s linear infinite;
+  will-change: transform;
+}
+.tet-festive-effects.is-paused .tet-floating-flower {
+  animation-play-state: paused;
+}
+.tet-flower-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.tet-flower-branch {
+  position: absolute;
+  width: 130px;
+  height: 175px;
+  transform-origin: bottom left;
+  animation: tet-branch-sway 6s ease-in-out infinite alternate;
+  opacity: 0.9;
+  --branch-angle: -5deg;
+}
+.tet-flower-branch--peach {
+  left: -8px;
+  top: 125px;
+}
+.tet-flower-branch--mai {
+  right: 18px;
+  bottom: 12px;
+  width: 150px;
+  height: 190px;
+  animation-delay: -3s;
+  --branch-angle: 170deg;
+  transform-origin: center;
+}
+.tet-frame-flower {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  animation: tet-flower-turn 8s ease-in-out infinite alternate;
+}
+.tet-frame-flower--pink {
+  left: 24px;
+  bottom: 28px;
+}
+.tet-frame-flower--gold {
+  right: 34px;
+  top: 118px;
+  width: 30px;
+  height: 30px;
+  animation-delay: -4s;
+}
+@keyframes tet-flower-fall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(45px, 110vh, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+@keyframes tet-branch-sway {
+  from {
+    transform: rotate(var(--branch-angle));
+  }
+  to {
+    transform: rotate(calc(var(--branch-angle) + 5deg));
+  }
+}
+@keyframes tet-flower-turn {
+  from {
+    transform: rotate(-10deg) scale(0.95);
+  }
+  to {
+    transform: rotate(12deg) scale(1.04);
+  }
+}
+@media (max-width: 640px) {
+  .tet-flower-branch--peach {
+    width: 80px;
+    height: 120px;
+    left: -27px;
+    top: 150px;
+  }
+  .tet-flower-branch--mai {
+    width: 95px;
+    height: 130px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .tet-frame-flower--pink {
+    width: 26px;
+    height: 26px;
+    left: 10px;
+    bottom: 28px;
+  }
+  .tet-frame-flower--gold {
+    width: 22px;
+    height: 22px;
+    right: 12px;
+    top: 150px;
+  }
+  .tet-floating-flower:nth-child(even) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tet-floating-flower {
+    display: none;
+  }
+  .tet-flower-branch,
+  .tet-frame-flower {
+    animation: none;
+  }
+  .tet-flower-branch {
+    transform: rotate(var(--branch-angle));
+  }
+}

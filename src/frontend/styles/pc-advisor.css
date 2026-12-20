@@ -1,0 +1,560 @@
+.advisor-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b33e21;
+  background: #fff0e8;
+  border: 1px solid #ffd5c3;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.advisor-home-entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 25px;
+  border: 1px solid #c7e6e0;
+  border-radius: 14px;
+  background: #e9f7f3;
+  color: #075b55;
+  margin: 23px 0;
+}
+.advisor-home-entry span {
+  flex: 1;
+}
+.advisor-home-entry strong {
+  display: block;
+  font-size: 18px;
+}
+.advisor-home-entry small {
+  display: block;
+  margin-top: 6px;
+  color: #52776f;
+  font-size: 12px;
+}
+.advisor-intro {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  margin: 8px 0 24px;
+}
+.advisor-intro .heading {
+  color: #074f49;
+  font-size: 29px;
+  margin-bottom: 7px;
+  letter-spacing: -0.7px;
+}
+.advisor-intro p {
+  color: #637780;
+  font-size: 13px;
+}
+.advisor-intro > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  padding: 8px 12px;
+  background: #dbf5e9;
+  color: #176646;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.advisor-layout {
+  display: grid;
+  grid-template-columns: 275px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.advisor-filters,
+.advisor-results {
+  background: #fff;
+  border: 1px solid #dfe9e9;
+  border-radius: 13px;
+  padding: 17px;
+  min-width: 0;
+  box-shadow: 0 5px 20px #12494404;
+}
+.advisor-filters {
+  position: sticky;
+  top: 80px;
+  display: grid;
+  gap: 12px;
+}
+.advisor-filters fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.advisor-filters legend {
+  color: #064e47;
+  font-size: 15px;
+  font-weight: 750;
+  padding-bottom: 12px;
+}
+.advisor-filters fieldset:first-child > label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  color: #264c4a;
+}
+.advisor-filters fieldset:first-child > label span {
+  flex: 1;
+}
+.advisor-filters fieldset:first-child > label input {
+  accent-color: #008663;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.advisor-filters fieldset:first-child > label.is-selected {
+  background: #def6ed;
+  border-color: #9fe1c9;
+  color: #00684e;
+}
+.advisor-filters .advisor-budget {
+  border-top: 1px solid #e2eded;
+  padding-top: 15px;
+  margin-top: 4px;
+}
+.advisor-budget legend {
+  float: left;
+  width: 100%;
+}
+.advisor-budget > label {
+  clear: both;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  position: relative;
+  font-size: 12px;
+}
+.advisor-budget > label > span {
+  width: 30px;
+  flex-shrink: 0;
+}
+.advisor-budget input {
+  padding: 8px 25px 8px 10px;
+  font-size: 12px;
+}
+.advisor-budget small {
+  position: absolute;
+  right: 9px;
+  color: #7f9290;
+}
+.advisor-budget p {
+  font-size: 10px;
+  color: #647c78;
+  margin-top: 12px;
+}
+.advisor-presets {
+  display: flex;
+  gap: 5px;
+  margin-top: 9px;
+}
+.advisor-presets button {
+  border: 1px solid #d0e5df;
+  background: #edf8f4;
+  color: #265a4e;
+  font-size: 9px;
+  padding: 7px 5px;
+  border-radius: 7px;
+  flex: 1;
+  white-space: nowrap;
+}
+.advisor-filters > button {
+  width: 100%;
+  font-size: 12px;
+  min-height: 39px;
+}
+.advisor-filters .alert {
+  font-size: 11px;
+}
+.advisor-results-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.advisor-results-heading h2 {
+  font-size: 20px;
+  font-weight: 750;
+  color: #074f49;
+}
+.advisor-results-heading > span {
+  padding: 5px 8px;
+  background: #dff7ed;
+  color: #14634c;
+  border-radius: 7px;
+  font-size: 10px;
+}
+.advisor-results-heading > small {
+  margin-left: auto;
+  color: #6e8185;
+  font-size: 11px;
+}
+.advisor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.advisor-card {
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.advisor-card .pic {
+  height: 163px;
+  aspect-ratio: auto;
+}
+.advisor-card > a {
+  min-width: 0;
+}
+.advisor-card h3 {
+  font-size: 12px;
+  height: 38px;
+  margin: 10px 0 3px;
+  color: #095b50;
+}
+.advisor-card .pricewrap {
+  margin-top: 0;
+}
+.advisor-card .pricewrap strong {
+  font-size: 19px;
+  color: #ef542c;
+}
+.advisor-stock {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 1;
+  background: #ddf8e8;
+  color: #147448;
+  border-radius: 6px;
+  font-size: 9px;
+  padding: 4px 6px;
+}
+.advisor-specs {
+  display: grid;
+  gap: 6px;
+  font-size: 10px;
+  margin: 8px 0;
+}
+.advisor-specs > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.advisor-specs dt {
+  width: 25px;
+  flex-shrink: 0;
+  color: #617b79;
+  font-weight: 650;
+}
+.advisor-specs dd {
+  margin: 0;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+.advisor-warning {
+  background: #fff4df;
+  color: #81551c;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.advisor-reasons {
+  background: #e6f8ef;
+  color: #1d5b48;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: auto;
+}
+.advisor-reasons h4 {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+.advisor-reasons ul {
+  list-style: disc;
+  padding-left: 14px;
+  margin: 0;
+}
+.advisor-reasons li {
+  margin: 3px 0;
+}
+.advisor-card .productbottom {
+  border: 0;
+  padding: 0;
+  gap: 7px;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+.advisor-detail {
+  flex: 1;
+  border: 1px solid #5bb899;
+  color: #006b50;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 7px 4px;
+}
+.advisor-card .buybutton {
+  background: #ff6635;
+  color: #fff;
+  border-radius: 6px;
+  padding: 5px 8px;
+  min-height: 31px;
+}
+.advisor-card .buybutton svg {
+  background: none;
+  color: inherit;
+  padding: 0;
+  width: 21px;
+  height: 21px;
+  border-radius: 0;
+}
+.advisor-card .buybutton > span,
+.advisor-card .productbottom .stock {
+  display: none;
+}
+.advisor-card > [role="status"],
+.advisor-card > [role="alert"] {
+  font-size: 11px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.advisor-disclaimer,
+.advisor-missing {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 15px 0 0;
+  color: #5d737a;
+}
+.advisor-disclaimer svg,
+.advisor-missing svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.advisor-missing {
+  color: #895e26;
+  padding: 10px;
+  background: #fff7e9;
+  border-radius: 8px;
+}
+.advisor-rules {
+  border-top: 1px solid #e6eeee;
+  margin-top: 18px;
+  padding-top: 14px;
+  font-size: 11px;
+  color: #557770;
+  line-height: 1.7;
+}
+.advisor-rules summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #006955;
+}
+.advisor-rules p {
+  margin-top: 10px;
+}
+.advisor-state {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  padding: 30px 15px;
+  color: #67817c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.advisor-state h3 {
+  color: #185b4c;
+  font-size: 19px;
+}
+.advisor-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .advisor-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+  .advisor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .advisor-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .advisor-layout {
+    grid-template-columns: 1fr;
+  }
+  .advisor-filters {
+    position: static;
+  }
+  .advisor-filters fieldset:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .advisor-filters fieldset:first-child > label {
+    font-size: 10px;
+    gap: 7px;
+    padding: 9px 6px;
+  }
+  .advisor-filters legend {
+    font-size: 15px;
+  }
+  .advisor-filters fieldset:first-child input {
+    width: 13px;
+    height: 13px;
+  }
+  .advisor-intro .heading {
+    font-size: 24px;
+  }
+  .advisor-intro p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .advisor-results {
+    padding: 12px;
+  }
+  .advisor-grid {
+    grid-template-columns: 1fr;
+  }
+  .advisor-card {
+    padding: 15px;
+  }
+  .advisor-card .pic {
+    height: 210px;
+  }
+  .advisor-card h3 {
+    font-size: 14px;
+    height: 44px;
+  }
+  .advisor-specs,
+  .advisor-reasons {
+    font-size: 12px;
+  }
+  .advisor-warning {
+    font-size: 11px;
+  }
+  .advisor-card .pricewrap strong {
+    font-size: 23px;
+  }
+  .advisor-stock {
+    font-size: 11px;
+  }
+  .advisor-home-entry {
+    padding: 18px;
+    gap: 10px;
+  }
+  .advisor-home-entry strong {
+    font-size: 15px;
+  }
+  .advisor-home-entry small {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .advisor-detail {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .advisor-card .buybutton {
+    padding: 9px 13px;
+  }
+}
+html[data-store-theme="dark"] :is(.advisor-filters, .advisor-results) {
+  background: #1c2531;
+  border-color: #405064;
+}
+html[data-store-theme="dark"]
+  :is(
+    .advisor-intro .heading,
+    .advisor-results-heading h2,
+    .advisor-filters legend,
+    .advisor-state h3
+  ) {
+  color: #e0f7ee;
+}
+html[data-store-theme="dark"]
+  :is(
+    .advisor-intro p,
+    .advisor-budget p,
+    .advisor-state,
+    .advisor-disclaimer,
+    .advisor-rules,
+    .advisor-specs dt,
+    .advisor-results-heading > small
+  ) {
+  color: #bdcdd3;
+}
+html[data-store-theme="dark"] .advisor-filters fieldset:first-child > label {
+  color: #deeaee;
+}
+html[data-store-theme="dark"]
+  :is(
+    .advisor-filters fieldset:first-child > label.is-selected,
+    .advisor-presets button,
+    .advisor-results-heading > span,
+    .advisor-intro > span,
+    .advisor-reasons,
+    .advisor-home-entry
+  ) {
+  background: #23483d;
+  color: #c9f2de;
+  border-color: #507f6b;
+}
+html[data-store-theme="dark"]
+  :is(.advisor-filters .advisor-budget, .advisor-rules) {
+  border-color: #405064;
+}
+html[data-store-theme="dark"] :is(.advisor-warning, .advisor-missing) {
+  background: #443724;
+  color: #f7db9a;
+}
+html[data-store-theme="dark"] :is(.advisor-detail, .advisor-rules summary) {
+  color: #b6edce;
+}
+html[data-store-theme="dark"] .advisor-home-entry small {
+  color: #bedbcf;
+}
+html[data-store-theme="dark"] .advisor-card .buybutton {
+  background: #ff956c;
+  color: #21160f;
+}
+html[data-store-theme="dark"] .advisor-stock {
+  background: #285740;
+  color: #bef1cc;
+}

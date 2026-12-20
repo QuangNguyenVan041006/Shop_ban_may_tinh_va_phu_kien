@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
+import { FileDown } from "lucide-react";
+import { BuildQuoteDialog } from "../components/products/BuildQuoteDialog.jsx";
+import { BuildPartSlot as Slot } from "../components/products/BuildPartSlot.jsx";
 import { useSearchParams, Link } from "react-router-dom";
 import { request } from "../services/http.js";
 import { accountRequest } from "../services/experience.js";
@@ -24,125 +27,13 @@ const labels = {
   incompatible: "Có xung đột",
   unknown: "Chưa đủ dữ liệu",
 };
-function Slot({ slot, value, onChange, parts }) {
-  const [q, Q] = useState(""),
-    [page, P] = useState(1),
-    [filter, F] = useState(true);
-  const r = useAsyncResource(
-    (signal) =>
-      request(
-        "/builds/options?slot=" +
-          slot +
-          "&page=" +
-          page +
-          "&q=" +
-          encodeURIComponent(q),
-        { signal },
-      ),
-    slot + ":" + page + ":" + q,
-  );
-  const eq = (a, b) => String(a).toUpperCase() === String(b).toUpperCase();
-  function compatible(candidate) {
-    const c = candidate.compatibility,
-      cpu = parts.cpu?.compatibility,
-      board = parts.mainboard?.compatibility;
-    if (
-      slot === "cpu" &&
-      c.socket &&
-      board?.socket &&
-      !eq(c.socket, board.socket)
-    )
-      return false;
-    if (
-      slot === "mainboard" &&
-      c.socket &&
-      cpu?.socket &&
-      !eq(c.socket, cpu.socket)
-    )
-      return false;
-    if (
-      slot === "ram" &&
-      c.memoryType &&
-      board?.memoryType &&
-      !eq(c.memoryType, board.memoryType)
-    )
-      return false;
-    return true;
-  }
-  return (
-    <div className="build-slot">
-      <FormField
-        label={"Tìm " + names[slot]}
-        value={q}
-        maxLength={150}
-        onChange={(e) => {
-          Q(e.target.value);
-          P(1);
-        }}
-      />
-      <label>
-        {names[slot]}
-        <select
-          aria-label={names[slot]}
-          value={value || ""}
-          onChange={(e) => onChange(e.target.value)}
-        >
-          <option value="">Chưa chọn</option>
-          {value && !r.data?.data.some((i) => i.id === value) && (
-            <option value={value}>Đã chọn: {parts[slot]?.name || value}</option>
-          )}
-          {r.data?.data
-            .filter((i) => i.id === value || !filter || compatible(i))
-            .map((i) => (
-              <option key={i.id} value={i.id}>
-                {i.name} — {money(i.price)}
-                {i.maxPurchasableQuantity < 1 ? " (Hết hàng)" : ""}
-              </option>
-            ))}
-        </select>
-      </label>
-      {["cpu", "mainboard", "ram"].includes(slot) && (
-        <label className="admin-check">
-          <input
-            type="checkbox"
-            checked={filter}
-            onChange={(e) => F(e.target.checked)}
-          />{" "}
-          Ẩn lựa chọn khác socket/chuẩn RAM đã chọn
-        </label>
-      )}
-      {r.loading && <p role="status">Đang tải linh kiện…</p>}
-      {r.error && (
-        <p role="alert">
-          {r.error.message} <Button onClick={r.retry}>Thử lại</Button>
-        </p>
-      )}
-      {!r.loading && !r.error && !r.data?.data.length && (
-        <p>Chưa có linh kiện phù hợp trong danh sách hiện tại.</p>
-      )}
-      {r.data?.meta.totalPages > 1 && (
-        <div className="action-row">
-          <Button disabled={page === 1} onClick={() => P(page - 1)}>
-            Trang trước
-          </Button>
-          <span>
-            {page}/{r.data.meta.totalPages}
-          </span>
-          <Button
-            disabled={page >= r.data.meta.totalPages}
-            onClick={() => P(page + 1)}
-          >
-            Trang sau
-          </Button>
-        </div>
-      )}
-    </div>
-  );
-}
 export function BuildConfigurator() {
+  const [quoteRequest, setQuoteRequest] = useState(null),
+    [quoteError, setQuoteError] = useState("");
+  const closeQuote = useCallback(() => setQuoteRequest(null), []);
   const [sp] = useSearchParams(),
     token = sp.get("share") || "",
-    { loadCart, setNotice } = useStore();
+    { loadCart, setNotice, requireAccount } = useStore();
   const [selection, S] = useState(null),
     [name, N] = useState("Cấu hình của tôi"),
     [shared, H] = useState(false),
@@ -206,6 +97,7 @@ export function BuildConfigurator() {
     }
   }
   async function save() {
+    if (!(await requireAccount())) return;
     await run(async () => {
       const r = await accountRequest("/builds", {
         method: "POST",
@@ -223,6 +115,7 @@ export function BuildConfigurator() {
     });
   }
   async function add() {
+    if (!(await requireAccount())) return;
     await run(async () => {
       const cart = await fetchCart();
       await request("/builds/cart", {
@@ -238,7 +131,8 @@ export function BuildConfigurator() {
     });
   }
   return (
-    <section className="panel experience-panel">
+    <section className="pc-builder">
+      <Link className="upgrade-entry" to="/upgrade-advice">Đã có máy tính? Tư vấn nâng cấp RAM & SSD →</Link>
       <p>
         Chọn linh kiện để kiểm tra tương thích. Giá và tồn được kiểm tra lại khi
         thêm vào giỏ; thao tác này chưa giữ hàng.
@@ -252,151 +146,228 @@ export function BuildConfigurator() {
           {incoming.error.message}
         </PageState>
       )}
-      <div className="build-grid">
-        {Object.keys(names).map((slot) => (
-          <Slot
-            key={slot}
-            slot={slot}
-            value={effective[slot]}
-            parts={parts}
-            onChange={(id) => choose(slot, id)}
-          />
-        ))}
-      </div>
-      {result.loading && <p role="status">Đang kiểm tra tương thích…</p>}
-      {result.error && (
-        <PageState
-          kind="error"
-          title="Không kiểm tra được cấu hình"
-          onRetry={result.retry}
-        >
-          {result.error.message}
-        </PageState>
-      )}
-      {result.data && (
-        <div aria-live="polite">
-          <h2>{labels[result.data.status]}</h2>
-          <p className="bigprice">Tổng: {money(result.data.total)}</p>
-          <ul>
-            {result.data.checks.map((c) => (
-              <li key={c.code} className={"compatibility-" + c.status}>
-                {labels[c.status]}: {c.reason}
-              </li>
+      {error && <p role="alert">{error}</p>}
+      <div className="build-layout">
+        <div className="build-parts-panel">
+          <div className="build-parts-heading">
+            <h2>Linh kiện cấu hình</h2>
+            <span>{Object.keys(effective).length}/8 đã chọn</span>
+          </div>
+          <div className="build-parts-list">
+            {Object.keys(names).map((slot) => (
+              <Slot
+                key={slot}
+                slot={slot}
+                value={effective[slot]}
+                parts={parts}
+                onChange={(id) => choose(slot, id)}
+              />
             ))}
-          </ul>
-          <p>{result.data.disclaimer}</p>
-          {!result.data.canAdd && (
-            <p role="alert">Một số linh kiện đã hết hàng.</p>
-          )}
-          {result.data.status === "unknown" && (
-            <label>
-              <input
-                type="checkbox"
-                checked={unknown}
-                onChange={(e) => U(e.target.checked)}
-              />{" "}
-              Tôi đã đọc cảnh báo thiếu thông số và sẽ kiểm tra thêm trước khi
-              lắp.
-            </label>
-          )}
-          <div className="action-row">
-            <Button
-              busy={busy}
-              disabled={
-                !result.data.canAdd ||
-                result.data.status === "incompatible" ||
-                (result.data.status === "unknown" && !unknown)
-              }
-              onClick={add}
-            >
-              Thêm cấu hình vào giỏ
-            </Button>
-            <Link to="/cart">Xem giỏ hàng</Link>
           </div>
         </div>
-      )}
-      <FormField
-        label="Tên cấu hình"
-        value={name}
-        onChange={(e) => N(e.target.value)}
-        maxLength={150}
-      />
-      <label>
-        <input
-          type="checkbox"
-          checked={shared}
-          onChange={(e) => H(e.target.checked)}
-        />{" "}
-        Tạo liên kết công khai (người có liên kết xem được linh kiện, không có
-        thông tin tài khoản)
-      </label>
-      <Button disabled={!result.data || busy || !name.trim()} onClick={save}>
-        Lưu cấu hình vào tài khoản
-      </Button>
-      {link && (
-        <p>
-          <a href={link}>{link}</a>
-        </p>
-      )}
-      {error && <p role="alert">{error}</p>}
-      <h2>Cấu hình đã lưu</h2>
-      {saved.error ? (
-        <p>Đăng nhập để lưu và quản lý cấu hình.</p>
-      ) : saved.loading ? (
-        <p>Đang tải…</p>
-      ) : (
-        <ul>
-          {saved.data?.data.map((row) => (
-            <li key={row.id}>
-              {row.name}{" "}
-              <Button
-                onClick={() => {
-                  S(row.selection);
-                  N(row.name);
-                  U(false);
-                }}
-              >
-                Mở cấu hình
-              </Button>
-              {row.shareToken && (
-                <>
-                  <Link to={"/build?share=" + row.shareToken}>
-                    Liên kết chia sẻ
-                  </Link>{" "}
+        <aside className="build-summary">
+          <h2>Tổng quan cấu hình</h2>
+          <div className="build-total">
+            <span>Tạm tính</span>
+            <strong>{money(result.data?.total || 0)}</strong>
+          </div>
+          <p className="build-summary-note">
+            Giá và tồn kho được kiểm tra lại khi thêm vào giỏ.
+          </p>
+          <Button
+            className="build-export-button"
+            variant="outline"
+            onClick={() => {
+              if (!Object.keys(effective).length) {
+                setQuoteError(
+                  "Hãy chọn ít nhất một linh kiện trước khi xuất báo giá.",
+                );
+                return;
+              }
+              setQuoteError("");
+              setQuoteRequest({
+                selection: { ...effective },
+                baseline: result.data,
+              });
+            }}
+          >
+            <FileDown size={17} />
+            Xuất báo giá PDF
+          </Button>
+          {quoteError && <p role="alert">{quoteError}</p>}
+          {!Object.keys(effective).length && (
+            <p>Chọn linh kiện ở danh sách để bắt đầu.</p>
+          )}
+          <Button
+            variant="outline"
+            disabled={!Object.keys(effective).length || busy}
+            onClick={() => {
+              S({});
+              U(false);
+              L("");
+            }}
+          >
+            Làm mới cấu hình
+          </Button>
+          {result.loading && <p role="status">Đang kiểm tra tương thích…</p>}
+          {result.error && (
+            <PageState
+              kind="error"
+              title="Không kiểm tra được cấu hình"
+              onRetry={result.retry}
+            >
+              {result.error.message}
+            </PageState>
+          )}
+          {result.data && (
+            <div aria-live="polite">
+              <h2>{labels[result.data.status]}</h2>
+              <details className="build-checks">
+                <summary>Xem chi tiết kiểm tra tương thích</summary>
+                <ul>
+                  {result.data.checks.map((c) => (
+                    <li key={c.code} className={"compatibility-" + c.status}>
+                      {labels[c.status]}: {c.reason}
+                    </li>
+                  ))}
+                </ul>
+                <p>{result.data.disclaimer}</p>
+              </details>
+              {!result.data.canAdd && (
+                <p role="alert">Một số linh kiện đã hết hàng.</p>
+              )}
+              {result.data.status === "unknown" && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={unknown}
+                    onChange={(e) => U(e.target.checked)}
+                  />{" "}
+                  Tôi đã đọc cảnh báo thiếu thông số và sẽ kiểm tra thêm trước
+                  khi lắp.
+                </label>
+              )}
+              <div className="action-row">
+                <Button
+                  busy={busy}
+                  disabled={
+                    !result.data.canAdd ||
+                    result.data.status === "incompatible" ||
+                    (result.data.status === "unknown" && !unknown)
+                  }
+                  onClick={add}
+                >
+                  Thêm cấu hình vào giỏ
+                </Button>
+                <Link to="/cart">Xem giỏ hàng</Link>
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+      <details className="build-save-panel">
+        <summary>Lưu, chia sẻ và quản lý cấu hình</summary>
+        <div className="build-save-content">
+          <FormField
+            label="Tên cấu hình"
+            value={name}
+            onChange={(e) => N(e.target.value)}
+            maxLength={150}
+          />
+          <label>
+            <input
+              type="checkbox"
+              checked={shared}
+              onChange={(e) => H(e.target.checked)}
+            />{" "}
+            Tạo liên kết công khai (người có liên kết xem được linh kiện, không
+            có thông tin tài khoản)
+          </label>
+          <Button
+            disabled={!result.data || busy || !name.trim()}
+            onClick={save}
+          >
+            Lưu cấu hình vào tài khoản
+          </Button>
+          {link && (
+            <p>
+              <a href={link}>{link}</a>
+            </p>
+          )}
+          <h2>Cấu hình đã lưu</h2>
+          {saved.error ? (
+            <p>Đăng nhập để lưu và quản lý cấu hình.</p>
+          ) : saved.loading ? (
+            <p>Đang tải…</p>
+          ) : (
+            <ul>
+              {saved.data?.data.map((row) => (
+                <li key={row.id}>
+                  {row.name}{" "}
+                  <Button
+                    onClick={() => {
+                      S(row.selection);
+                      N(row.name);
+                      U(false);
+                    }}
+                  >
+                    Mở cấu hình
+                  </Button>
+                  {row.shareToken && (
+                    <>
+                      <Link to={"/build?share=" + row.shareToken}>
+                        Liên kết chia sẻ
+                      </Link>{" "}
+                      <Button
+                        disabled={busy}
+                        onClick={() =>
+                          run(async () => {
+                            await accountRequest(
+                              "/builds/" + row.id + "/sharing",
+                              {
+                                method: "PATCH",
+                                body: {
+                                  shared: false,
+                                  expectedVersion: row.version,
+                                },
+                              },
+                            );
+                            saved.retry();
+                            L("");
+                          })
+                        }
+                      >
+                        Ngừng chia sẻ
+                      </Button>
+                    </>
+                  )}{" "}
                   <Button
                     disabled={busy}
                     onClick={() =>
                       run(async () => {
-                        await accountRequest("/builds/" + row.id + "/sharing", {
-                          method: "PATCH",
-                          body: { shared: false, expectedVersion: row.version },
+                        await accountRequest("/builds/" + row.id, {
+                          method: "DELETE",
+                          body: {},
                         });
                         saved.retry();
-                        L("");
                       })
                     }
                   >
-                    Ngừng chia sẻ
+                    Xóa cấu hình
                   </Button>
-                </>
-              )}{" "}
-              <Button
-                disabled={busy}
-                onClick={() =>
-                  run(async () => {
-                    await accountRequest("/builds/" + row.id, {
-                      method: "DELETE",
-                      body: {},
-                    });
-                    saved.retry();
-                  })
-                }
-              >
-                Xóa cấu hình
-              </Button>
-            </li>
-          ))}
-        </ul>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </details>
+      {quoteRequest && (
+        <BuildQuoteDialog
+          selection={quoteRequest.selection}
+          baseline={quoteRequest.baseline}
+          onClose={closeQuote}
+          onRefresh={result.retry}
+        />
       )}
     </section>
   );

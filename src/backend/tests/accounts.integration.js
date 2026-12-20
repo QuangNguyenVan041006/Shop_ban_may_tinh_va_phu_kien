@@ -447,7 +447,7 @@ async function makeOrder(userId, email) {
     },
   });
 }
-test("orders are scoped to account; guest verification grants expiring access and permits verified-email claim only", async () => {
+test("orders are scoped to account and retired guest verification cannot grant access", async () => {
   const a = await client(),
     u = await register(a);
   await login(a, u);
@@ -463,76 +463,31 @@ test("orders are scoped to account; guest verification grants expiring access an
     true,
   );
   assert.equal((await a.get("/api/v1/orders/" + guest.id)).status, 404);
-  const r = await post(a, "/guest-order-access/request", {
-    orderNumber: guest.number,
-    contact: u.email,
-  });
-  assert.equal(r.status, 202);
-  const ch = r.body.data.challengeId,
-    msg = await notification("order.access-code", ch);
   assert.equal(
     (
-      await post(a, "/guest-order-access/verify", {
-        challengeId: ch,
-        code: "999999" === msg.code ? "000000" : "999999",
+      await post(a, "/guest-order-access/request", {
+        orderNumber: guest.number,
+        contact: u.email,
       })
     ).status,
-    400,
+    404,
   );
   assert.equal(
     (
       await post(a, "/guest-order-access/verify", {
-        challengeId: ch,
-        code: msg.code,
+        challengeId: "retired",
+        code: "123456",
       })
     ).status,
-    200,
-  );
-  assert.equal(
-    (
-      await post(a, "/guest-order-access/verify", {
-        challengeId: ch,
-        code: msg.code,
-      })
-    ).status,
-    400,
-  );
-  assert.equal((await a.get("/api/v1/orders/" + guest.id)).status, 200);
-  assert.equal(
-    (await post(b, "/orders/" + guest.id + "/claim", {})).status,
-    403,
+    404,
   );
   assert.equal(
     (await post(a, "/orders/" + guest.id + "/claim", {})).status,
-    200,
+    404,
   );
   assert.equal(
     (await db.order.findUniqueOrThrow({ where: { id: guest.id } })).userId,
-    u.id,
-  );
-});
-test("unknown lookup challenges reveal no order and lock after five failed codes", async () => {
-  const a = await client(),
-    r = await post(a, "/guest-order-access/request", {
-      orderNumber: "absent-" + prefix,
-      contact: "absent@example.test",
-    }),
-    id = r.body.data.challengeId;
-  assert.equal(r.status, 202);
-  assert.equal(Object.hasOwn(r.body.data, "orderId"), false);
-  for (let i = 0; i < 6; i++)
-    assert.equal(
-      (
-        await post(a, "/guest-order-access/verify", {
-          challengeId: id,
-          code: "123456",
-        })
-      ).status,
-      400,
-    );
-  assert.equal(
-    (await db.orderChallenge.findUniqueOrThrow({ where: { id } })).attempts,
-    5,
+    null,
   );
 });
 

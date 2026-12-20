@@ -1,19 +1,43 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { storeConfig } from "../../config/runtime.js";
+import { Monitor, Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 export function Footer() {
   return (
-    <footer>
+    <footer className="store-footer">
+      <div className="wrap footer-intro">
+        <div>
+          <span className="footer-kicker">
+            GÓC MÁY CỦA BẠN, CẢM HỨNG CỦA CHÚNG TÔI
+          </span>
+          <h2>Cùng bạn chọn một góc máy phù hợp.</h2>
+        </div>
+        <Link to="/info/support">
+          Liên hệ tư vấn <ArrowUpRight size={19} aria-hidden="true" />
+        </Link>
+      </div>
       <div className="wrap footgrid">
         <div>
-          <h2 className="heading">{storeConfig.name}</h2>
+          <h2 className="heading footer-brand">
+            <Monitor size={29} aria-hidden="true" />
+            {storeConfig.name}
+          </h2>
           <h3>CỬA HÀNG TẠI HÀ NỘI</h3>
-          <p>{storeConfig.address || "Địa chỉ showroom đang được cập nhật."}</p>
+          <p className="footer-contact">
+            <MapPin size={17} aria-hidden="true" />
+            {storeConfig.address || "Địa chỉ showroom đang được cập nhật."}
+          </p>
           {storeConfig.phone && (
-            <a href={"tel:" + storeConfig.phone}>{storeConfig.phone}</a>
+            <a className="footer-contact" href={"tel:" + storeConfig.phone}>
+              <Phone size={17} aria-hidden="true" />
+              {storeConfig.phone}
+            </a>
           )}
           {storeConfig.email && (
-            <a href={"mailto:" + storeConfig.email}>{storeConfig.email}</a>
+            <a className="footer-contact" href={"mailto:" + storeConfig.email}>
+              <Mail size={17} aria-hidden="true" />
+              {storeConfig.email}
+            </a>
           )}
         </div>
         {[
@@ -31,9 +55,11 @@ export function Footer() {
           [
             "HỖ TRỢ MUA HÀNG",
             ["Tư vấn cấu hình", "build"],
+            ["Gợi ý PC theo ngân sách", "pc-advisor"],
+            ["Tư vấn nâng cấp RAM / SSD", "upgrade-advice"],
             ["Giỏ hàng", "cart"],
             ["Tài khoản", "account"],
-            ["Tra cứu đơn hàng", "track-order"],
+            ["Đơn hàng của tôi", "orders"],
           ],
         ].map(([title, ...links]) => (
           <div key={title}>
@@ -42,7 +68,9 @@ export function Footer() {
               <Link
                 key={label}
                 to={
-                  ["build", "cart", "account", "track-order"].includes(p)
+                  ["build", "cart", "account", "orders", "pc-advisor", "upgrade-advice"].includes(
+                    p,
+                  )
                     ? "/" + p
                     : "/info/" + p
                 }

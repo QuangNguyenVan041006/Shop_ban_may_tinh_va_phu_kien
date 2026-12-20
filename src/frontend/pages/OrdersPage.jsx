@@ -12,6 +12,7 @@ import { Button, ButtonLink } from "../components/common/Button.jsx";
 import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
 import { useStore } from "../context/StoreContext.jsx";
 import { money } from "../utils/money.js";
+import { useCustomerIdentity } from "../context/CustomerIdentityContext.js";
 export const orderStatus = {
   pending: "Chờ xác nhận",
   confirmed: "Đã xác nhận",
@@ -24,6 +25,7 @@ export const orderStatus = {
   returned: "Đã hoàn hàng",
 };
 export function OrdersPage() {
+  const customer = useCustomerIdentity();
   const [params, setParams] = useSearchParams();
   const requestedPage = Number(params.get("page") || 1);
   const page =
@@ -32,18 +34,6 @@ export function OrdersPage() {
       : 1;
   const [claimMessage, setClaimMessage] = useState(""),
     [claimBusy, setClaimBusy] = useState(false);
-  async function claim() {
-    setClaimBusy(true);
-    setClaimMessage("");
-    try {
-      await request("/orders/" + id + "/claim", { method: "POST" });
-      setClaimMessage("Đã liên kết đơn với tài khoản.");
-    } catch (e) {
-      setClaimMessage(e.message);
-    } finally {
-      setClaimBusy(false);
-    }
-  }
   async function cancel() {
     const reason = window.prompt("Lý do hủy đơn:");
     if (!reason?.trim()) return;
@@ -78,14 +68,16 @@ export function OrdersPage() {
       <h1 className="heading">
         {id ? "Chi tiết đơn hàng" : "Đơn hàng của tôi"}
       </h1>
+      {customer?.email && (
+        <p className="orders-account-note">
+          Đơn hàng của tài khoản <strong>{customer.email}</strong>
+        </p>
+      )}
       {result.loading ? (
         <PageState kind="loading" />
       ) : result.error?.status === 401 ? (
         <PageState title="Đăng nhập để xem đơn hàng">
           <Button onClick={() => setModal("Đăng nhập")}>Đăng nhập</Button>
-          <ButtonLink variant="outline" to="/track-order">
-            Tra cứu đơn mua không đăng nhập
-          </ButtonLink>
         </PageState>
       ) : result.error ? (
         <PageState
@@ -121,11 +113,6 @@ export function OrdersPage() {
               Hạn xác nhận:{" "}
               {new Date(result.data.expiresAt).toLocaleString("vi-VN")}
             </p>
-          )}
-          {result.data.canLink && (
-            <Button variant="outline" busy={claimBusy} onClick={claim}>
-              Liên kết đơn với tài khoản
-            </Button>
           )}
           <Alert kind="info">{claimMessage}</Alert>
           <p>{orderStatus[result.data.status] || result.data.status}</p>

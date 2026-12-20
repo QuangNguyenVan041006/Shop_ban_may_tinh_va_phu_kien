@@ -17,6 +17,14 @@ import {
 import { jsonSafe } from "../src/backend/utils/response.js";
 import { slugify } from "../src/frontend/utils/slugify.js";
 
+import {
+  researchedProducts,
+  productFacts,
+  productDescription,
+  referenceBrand,
+  contentCode,
+} from "./catalog-content.js";
+
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url))),
   config = getConfig(),
   url = new URL(config.DATABASE_URL);
@@ -111,10 +119,19 @@ function imageFor(candidate, categorySlug) {
 }
 function choices(category) {
   const seen = new Set();
-  const rows = reference
+  const rows = [
+    ...reference,
+    ...researchedProducts().map((p) => ({
+      ...p,
+      category: category.name,
+      _categorySlug: p.categorySlug,
+    })),
+  ]
     .filter(
       (p) =>
-        slugify(p.category) === category.slug &&
+        (p._categorySlug
+          ? p._categorySlug === category.slug
+          : slugify(p.category) === category.slug) &&
         Number.isSafeInteger(p.price) &&
         p.price > 0 &&
         p.price <= 1000000000 &&
@@ -126,20 +143,7 @@ function choices(category) {
       seen.add(p.id);
       return true;
     })
-    .slice(0, 3);
-  while (rows.length < 3) {
-    const i = rows.length,
-      settings = fallback[category.slug];
-    rows.push({
-      id: "sample-" + i,
-      name: settings?.names[i] || category.name + " phiên bản " + (i + 1),
-      price: Math.round((settings?.base || 1000000) * (1 + i * 0.2)),
-      brand: "Dữ liệu mẫu local",
-      specs: [
-        "Sản phẩm minh họa, cần nhập lại thông số thực tế trước khi kinh doanh.",
-      ],
-    });
-  }
+    .slice(0, category.slug === "pc-gaming" ? 24 : 8);
   return rows.map((p) => {
     const identity = createHash("sha256")
       .update(category.id + ":" + p.id)
@@ -150,7 +154,7 @@ function choices(category) {
       categoryId: category.id,
       categoryName: category.name,
       categorySlug: category.slug,
-      name: ("[Mẫu] " + p.name).slice(0, 300),
+      name: p.name.slice(0, 300),
       slug: (
         "local-" +
         category.slug +
@@ -160,9 +164,14 @@ function choices(category) {
         identity.slice(0, 6)
       ).slice(0, 350),
       price: p.price,
+      facts: p.facts || productFacts(p.specs),
+      sourceUrl: p.sourceUrl || "https://ttgshop.vn/",
+      images: p.images?.map((i) => i.local) || [
+        imageFor(p.image, category.slug),
+      ],
       brand:
         typeof p.brand === "string" && p.brand.trim()
-          ? p.brand.trim()
+          ? referenceBrand(p).trim()
           : "Dữ liệu mẫu local",
       image: imageFor(p.image, category.slug),
       specs: Array.isArray(p.specs)
@@ -211,7 +220,7 @@ try {
   const overview = leaves.map((c) => ({
     category: c.name,
     slug: c.slug,
-    planned: 3,
+    planned: plan.filter((p) => p.categoryId === c.id).length,
   }));
   if (!process.argv.includes("--apply"))
     console.log(
@@ -372,9 +381,7 @@ try {
             status: "draft",
             source,
             sourceId: item.sourceId,
-            description:
-              "DỮ LIỆU MẪU LOCAL. Tên/ảnh/giá tham khảo từ bộ dữ liệu có sẵn hoặc mẫu minh họa; không xác nhận giá, tồn kho, bảo hành hay thông số thực tế.\n\n" +
-              item.specs.join("\n"),
+            description: productDescription(item),
           },
         });
         const sku = await tx.sku.create({
@@ -385,45 +392,52 @@ try {
             kind: "stocked",
             price: BigInt(item.price),
             compareAtPrice: null,
-            warrantyMonths: 0,
+            warrantyMonths: 12,
             active: true,
           },
         });
-        await tx.productImage.create({
-          data: {
-            productId: product.id,
-            storageKey: item.image,
-            alt: ("Ảnh tham khảo — " + item.name).slice(0, 300),
-            sortOrder: 0,
-          },
-        });
-        const definition = await tx.specificationDefinition.upsert({
-          where: {
-            categoryId_code: {
-              categoryId: item.categoryId,
-              code: "local_display_reference_v1",
-            },
-          },
-          create: {
-            categoryId: item.categoryId,
-            code: "local_display_reference_v1",
-            label: "Thông số tham khảo (mẫu local)",
-            dataType: "list",
-            active: true,
-          },
-          update: {},
-        });
-        if (definition.active && definition.dataType === "list")
-          await tx.specificationValue.create({
+        for (const [sortOrder, storageKey] of item.images.entries())
+          await tx.productImage.create({
             data: {
-              skuId: sku.id,
-              definitionId: definition.id,
-              value: [
-                "Dữ liệu mẫu; cần kiểm duyệt thông số trước kinh doanh.",
-                ...item.specs,
-              ],
+              productId: product.id,
+              storageKey,
+              alt: item.name.slice(0, 300),
+              sortOrder,
             },
           });
+        for (const fact of item.facts) {
+          const definition = await tx.specificationDefinition.upsert({
+            where: {
+              categoryId_code: {
+                categoryId: item.categoryId,
+                code: contentCode(fact.label),
+              },
+            },
+            create: {
+              categoryId: item.categoryId,
+              code: contentCode(fact.label),
+              label: fact.label,
+              dataType: "string",
+              active: true,
+            },
+            update: {},
+          });
+          if (definition.active && definition.dataType === "string")
+            await tx.specificationValue.upsert({
+              where: {
+                skuId_definitionId: {
+                  skuId: sku.id,
+                  definitionId: definition.id,
+                },
+              },
+              create: {
+                skuId: sku.id,
+                definitionId: definition.id,
+                value: fact.value,
+              },
+              update: { value: fact.value },
+            });
+        }
         const balance = await tx.inventoryBalance.create({
           data: {
             warehouseId: warehouse.id,

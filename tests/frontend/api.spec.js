@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+﻿import { test, expect } from "./fixtures.js";
 test("production API errors never fall back to fixture products and retry recovers", async ({
   page,
 }) => {
@@ -139,6 +139,17 @@ test("select SKU, cart, quote and retry order with the same idempotency key", as
   await page.route("**/api/v1/**", async (route) => {
     const p = new URL(route.request().url()).pathname,
       method = route.request().method();
+    if (p.endsWith("/auth/me"))
+      return route.fulfill({
+        json: {
+          data: {
+            id: "customer",
+            name: "Customer",
+            email: "customer@example.test",
+            permissions: [],
+          },
+        },
+      });
     if (p.endsWith("/auth/csrf"))
       return route.fulfill({ json: { data: { csrfToken: "csrf" } } });
     if (p.endsWith("/products/pc-config"))
@@ -345,6 +356,7 @@ test("account profile and order screens handle actual API data and logout", asyn
     page.getByText("Đã lưu thông tin tài khoản.", { exact: true }),
   ).toBeVisible();
   await page
+    .locator(".account-nav")
     .getByRole("link", { name: "Đơn hàng của tôi", exact: true })
     .click();
   await page.getByRole("link", { name: "Xem chi tiết" }).click();
@@ -355,15 +367,26 @@ test("account profile and order screens handle actual API data and logout", asyn
   );
   await page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Đăng nhập để quản lý tài khoản" }),
+    page.getByRole("heading", { name: "Đăng nhập để tiếp tục" }),
   ).toBeVisible();
 });
-test("failed cart loads show retry instead of pretending empty; guest order lookup verifies first", async ({
+test("signed-in cart retries recover and legacy lookup redirects to account orders", async ({
   page,
 }) => {
   let fail = true;
   await page.route("**/api/v1/**", (route) => {
     const p = new URL(route.request().url()).pathname;
+    if (p.endsWith("/auth/me"))
+      return route.fulfill({
+        json: {
+          data: {
+            id: "customer",
+            name: "Customer",
+            email: "customer@example.test",
+            permissions: [],
+          },
+        },
+      });
     if (p.endsWith("/auth/csrf"))
       return route.fulfill({ json: { data: { csrfToken: "csrf" } } });
     if (p.endsWith("/cart"))
@@ -375,30 +398,11 @@ test("failed cart loads show retry instead of pretending empty; guest order look
         : route.fulfill({
             json: { data: { id: "cart", version: 1, items: [], subtotal: 0 } },
           });
-    if (p.endsWith("/guest-order-access/request"))
-      return route.fulfill({
-        status: 202,
-        json: { data: { challengeId: "challenge-1" } },
-      });
-    if (p.endsWith("/guest-order-access/verify")) {
-      expect(route.request().postDataJSON()).toEqual({
-        challengeId: "challenge-1",
-        code: "123456",
-      });
-      return route.fulfill({
-        json: { data: { verified: true, orderId: "order-guest" } },
-      });
-    }
-    if (p.endsWith("/orders/order-guest"))
+    if (p.endsWith("/orders"))
       return route.fulfill({
         json: {
-          data: {
-            id: "order-guest",
-            number: "GUEST001",
-            status: "pending",
-            items: [],
-            totals: { grandTotal: 20000 },
-          },
+          data: [],
+          meta: { page: 1, pageSize: 20, total: 0, totalPages: 0 },
         },
       });
     return route.fulfill({
@@ -419,14 +423,7 @@ test("failed cart loads show retry instead of pretending empty; guest order look
     page.getByRole("heading", { name: "Giỏ hàng đang trống" }),
   ).toBeVisible();
   await page.goto("/#/track-order");
-  await page.getByLabel("Mã đơn hàng", { exact: true }).fill("GUEST001");
-  await page.getByLabel("Email hoặc số điện thoại đặt hàng").fill("0901234567");
-  await page
-    .getByRole("button", { name: "Gửi mã xác minh", exact: true })
-    .click();
-  await page.getByLabel("Mã xác minh", { exact: true }).fill("123456");
-  await page.getByRole("button", { name: "Xác minh", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Đơn GUEST001", exact: true }),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/#\/orders$/);
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator("main form")).toHaveCount(0);
 });

@@ -17,10 +17,6 @@ import {
   commerceTransaction,
   cancelOrExpireOrder,
 } from "../services/checkout-service.js";
-import {
-  findOrderGrant,
-  issueCreatorOrderGrant,
-} from "../services/order-access-service.js";
 import { csrfGuard } from "../middlewares/security.js";
 export function commerceRoutes(router, db, sessions) {
   const config = sessions.config,
@@ -120,26 +116,21 @@ export function commerceRoutes(router, db, sessions) {
       key,
     );
     if (result.changed)
-      return res
-        .status(409)
-        .json({
-          error: {
-            code: "QUOTE_CHANGED",
-            message:
-              "Giá, cấu hình hoặc phí đã thay đổi. Hãy xem báo giá mới trước khi xác nhận.",
-            requestId: req.requestId,
-            details: { quote: result.quote },
-          },
-        });
-    if (!req.session.userId)
-      await issueCreatorOrderGrant(db, config, res, result.data.id);
+      return res.status(409).json({
+        error: {
+          code: "QUOTE_CHANGED",
+          message:
+            "Giá, cấu hình hoặc phí đã thay đổi. Hãy xem báo giá mới trước khi xác nhận.",
+          requestId: req.requestId,
+          details: { quote: result.quote },
+        },
+      });
     res.set("Idempotency-Replayed", String(result.replayed));
     sendData(res, result.data, result.replayed ? 200 : 201);
   });
   router.post("/orders/:id/cancel", csrf, identity, async (req, res) => {
     const id = validate(uuidSchema, req.params.id),
-      data = validate(cancelSchema, req.body),
-      proof = await findOrderGrant(db, config, req, id);
+      data = validate(cancelSchema, req.body);
     const result = await commerceTransaction(db, async (tx) => {
       await tx.$queryRawUnsafe(
         'SELECT id FROM "Order" WHERE id=$1::uuid FOR UPDATE',
@@ -148,12 +139,7 @@ export function commerceRoutes(router, db, sessions) {
       const order = await tx.order.findFirst({
         where: {
           id,
-          ...(!proof
-            ? {
-                userId:
-                  req.session.userId || "00000000-0000-0000-0000-000000000000",
-              }
-            : {}),
+          userId: req.session.userId,
         },
       });
       if (!order)

@@ -1,4 +1,5 @@
 import React from "react";
+import { Phone, Mail, ArrowUpRight } from "lucide-react";
 import { FulfillmentPolicy } from "../components/orders/FulfillmentPolicy.jsx";
 import { Link, useParams } from "react-router-dom";
 import { Breadcrumb } from "../components/common/Breadcrumb.jsx";
@@ -26,13 +27,30 @@ export function InfoPage() {
         ) : type === "support" ? (
           <>
             <p>
-              {storeConfig.phone
-                ? "Điện thoại: " + storeConfig.phone
-                : "Thông tin liên hệ đang được cập nhật."}
+              Liên hệ cửa hàng để được tư vấn sản phẩm, hỗ trợ đơn hàng và bảo
+              hành.
             </p>
-            {storeConfig.email && (
-              <a href={"mailto:" + storeConfig.email}>{storeConfig.email}</a>
-            )}
+            <div className="support-contacts">
+              <a className="support-contact" href={"tel:" + storeConfig.phone}>
+                <Phone aria-hidden="true" />
+                <span>
+                  <small>Điện thoại hỗ trợ</small>
+                  <strong>{storeConfig.phone}</strong>
+                </span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+              <a
+                className="support-contact"
+                href={"mailto:" + storeConfig.email}
+              >
+                <Mail aria-hidden="true" />
+                <span>
+                  <small>Email hỗ trợ</small>
+                  <strong>{storeConfig.email}</strong>
+                </span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
           </>
         ) : type === "news" ? (
           <>

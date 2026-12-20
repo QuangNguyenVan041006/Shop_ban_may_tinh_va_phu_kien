@@ -1,3 +1,30 @@
+.orders-account-note {
+  color: #657c82;
+  font-size: 13px;
+  margin: -5px 0 20px;
+  overflow-wrap: anywhere;
+}
+.orders-account-note strong {
+  color: #006a74;
+  font-weight: 600;
+}
+.login-required-panel {
+  max-width: 760px;
+  margin: 32px auto;
+}
+.login-required-panel > p {
+  color: #526e75;
+  line-height: 1.8;
+  margin: 16px 0 24px;
+}
+.account-switch {
+  display: block;
+  color: #00727d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 14px 0;
+  font-size: 13px;
+}
 .experience-panel {
   padding: 24px;
   margin: 18px 0;

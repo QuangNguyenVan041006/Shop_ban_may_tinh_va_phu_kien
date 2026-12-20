@@ -1,5 +1,7 @@
 import { request, ApiError, resetCsrf } from "./http.js";
 import { useMockData } from "../config/runtime.js";
+import { announceAuthChange } from "./auth-events.js";
+import { isStaff } from "../config/workspaces.js";
 export async function currentUser(signal) {
   if (useMockData)
     throw new ApiError("Đăng nhập để xem tài khoản khi máy chủ sẵn sàng.", {
@@ -18,8 +20,11 @@ export async function saveProfile(body) {
 export async function loginAccount(body) {
   const result = (await request("/auth/login", { method: "POST", body })).data;
   resetCsrf();
+  announceAuthChange(result.cartMerge);
   window.dispatchEvent(
-    new CustomEvent("pcshop:auth-changed", { detail: result.cartMerge }),
+    new CustomEvent("pcshop:login-completed", {
+      detail: { customer: !isStaff(result) },
+    }),
   );
   return result;
 }
@@ -39,13 +44,13 @@ export async function getOrder(id, signal) {
 export async function logout() {
   await request("/auth/logout", { method: "POST" });
   resetCsrf();
-  window.dispatchEvent(new Event("pcshop:auth-changed"));
+  announceAuthChange();
 }
 export async function changePassword(body) {
   const result = (
     await request("/auth/change-password", { method: "POST", body })
   ).data;
   resetCsrf();
-  window.dispatchEvent(new Event("pcshop:auth-changed"));
+  announceAuthChange({ reason: "password-changed" });
   return result;
 }

@@ -89,7 +89,7 @@ export async function seedCatalog(db, mode) {
             code: slug.toUpperCase(),
             name: "Phiên bản minh họa",
             price: BigInt(price),
-            warrantyMonths: 0,
+            warrantyMonths: 12,
             active: true,
           },
           update: {},

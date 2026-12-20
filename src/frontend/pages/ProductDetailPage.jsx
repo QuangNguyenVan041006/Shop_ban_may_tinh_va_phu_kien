@@ -9,12 +9,13 @@ import { SelectField } from "../components/common/SelectField.jsx";
 import { QuantityControl } from "../components/common/QuantityControl.jsx";
 import { Alert } from "../components/common/Alert.jsx";
 import { ProductImage } from "../components/products/ProductImage.jsx";
+import { ProductDescription } from "../components/products/ProductDescription.jsx";
 import { ProductSection } from "../components/products/ProductSection.jsx";
 import { useStore } from "../context/StoreContext.jsx";
 import { money } from "../utils/money.js";
 import { useMockData } from "../config/runtime.js";
 import { ProductEngagement } from "../components/products/ProductEngagement.jsx";
-import { usePageMetadata } from '../components/common/RouteMetadata.jsx';
+import { usePageMetadata } from "../components/common/RouteMetadata.jsx";
 export function ProductDetailPage() {
   const { id } = useParams(),
     navigate = useNavigate();
@@ -29,7 +30,7 @@ export function ProductDetailPage() {
     [quantity, Q] = useState(1),
     [tab, T] = useState("description"),
     [error, E] = useState("");
-  const { add, busy } = useStore();
+  const { add, busy, requireAccount } = useStore();
   useEffect(() => {
     S("");
     G("");
@@ -67,6 +68,7 @@ export function ProductDetailPage() {
   const available = useMockData || p.availability === "in_stock";
   const canBuy = available && (useMockData || Boolean(sku));
   async function buy(checkout) {
+    if (!(await requireAccount())) return;
     E("");
     const ok = await add(p.id, quantity);
     if (ok && checkout) navigate("/cart");
@@ -218,15 +220,10 @@ export function ProductDetailPage() {
           }
         >
           {tab === "description" ? (
-            <>
-              <h2>{product.name}</h2>
-              {product.description && <p>{product.description}</p>}
-              {p.specs.length ? (
-                p.specs.map((s) => <p key={s}>✓ {s}</p>)
-              ) : (
-                <p>Thông tin chi tiết đang được cập nhật.</p>
-              )}
-            </>
+            <ProductDescription
+              name={product.name}
+              description={product.description}
+            />
           ) : (
             <table>
               <tbody>
@@ -242,6 +239,36 @@ export function ProductDetailPage() {
                   <tr key={label}>
                     <th scope="row">{label}</th>
                     <td>{value}</td>
+                  </tr>
+                ))}
+                {(
+                  p.specifications ||
+                  p.specs.map((text, i) => {
+                    const split = text.indexOf(":");
+                    return {
+                      code: i,
+                      label:
+                        split > 0
+                          ? text.slice(0, split)
+                          : "Đặc điểm " + (i + 1),
+                      value: split > 0 ? text.slice(split + 1) : text,
+                    };
+                  })
+                ).map((spec, i) => (
+                  <tr key={spec.code || i}>
+                    <th scope="row">{spec.label}</th>
+                    <td>
+                      {Array.isArray(spec.value)
+                        ? spec.value.join(", ")
+                        : typeof spec.value === "boolean"
+                          ? spec.value
+                            ? "Có"
+                            : "Không"
+                          : typeof spec.value === "object"
+                            ? JSON.stringify(spec.value)
+                            : String(spec.value)}
+                      {spec.unit ? " " + spec.unit : ""}
+                    </td>
                   </tr>
                 ))}
               </tbody>

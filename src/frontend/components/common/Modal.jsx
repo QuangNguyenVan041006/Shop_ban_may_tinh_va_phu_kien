@@ -1,6 +1,14 @@
 import React, { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
-export function Modal({ title, onClose, children }) {
+export function Modal({
+  title,
+  onClose,
+  children,
+  className = "",
+  overlayClassName = "",
+  hideTitle = false,
+  decoration = null,
+}) {
   const ref = useRef(null),
     id = useId();
   useEffect(() => {
@@ -53,13 +61,14 @@ export function Modal({ title, onClose, children }) {
   }, [onClose]);
   return (
     <div
-      className="overlay"
+      className={"overlay " + overlayClassName}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
+      {decoration}
       <section
-        className="panel formpanel"
+        className={"panel formpanel " + className}
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}
@@ -69,7 +78,10 @@ export function Modal({ title, onClose, children }) {
         <button className="modal-close" aria-label="Đóng" onClick={onClose}>
           <X />
         </button>
-        <h2 className="heading" id={id}>
+        <h2
+          className={hideTitle ? "tet-offer-accessible-title" : "heading"}
+          id={id}
+        >
           {title}
         </h2>
         {children}

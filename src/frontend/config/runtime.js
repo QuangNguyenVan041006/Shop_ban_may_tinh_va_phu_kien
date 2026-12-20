@@ -8,6 +8,6 @@ export const storeConfig = Object.freeze({
   name: env.VITE_STORE_NAME || "PC & Phụ kiện",
   city: "Hà Nội",
   address: env.VITE_STORE_ADDRESS || "",
-  phone: env.VITE_STORE_PHONE || "",
-  email: env.VITE_STORE_EMAIL || "",
+  phone: env.VITE_STORE_PHONE || "0386418013",
+  email: env.VITE_STORE_EMAIL || "nguyenvanquang2006x@gmail.com",
 });

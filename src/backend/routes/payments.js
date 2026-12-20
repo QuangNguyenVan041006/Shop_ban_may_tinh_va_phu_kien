@@ -18,7 +18,7 @@ import {
   requirePermission,
   csrfGuard,
 } from "../middlewares/security.js";
-import { findOrderGrant } from "../services/order-access-service.js";
+import { requireOrderOwner } from "../services/customer-order-access.js";
 import {
   sepayGet,
   normalizeApiTransfer,
@@ -54,10 +54,7 @@ export function paymentRoutes(router, db, sessions) {
     id = (req) => validate(uuidSchema, req.params.id),
     key = (req) => validate(uuidSchema, req.get("Idempotency-Key"));
   const authorize = async (req, tx, order) => {
-    const session = await sessions.find(req),
-      grant = await findOrderGrant(tx, config, req, order.id);
-    if (!grant && (!session?.userId || session.userId !== order.userId))
-      throw new AppError(404, "NOT_FOUND", "Không tìm thấy đơn.");
+    requireOrderOwner(await sessions.find(req), order);
   };
   router.get("/payment-methods", async (req, res) => {
     const runtime = await paymentRuntime(db, config);

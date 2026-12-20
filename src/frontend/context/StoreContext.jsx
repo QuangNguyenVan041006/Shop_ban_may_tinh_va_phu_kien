@@ -10,6 +10,8 @@ import { stored } from "../utils/storage.js";
 import { getPreviewCatalog } from "../services/preview-data.js";
 import { useAsyncResource } from "../hooks/useAsyncResource.js";
 import { useMockData } from "../config/runtime.js";
+import { currentUser } from "../services/account.js";
+import { subscribeToAuthChanges } from "../services/auth-events.js";
 import {
   fetchCart,
   addCartItem,
@@ -36,17 +38,37 @@ export function useStore() {
   return value;
 }
 export function StoreProvider({ children }) {
+  useEffect(subscribeToAuthChanges, []);
   const preview = useAsyncResource(getPreviewCatalog, "preview-data");
   const products = preview.data?.products || [];
-  const [cart, setCart] = useState(() =>
-      useMockData ? clean(stored(CART_KEY, {})) : {},
-    ),
+  const [cart, setCart] = useState({}),
     [remote, R] = useState(null),
     [loading, L] = useState(false),
     [error, E] = useState(null),
     [busy, B] = useState(false),
     [notice, setNotice] = useState(""),
-    [modal, setModal] = useState("");
+    [modal, setModal] = useState(""),
+    [authReturnTo, setAuthReturnTo] = useState("");
+  function requestLogin() {
+    const path = window.location.hash.slice(1);
+    setAuthReturnTo(
+      path.startsWith("/") && !path.startsWith("//") ? path : "/",
+    );
+    setNotice("Vui lòng đăng nhập hoặc đăng ký để sử dụng tính năng này.");
+    setModal("Đăng nhập");
+  }
+  async function requireAccount() {
+    try {
+      await currentUser();
+      return true;
+    } catch (err) {
+      if (err.status === 401) {
+        window.dispatchEvent(new Event("pcshop:auth-expired"));
+        requestLogin();
+      } else setNotice(err.message);
+      return false;
+    }
+  }
   useEffect(() => {
     if (!useMockData && Object.keys(clean(stored(CART_KEY, {}))).length)
       setNotice(
@@ -117,6 +139,17 @@ export function StoreProvider({ children }) {
         remoteRef.current = data;
       }
     } catch (err) {
+      if (
+        err.status === 401 &&
+        !signal?.aborted &&
+        epoch === generation.current
+      ) {
+        R(null);
+        remoteRef.current = null;
+        setCart({});
+        E(null);
+        return;
+      }
       if (!signal?.aborted && epoch === generation.current) E(err);
     } finally {
       if (!signal?.aborted && epoch === generation.current) L(false);
@@ -137,6 +170,7 @@ export function StoreProvider({ children }) {
     } catch (err) {
       if (epoch !== generation.current) return false;
       E(err);
+      if (err.status === 401) requestLogin();
       setNotice(err.message);
       if (err.code === "CART_VERSION_CONFLICT") await loadCart();
       return false;
@@ -147,6 +181,7 @@ export function StoreProvider({ children }) {
   }
   async function add(id, quantity = 1) {
     if (!Number.isSafeInteger(quantity) || quantity < 1) return false;
+    if (!(await requireAccount())) return false;
     if (useMockData) {
       if (!products.some((p) => p.id === id)) return false;
       setCart((current) => ({
@@ -167,6 +202,7 @@ export function StoreProvider({ children }) {
   }
   async function qty(id, quantity) {
     if (!Number.isSafeInteger(quantity)) return false;
+    if (!(await requireAccount())) return false;
     if (useMockData) {
       setCart((current) => {
         if (!Object.hasOwn(current, id)) return current;
@@ -185,6 +221,7 @@ export function StoreProvider({ children }) {
     );
   }
   async function clearCart() {
+    if (!(await requireAccount())) return false;
     if (useMockData) {
       setCart({});
       return true;
@@ -231,6 +268,10 @@ export function StoreProvider({ children }) {
         setNotice,
         modal,
         setModal,
+        requestLogin,
+        requireAccount,
+        authReturnTo,
+        setAuthReturnTo,
       }}
     >
       {children}

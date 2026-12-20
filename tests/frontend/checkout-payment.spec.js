@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 
 for (const scenario of ["missing-policy", "cod", "prepaid-qr", "manual-qr"]) {
   test(`checkout payment options: ${scenario}`, async ({ page }) => {
@@ -29,8 +29,14 @@ for (const scenario of ["missing-policy", "cod", "prepaid-qr", "manual-qr"]) {
       const path = new URL(route.request().url()).pathname;
       if (path.endsWith("/auth/me"))
         return route.fulfill({
-          status: 401,
-          json: { error: { message: "Guest" } },
+          json: {
+            data: {
+              id: "customer",
+              name: "Customer",
+              email: "customer@example.test",
+              permissions: [],
+            },
+          },
         });
       if (path.endsWith("/auth/csrf"))
         return route.fulfill({ json: { data: { csrfToken: "test-csrf" } } });

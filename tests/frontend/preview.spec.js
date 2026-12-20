@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+﻿import { test, expect } from "./fixtures.js";
 test("catalog URL retains filters and returns empty results safely", async ({
   page,
 }) => {
@@ -47,7 +47,7 @@ test("account dialog has labels, focus trap, Escape and focus restore", async ({
   await expect(dialog).toHaveCount(0);
   await expect(login).toBeFocused();
 });
-test("checkout preserves cart when server is unavailable; invalid data is cleaned", async ({
+test("mock guests cannot restore a shopping cart or open checkout", async ({
   page,
 }) => {
   await page.addInitScript(() =>
@@ -56,26 +56,14 @@ test("checkout preserves cart when server is unavailable; invalid data is cleane
       JSON.stringify({ "bad-id": -9, "ttg-1072100401": 2 }),
     ),
   );
-  await page.goto("/#/cart");
-  await expect(page.locator(".cartrow")).toHaveCount(1);
-  await page.getByRole("link", { name: "TIẾN HÀNH ĐẶT HÀNG" }).click();
-  await page.getByLabel("Họ và tên", { exact: true }).fill("Khách Hà Nội");
-  await page.getByLabel("Số điện thoại", { exact: true }).fill("0901234567");
-  await page
-    .getByLabel("Địa chỉ nhận hàng tại Hà Nội")
-    .fill("Địa chỉ thử nghiệm Hà Nội");
-  await page
-    .getByRole("button", { name: "Kiểm tra thông tin đặt hàng" })
-    .click();
-  await expect(page.getByRole("alert")).toContainText(
-    "giỏ hàng vẫn được giữ nguyên",
-  );
-  expect(
-    await page.evaluate(() =>
-      JSON.parse(localStorage.getItem("pcshop:preview-cart:v1")),
-    ),
-  ).toEqual({ "ttg-1072100401": 2 });
+  for (const path of ["/cart", "/checkout"]) {
+    await page.goto("/#" + path);
+    await expect(page.locator(".login-required-panel")).toBeVisible();
+    await expect(page.locator(".cartrow")).toHaveCount(0);
+    await expect(page.locator(".cartcount")).toHaveText("0");
+  }
 });
+
 test("unknown route and missing product show useful states without runtime errors", async ({
   page,
 }) => {
@@ -146,24 +134,18 @@ test("all storefront screens fit the viewport and keep working links", async ({
   }
   expect(errors).toEqual([]);
 });
-test("build controls have labels and add chosen components; quantity and removal are usable", async ({
+test("mock build tools allow public selection but cart requires an account", async ({
   page,
 }) => {
   await page.goto("/#/build");
-  const cpu = page.getByLabel("CPU", { exact: true });
-  await cpu.selectOption({ index: 1 });
-  await page
-    .getByRole("button", { name: "Thêm cấu hình vào giỏ", exact: true })
-    .click();
-  await page.goto("/#/cart");
-  await expect(page.locator(".cartrow")).toHaveCount(1);
-  await page.getByRole("button", { name: /Tăng số lượng/ }).click();
-  await expect(page.locator(".quantity output")).toHaveText("2");
-  await page.locator(".cartrows").getByRole("button", { name: /Xóa / }).click();
-  await expect(
-    page.getByRole("heading", { name: "Giỏ hàng đang trống" }),
-  ).toBeVisible();
+  await expect(page.locator(".buildrow").first()).toBeVisible();
+  const select = page.locator(".buildrow select").first();
+  const choice = await select.locator("option").nth(1).getAttribute("value");
+  await select.selectOption(choice);
+  await page.getByRole("button", { name: "Thêm cấu hình vào giỏ", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
 });
+
 test("small phone and tablet layouts do not overflow and menu is keyboard accessible", async ({
   page,
 }) => {

@@ -84,19 +84,20 @@ test("real Build PC validates missing data, saves private/shared builds and atom
 }, info) => {
   await login(page, buyer);
   await page.goto("/#/build");
+  await page.getByRole("button", { name: "Chọn CPU", exact: true }).click();
   await page.getByLabel("Tìm CPU", { exact: true }).fill(product.name);
   await expect(
-    page
-      .getByLabel("CPU", { exact: true })
-      .getByRole("option", { name: /CPU phase9-ui/ }),
+    page.locator(".build-option").filter({ hasText: /CPU phase9-ui/ }),
   ).toHaveCount(1);
-  await page.getByLabel("CPU", { exact: true }).selectOption(sku.id);
+  await page
+    .locator(".build-option")
+    .filter({ hasText: /CPU phase9-ui/ })
+    .getByRole("button", { name: "Chọn", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Chưa đủ dữ liệu", exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByText("Tổng: 1.230.000 VNĐ", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".build-total strong")).toHaveText("1.230.000 VNĐ");
   const add = page.getByRole("button", {
     name: "Thêm cấu hình vào giỏ",
     exact: true,
@@ -111,6 +112,9 @@ test("real Build PC validates missing data, saves private/shared builds and atom
       "Đã thêm toàn bộ cấu hình vào giỏ theo giá và tồn hiện tại.",
     ),
   ).toBeVisible();
+  await page
+    .getByText("Lưu, chia sẻ và quản lý cấu hình", { exact: true })
+    .click();
   await page
     .getByLabel("Tên cấu hình", { exact: true })
     .fill("Build " + prefix);
@@ -263,31 +267,27 @@ test("email settings allow owner to store encrypted credentials without enabling
     fullPage: true,
   });
 });
-test("guest account tools never broadcast expiry or disrupt the shopping cart", async ({
+test("guest shopping tools prompt login and never mutate a cart", async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    window.expiryEvents = 0;
-    window.addEventListener("pcshop:auth-expired", () => window.expiryEvents++);
-  });
   const privateReads = [];
+  const writes = [];
   page.on("request", (r) => {
     if (r.url().includes("/reviews/eligible")) privateReads.push(r.url());
+    if (r.url().includes("/cart") && r.method() !== "GET") writes.push(r.url());
   });
   await page.goto("/#/product/" + product.slug);
-  await page
-    .getByRole("button", { name: "Yêu thích sản phẩm", exact: true })
-    .click();
-  await expect(page.getByRole("alert")).toContainText("Vui lòng đăng nhập");
-  await page.getByRole("button", { name: "MUA NGAY", exact: true }).click();
-  await expect(page.locator(".cartrow")).toHaveCount(1);
-  expect(await page.evaluate(() => window.expiryEvents)).toBe(0);
+  await page.locator(".experience-panel .action-row button").first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.locator(".detail .action-row button").first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  expect(writes).toHaveLength(0);
   expect(privateReads).toHaveLength(0);
-  await page.goto("/#/build");
-  await expect(
-    page.getByText("Đăng nhập để lưu và quản lý cấu hình.", { exact: true }),
-  ).toBeVisible();
-  expect(await page.evaluate(() => window.expiryEvents)).toBe(0);
-  await page.goto("/#/cart");
-  await expect(page.locator(".cartrow")).toHaveCount(1);
+  for (const route of ["/cart"]) {
+    await page.goto("/#" + route);
+    await expect(page.locator(".login-required-panel")).toBeVisible();
+    await expect(page.locator(".cartrow")).toHaveCount(0);
+  }
 });

@@ -10,36 +10,26 @@ import {
   Search,
   ShoppingCart,
   Menu,
-  Phone,
   MapPin,
   Monitor,
   Headphones,
-  Gamepad2,
-  Cpu,
-  Keyboard,
-  Mouse,
-  Laptop,
-  Armchair,
-  CircuitBoard,
+  Wrench,
+  Sparkles,
+  X,
 } from "lucide-react";
+import { categoryIcon } from "./category-icons.js";
+import { SearchCategorySelect } from "./SearchCategorySelect.jsx";
+import { ThemeToggle } from "./ThemeToggle.jsx";
 import { CategoryMenu } from "./CategoryMenu.jsx";
 import { SearchSuggestions } from "./SearchSuggestions.jsx";
 import { useMockData } from "../../config/runtime.js";
 import { url } from "../../utils/catalog.js";
 import { useStore } from "../../context/StoreContext.jsx";
 
-function categoryIcon(slug) {
-  if (/ban-phim|keyboard/.test(slug)) return Keyboard;
-  if (/chuot|mouse/.test(slug)) return Mouse;
-  if (/laptop/.test(slug)) return Laptop;
-  if (/ghe|chair/.test(slug)) return Armchair;
-  if (/cpu|processor/.test(slug)) return Cpu;
-  if (/mainboard|ram/.test(slug)) return CircuitBoard;
-  return Monitor;
-}
-
 function Header() {
   const menuRef = useRef(null);
+  const menuOpenedByHover = useRef(false);
+  const searchRef = useRef(null);
   const identity = useAsyncResource(currentUser, "header-user");
   useEffect(() => {
     window.addEventListener("pcshop:auth-changed", identity.retry);
@@ -68,6 +58,14 @@ function Header() {
     S(params.get("category") || "");
   }, [location]);
   useEffect(() => {
+    if (!suggestions) return;
+    const dismiss = (event) => {
+      if (!searchRef.current?.contains(event.target)) A(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [suggestions]);
+  useEffect(() => {
     if (!menu) return;
     function dismiss(e) {
       if (e.type === "keydown" && e.key === "Escape") {
@@ -92,18 +90,11 @@ function Header() {
         <div className="wrap topinner">
           <div className="toplinks top-services">
             <Link className="top-pill" to="/info/showroom">
-              <MapPin size={14} /> Hệ thống showroom
+              <MapPin size={16} /> Showroom Hà Nội
             </Link>
             <Link className="top-pill" to="/info/support">
-              <Headphones size={14} /> Bán hàng trực tuyến
+              <Headphones size={16} /> Tư vấn mua hàng
             </Link>
-            <Link className="top-editorial" to="/info/news">
-              Trang tin công nghệ
-            </Link>
-            <Link className="top-pill top-build" to="/build">
-              <Gamepad2 size={17} /> TƯ VẤN BUILD PC
-            </Link>
-            <Link to="/info/news">Phần mềm hay</Link>
           </div>
           <div className="toplinks top-account">
             {!identity.data && (
@@ -140,7 +131,13 @@ function Header() {
               </span>
             </span>
           </Link>
-          <div className="header-search-area">
+          <div
+            className="header-search-area"
+            ref={searchRef}
+            onBlurCapture={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) A(false);
+            }}
+          >
             <form
               className="search"
               onSubmit={(e) => {
@@ -155,31 +152,47 @@ function Header() {
                 );
               }}
             >
-              <select
-                aria-label="Danh mục tìm kiếm"
+              <SearchCategorySelect
+                onOpen={() => A(false)}
+                categories={navigation.data || []}
                 value={category}
-                onChange={(e) => S(e.target.value)}
-              >
-                <option value="">Tất cả danh mục</option>
-                {navigation.data?.map((c) => (
-                  <option key={c.id || c.slug} value={c.slug}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-              <input
-                value={q}
-                onChange={(e) => {
-                  Q(e.target.value);
-                  A(true);
+                onChange={(value) => {
+                  S(value);
+                  A(false);
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") A(false);
-                }}
-                aria-label="Từ khóa tìm kiếm"
-                placeholder="Tìm kiếm sản phẩm..."
               />
-              <button aria-label="Tìm kiếm">
+              <div className="search-input-area">
+                <input
+                  value={q}
+                  onFocus={() => {
+                    if (q.trim().length >= 2) A(true);
+                  }}
+                  onChange={(e) => {
+                    Q(e.target.value);
+                    A(true);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") A(false);
+                  }}
+                  aria-label="Từ khóa tìm kiếm"
+                  placeholder="Bạn đang tìm gì hôm nay?"
+                />
+                {q && (
+                  <button
+                    type="button"
+                    className="search-clear"
+                    aria-label="Xóa từ khóa tìm kiếm"
+                    onClick={() => {
+                      Q("");
+                      A(false);
+                      searchRef.current?.querySelector("input")?.focus();
+                    }}
+                  >
+                    <X size={15} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <button className="search-submit" aria-label="Tìm kiếm">
                 <Search size={20} />
               </button>
               {!useMockData && suggestions && (
@@ -187,6 +200,11 @@ function Header() {
               )}
             </form>
             <div className="header-search-hints">
+              <Link className="advisor-entry" to="/pc-advisor">
+                <Sparkles size={13} aria-hidden="true" />
+                Gợi ý PC
+              </Link>
+              <Link className="upgrade-header-entry" to="/upgrade-advice">Nâng cấp RAM / SSD</Link>
               <span>Gợi ý:</span>
               {(navigation.data || [])
                 .filter((c) => !c.parentId)
@@ -201,23 +219,11 @@ function Header() {
           <div className="headerfeatures">
             <Link
               className="headitem"
-              to="/info/support"
-              aria-label="Liên hệ cửa hàng"
-            >
-              <Phone />
-              <span>
-                Liên hệ cửa hàng<b>{storeConfig.phone || "Hà Nội"}</b>
-              </span>
-            </Link>
-            <Link
-              className="headitem"
               to="/build"
               aria-label="Xây dựng cấu hình PC"
             >
-              <Monitor />
-              <span>
-                Xây dựng<b>Cấu hình PC</b>
-              </span>
+              <Wrench />
+              <span>Build PC</span>
             </Link>
             <Link
               className="headitem cartlink"
@@ -230,17 +236,35 @@ function Header() {
                 {Object.values(cart).reduce((a, b) => a + b, 0)}
               </b>
             </Link>
+            <ThemeToggle />
           </div>
         </div>
       </header>
       <nav className="nav storefront-nav">
         <div className="wrap navinner">
-          <div className="navmenu" ref={menuRef} onMouseLeave={() => M(false)}>
+          <div
+            className="navmenu"
+            ref={menuRef}
+            onMouseLeave={() => {
+              menuOpenedByHover.current = false;
+              M(false);
+            }}
+          >
             <button
               className="menubtn"
               aria-expanded={menu}
-              onMouseEnter={() => M(true)}
-              onClick={() => M(!menu)}
+              onMouseEnter={() => {
+                if (window.matchMedia("(hover: hover)").matches && !menu) {
+                  menuOpenedByHover.current = true;
+                  M(true);
+                }
+              }}
+              onClick={() => {
+                if (menuOpenedByHover.current) {
+                  menuOpenedByHover.current = false;
+                  M(true);
+                } else M(!menu);
+              }}
             >
               <Menu size={19} /> DANH MỤC SẢN PHẨM
             </button>

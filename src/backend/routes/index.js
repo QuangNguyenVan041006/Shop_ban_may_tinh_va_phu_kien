@@ -1,4 +1,6 @@
 import { adminCatalogRoutes } from "./admin-catalog.js";
+import { pcAdvisorRoutes } from "./pc-advisor.js";
+import { upgradeAdviceRoutes } from "./upgrade-advice.js";
 import { buildRoutes } from "./builds.js";
 import { emailSettingsRoutes } from "./email-settings.js";
 import { experienceRoutes } from "./experience.js";
@@ -13,12 +15,20 @@ import { commerceRoutes } from "./commerce.js";
 import { accountRoutes } from "./accounts.js";
 import { catalogController } from "../controllers/catalog-controller.js";
 import { Router } from "express";
+import { customerAccess } from "../middlewares/customer-access.js";
 import { healthController } from "../controllers/health-controller.js";
 import { sendData } from "../utils/response.js";
 export function createRoutes({ db, sessions, state }) {
   const router = Router();
+  router.use(customerAccess(sessions));
+  pcAdvisorRoutes(router, db);
+  upgradeAdviceRoutes(router, db);
   const health = healthController(db, state);
-  router.get('/shop/status',(req,res)=>sendData(res,{checkoutEnabled:sessions.config.SHOP_CHECKOUT_ENABLED!==false}));
+  router.get("/shop/status", (req, res) =>
+    sendData(res, {
+      checkoutEnabled: sessions.config.SHOP_CHECKOUT_ENABLED !== false,
+    }),
+  );
   router.get("/health", health.live);
   router.get("/health/ready", health.ready);
   router.get("/auth/csrf", async (req, res) =>

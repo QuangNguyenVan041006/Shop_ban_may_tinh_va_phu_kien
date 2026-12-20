@@ -7,7 +7,10 @@ import { request } from "../../services/http.js";
 import { loginAccount } from "../../services/account.js";
 import { loginDestination } from "../../config/workspaces.js";
 import { useMockData } from "../../config/runtime.js";
+import { useStore } from "../../context/StoreContext.jsx";
+import { isStaff } from "../../config/workspaces.js";
 export function AccountModal({ type, close }) {
+  const { authReturnTo, setAuthReturnTo, setModal } = useStore();
   const register = type === "Đăng ký";
   const navigate = useNavigate();
   const [busy, B] = useState(false),
@@ -53,8 +56,13 @@ export function AccountModal({ type, close }) {
           : "Đăng nhập thành công.",
       );
       if (!register) {
+        const destination =
+          !isStaff(response.data) && authReturnTo
+            ? authReturnTo
+            : loginDestination(response.data);
         close();
-        navigate(loginDestination(response.data));
+        setAuthReturnTo("");
+        navigate(destination);
       }
     } catch (err) {
       E(
@@ -115,6 +123,16 @@ export function AccountModal({ type, close }) {
         <Button type="submit" busy={busy}>
           {type}
         </Button>
+        <button
+          type="button"
+          disabled={busy}
+          className="account-switch"
+          onClick={() => setModal(register ? "Đăng nhập" : "Đăng ký")}
+        >
+          {register
+            ? "Đã có tài khoản? Đăng nhập"
+            : "Chưa có tài khoản? Đăng ký"}
+        </button>
         {!register && (
           <Link to="/forgot-password" onClick={close}>
             Quên mật khẩu?

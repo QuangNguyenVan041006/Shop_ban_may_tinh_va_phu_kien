@@ -6,7 +6,9 @@ import { Button } from "../common/Button.jsx";
 import { FormField } from "../common/FormField.jsx";
 import { stored } from "../../utils/storage.js";
 import { accountRequest } from "../../services/experience.js";
+import { useStore } from "../../context/StoreContext.jsx";
 export function ProductEngagement({ product }) {
+  const { requireAccount } = useStore();
   const [error, E] = useState(""),
     [message, M] = useState(""),
     [busy, B] = useState(false),
@@ -31,6 +33,7 @@ export function ProductEngagement({ product }) {
       product.productId,
     );
   async function favorite() {
+    if (!(await requireAccount())) return;
     E("");
     try {
       await accountRequest("/favorites/" + product.productId, {
@@ -42,7 +45,8 @@ export function ProductEngagement({ product }) {
       E(e.message);
     }
   }
-  function addCompare() {
+  async function addCompare() {
+    if (!(await requireAccount())) return;
     const list = Array.isArray(compare)
       ? compare.filter((v) => typeof v === "string").slice(0, 4)
       : [];
@@ -62,9 +66,10 @@ export function ProductEngagement({ product }) {
   }
   async function review(e) {
     e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    if (!(await requireAccount())) return;
     B(true);
     E("");
-    const f = new FormData(e.currentTarget);
     try {
       await accountRequest("/reviews", {
         method: "POST",

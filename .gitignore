@@ -24,3 +24,11 @@ Thumbs.db
 # Backend local storage and generated artifacts
 .backend-data/
 src/backend/generated/
+
+# Editors and local review artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
+/output/
+/tmp/

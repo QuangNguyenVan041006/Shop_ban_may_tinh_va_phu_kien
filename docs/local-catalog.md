@@ -12,6 +12,14 @@ Thêm 3 sản phẩm mẫu cho mỗi danh mục lá đang hiển thị:
 npm run catalog:populate-local -- --apply
 ```
 
+Đồng bộ chính sách bảo hành 12 tháng và các tên/mô tả còn ghi thời hạn cũ sau khi nhập dữ liệu tham khảo:
+
+```sh
+node scripts/set-local-warranty-12.js
+```
+
+Lệnh này chỉ áp dụng database development localhost, giữ nguyên giá/tồn kho và không sửa bảo hành đã chụp trên đơn hàng cũ.
+
 Script chỉ chạy với database localhost có đuôi `_dev` hoặc `_test` trong môi trường development/test. Tài khoản thực hiện mặc định là `admin@pcshop.local`; có thể đổi bằng biến `CATALOG_ACTOR_EMAIL`. Tài khoản phải có quyền quản lý sản phẩm, ảnh và điều chỉnh kho.
 
 Tên sản phẩm có tiền tố `[Mẫu]`. Tên, ảnh và thông số tham khảo lấy từ dữ liệu có sẵn trong dự án; các danh mục chưa có dữ liệu dùng sản phẩm minh họa. Giá không phải báo giá thị trường hiện tại. Mỗi SKU mới có 10 đơn vị tồn mẫu trong kho `LOCAL-DISPLAY-ONLY`, kèm lịch sử nhập kho và nhật ký quản trị. Không sử dụng tồn này cho kinh doanh thật.

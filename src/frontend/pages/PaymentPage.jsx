@@ -125,8 +125,8 @@ export function PaymentPage() {
           onRetry={() => R((v) => v + 1)}
         >
           {error}
-          <ButtonLink variant="outline" to="/track-order">
-            Xác minh đơn khách
+          <ButtonLink variant="outline" to="/orders">
+            Đơn hàng của tôi
           </ButtonLink>
         </PageState>
       ) : !p ? (
