@@ -3,6 +3,19 @@ param([switch]$CheckOnly)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 
+function Test-LocalPort([int]$Port, [string]$Address = 'localhost') {
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $connection = $client.ConnectAsync($Address, $Port)
+        if (-not $connection.Wait(1000)) { return $false }
+        return $client.Connected
+    } catch {
+        return $false
+    } finally {
+        $client.Dispose()
+    }
+}
+
 try {
     foreach ($command in @('node', 'npm.cmd', 'docker')) {
         if (-not (Get-Command $command -ErrorAction SilentlyContinue)) {
@@ -25,6 +38,34 @@ try {
         throw 'Docker Desktop chua san sang. Hay mo Docker Desktop, doi engine chay xong roi thu lai.'
     }
 
+    $backendPort = 'import { getConfig } from "./src/backend/config/env.js"; console.log(getConfig().PORT);' | & node --input-type=module
+    if ($LASTEXITCODE -ne 0 -or "$backendPort" -notmatch '^\d+$') {
+        throw 'Khong doc duoc cong backend. Kiem tra cau hinh src/backend/.env.'
+    }
+    $frontendResponse = $null
+    try {
+        $frontendResponse = Invoke-WebRequest -Uri 'http://localhost:5173/@vite/client' -UseBasicParsing -TimeoutSec 3
+        $frontendRunning = $true
+    } catch {
+        $frontendRunning = ($null -ne $_.Exception.Response) -or (Test-LocalPort 5173)
+    }
+    try {
+        $null = Invoke-WebRequest -Uri "http://127.0.0.1:$backendPort/api/v1/health/ready" -UseBasicParsing -TimeoutSec 3
+        $backendRunning = $true
+    } catch {
+        $backendRunning = ($null -ne $_.Exception.Response) -or (Test-LocalPort ([int]$backendPort) '127.0.0.1')
+    }
+    if ($frontendRunning) {
+        if (-not $frontendResponse -or $frontendResponse.Content -notmatch 'createHotContext') {
+            throw 'Cong 5173 dang duoc ung dung khac su dung. Hay dong ung dung do roi thu lai.'
+        }
+        Write-Host 'Frontend da bat: giu nguyen, khong chay them.' -ForegroundColor Green
+    }
+    if ($backendRunning) {
+        $null = Invoke-WebRequest -Uri "http://127.0.0.1:$backendPort/api/v1/health/ready" -UseBasicParsing -TimeoutSec 5
+        Write-Host 'Backend da bat va san sang: giu nguyen, khong chay them.' -ForegroundColor Green
+    }
+
     if ($CheckOnly) {
         Write-Host 'Kiem tra dieu kien khoi dong: DAT.' -ForegroundColor Green
         exit 0
@@ -38,13 +79,23 @@ try {
 
     Write-Host ''
     Write-Host 'Website: http://localhost:5173' -ForegroundColor Green
-    Write-Host 'Backend mac dinh: http://127.0.0.1:3001'
+    Write-Host "Backend: http://127.0.0.1:$backendPort"
     Write-Host 'Doi frontend hien Ready roi mo dia chi website.'
-    Write-Host 'Giu cua so nay trong khi su dung. Nhan Ctrl+C de tat ca frontend va backend.'
-    Write-Host 'Neu bao cong da duoc su dung, dung cua so cu truoc khi bat lai.'
+    Write-Host 'Giu cac cua so dang chay. Ctrl+C chi dung tien trinh duoc bat trong cua so nay.'
     Write-Host ''
 
-    & npm.cmd run dev:all
+    if ($frontendRunning -and $backendRunning) {
+        Write-Host 'Ca frontend va backend deu da bat. Ban co the mo website ngay.' -ForegroundColor Green
+        exit 0
+    } elseif ($frontendRunning) {
+        Write-Host 'Chi bat backend...' -ForegroundColor Cyan
+        & npm.cmd run dev:backend
+    } elseif ($backendRunning) {
+        Write-Host 'Chi bat frontend...' -ForegroundColor Cyan
+        & npm.cmd run dev:frontend
+    } else {
+        & npm.cmd run dev:all
+    }
     exit $LASTEXITCODE
 } catch {
     Write-Host "LOI: $($_.Exception.Message)" -ForegroundColor Red

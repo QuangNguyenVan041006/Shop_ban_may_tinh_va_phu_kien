@@ -19,7 +19,7 @@ Khách chưa đăng nhập được xem sản phẩm, gợi ý PC, tư vấn nâ
 
 **Mỗi lần sử dụng:** mở Docker Desktop, đợi engine sẵn sàng rồi nhấp đúp **[BAT-WEBSITE.bat](BAT-WEBSITE.bat)** trong thư mục dự án. File này bật database và chạy cả frontend/backend trong cùng một cửa sổ.
 
-Khi frontend hiện `Ready`, mở **http://localhost:5173**. Giữ cửa sổ chạy trong lúc sử dụng; nhấn **Ctrl+C** để dừng cả frontend và backend (nếu Windows hỏi kết thúc batch, nhập `Y`). Không bật thêm một cửa sổ nếu website đã chạy.
+Khi frontend hiện `Ready`, mở **http://localhost:5173**. File khởi động nhận biết frontend/backend đã chạy và chỉ bật phần còn thiếu. Giữ các cửa sổ chạy trong lúc sử dụng; nhấn **Ctrl+C** để dừng phần được bật trong cửa sổ đó (nếu Windows hỏi kết thúc batch, nhập `Y`). Khi cả hai đã chạy, file sẽ thông báo và thoát.
 
 Bạn cũng có thể mở terminal tại thư mục dự án và chạy:
 
