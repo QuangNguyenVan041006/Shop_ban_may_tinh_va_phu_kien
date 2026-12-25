@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start:local": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1",
     "catalog:populate-local": "node scripts/populate-local-catalog.js",
     "catalog:refresh-local-images": "node scripts/refresh-local-catalog-images.js",
     "local:stage": "node scripts/local-stage.js",

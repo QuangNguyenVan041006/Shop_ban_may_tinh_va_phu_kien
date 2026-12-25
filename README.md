@@ -15,6 +15,22 @@ Website bán máy tính và phụ kiện tại Hà Nội. Frontend React/Vite, b
 
 Khách chưa đăng nhập được xem sản phẩm, gợi ý PC, tư vấn nâng cấp, xây dựng cấu hình và xuất PDF. Thêm giỏ, đặt hàng, lưu cấu hình và các chức năng tài khoản yêu cầu đăng nhập. Những thông số chưa xác minh được hiển thị là **cần kiểm tra thêm**, không tự suy đoán từ tên sản phẩm.
 
+## Tự bật website trên Windows
+
+**Mỗi lần sử dụng:** mở Docker Desktop, đợi engine sẵn sàng rồi nhấp đúp **[BAT-WEBSITE.bat](BAT-WEBSITE.bat)** trong thư mục dự án. File này bật database và chạy cả frontend/backend trong cùng một cửa sổ.
+
+Khi frontend hiện `Ready`, mở **http://localhost:5173**. Giữ cửa sổ chạy trong lúc sử dụng; nhấn **Ctrl+C** để dừng cả frontend và backend (nếu Windows hỏi kết thúc batch, nhập `Y`). Không bật thêm một cửa sổ nếu website đã chạy.
+
+Bạn cũng có thể mở terminal tại thư mục dự án và chạy:
+
+```powershell
+npm.cmd run start:local
+```
+
+Nếu Docker chưa chạy, thiếu thư viện hoặc thiếu cấu hình, cửa sổ sẽ hiện hướng dẫn khắc phục. Lệnh khởi động hằng ngày không chạy seed, không xóa dữ liệu và không thay đổi cấu hình hiện có. Database vẫn chạy sau khi tắt frontend/backend; muốn dừng database, chạy `npm.cmd run db:down`.
+
+Máy hiện tại đã cài dự án thì không cần cài lại. Với máy mới, thực hiện các bước bên dưới một lần; từ lần sau chỉ cần dùng `BAT-WEBSITE.bat`.
+
 ## Chạy trên máy local
 
 Cần Node.js **24.11+ thuộc nhánh 24 hoặc nhánh 26**, npm và Docker Desktop đang chạy. Các lệnh thực hiện tại thư mục gốc repository.
